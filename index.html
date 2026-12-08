@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-   <meta name="google-site-verification" content="-QWIKMXT8iUPfSIWKqZbU5Wi_JMKCXqQnv8qKbhPnE0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cutting Class</title>
-<meta name="description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 100 mots en 44 catégories, dont des catégories difficiles qui rapportent double : expressions anglaises, adjectifs, business, nature. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
+<meta name="description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 350 mots en 52 catégories, dont 15 catégories difficiles qui rapportent double : expressions anglaises, verbes à particule, médecine, sciences, informatique. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
+<meta name="google-site-verification" content="-QWIKMXT8iUPfSIWKqZbU5Wi_JMKCXqQnv8qKbhPnE0">
 <meta property="og:title" content="Cutting Class">
-<meta property="og:description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 100 mots en 44 catégories, dont des catégories difficiles qui rapportent double : expressions anglaises, adjectifs, business, nature. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
+<meta property="og:description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 350 mots en 52 catégories, dont 15 catégories difficiles qui rapportent double : expressions anglaises, verbes à particule, médecine, sciences, informatique. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
 <meta name="theme-color" content="#1f2a6b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a6b'/%3E%3Cpath d='M14 40 L42 14 Q52 8 54 12 Q52 20 46 26 L24 46 Z' fill='%23ffd34d'/%3E%3Cpath d='M10 48 L20 38 L26 44 L16 54 Q12 56 10 54 Z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -542,6 +542,187 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 @media(prefers-reduced-motion:reduce){.slot.myst .mq i{animation:none}}
 /* Crédits du jeu, en petit tout en bas */
 .credits{max-width:1240px;margin:-16px auto 0;padding:0 max(16px,4vw) 22px;text-align:center;font:500 12px/1.4 Lexend,system-ui,sans-serif;color:var(--muted);opacity:.8;letter-spacing:.02em}
+
+/* ===== v7 : refonte des panneaux ===== */
+/* Panneaux : métal sombre plus profond, reflet en haut à gauche, liseré d'accent */
+.steel{--s1:#323a54;--s2:#20263a;--s3:#151a28;--acc:#ffd84d;position:relative;background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.08),transparent 55%),linear-gradient(180deg,var(--s1),var(--s2));border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 30px 50px -32px rgba(0,0,0,.85)}
+.steel.blue{--s1:#2b3f8c;--s2:#1a275e;--s3:#10193b;--acc:#8fd3ff}
+.steel::before{content:'';position:absolute;left:22px;right:22px;top:-1px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.9;pointer-events:none}
+.vents{height:6px;margin:0 0 14px;background:radial-gradient(circle,rgba(255,255,255,.28) 1.4px,transparent 1.8px) 0 50%/12px 6px repeat-x;-webkit-mask:none;mask:none;border:0;opacity:.7}
+.ccard .vents{margin-right:56px}
+.wx{transition:transform .15s,background .15s}
+.wx:hover{transform:rotate(90deg)}
+
+/* Boutons */
+.gold{background:linear-gradient(180deg,#ffe788,#ffcf33);box-shadow:0 3px 0 #c79a00,inset 0 1px 0 rgba(255,255,255,.7);transition:transform .1s,filter .15s}
+.gold:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #c79a00}
+.gold:disabled{background:#4d5470}
+.ghost2{transition:background .15s,border-color .15s}
+.ghost2:hover{border-color:#fff}
+
+/* ===== Casiers ===== */
+.lhead h2{display:flex;align-items:center;gap:10px}
+.lic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 85%,#fff),color-mix(in srgb,var(--acc) 70%,#000));color:#1a1f2d;box-shadow:0 6px 14px -6px var(--acc);flex:none}
+.locker.steel.blue .lic{color:#0d1736}
+.plate{background:linear-gradient(180deg,#f2f4f8,#c3c9d4)}
+.slot{background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 18%,var(--s3)),var(--s3) 72%);border:1px solid color-mix(in srgb,var(--rc) 32%,transparent);transition:transform .15s,box-shadow .15s,border-color .15s}
+.slot:not(.lock):hover{transform:translateY(-3px);border-color:var(--rc);box-shadow:0 12px 24px -14px var(--rc)}
+.slot .kn{filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.slot:not(.lock) .kn{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 55%,transparent)) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.slot.on{border-color:#ffd84d;box-shadow:0 0 0 2px #ffd84d,0 10px 26px -10px #ffd84d}
+.slot.lock:not(.myst){background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 8px,transparent 8px 16px),var(--s3);border-color:rgba(255,255,255,.06)}
+.slot.lock:not(.myst) .kn{opacity:.5;filter:brightness(0) drop-shadow(0 0 1px rgba(255,255,255,.25))}
+.slot.lock b{color:#8f98ae}
+.wc{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),var(--s3);transition:transform .12s,border-color .12s}
+.wc:hover{transform:translateY(-2px)}
+.wc .e{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);font-size:20px}
+.wc{grid-template-columns:32px minmax(0,1fr);padding:8px;gap:0 7px}
+.wc b{font-size:13.5px;overflow-wrap:break-word}
+.wmeter b{color:#8fd3ff}
+.mbar{background:rgba(255,255,255,.12)}
+.mbar i{background:linear-gradient(90deg,#4aa8ff,#8fd3ff)}
+
+/* ===== Mon couteau ===== */
+.equip{--rc:#5a6378;overflow:hidden}
+.equip.steel::before{background:linear-gradient(90deg,transparent,var(--rc),transparent)}
+.equip::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(90% 50% at 50% 0%,color-mix(in srgb,var(--rc) 28%,transparent),transparent 70%);pointer-events:none}
+.equip>*{position:relative;z-index:1}
+.eqh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.eqh .rar{margin:0}
+.eqv{position:relative;aspect-ratio:16/8;margin:12px 0 12px;border-radius:16px;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--rc) 55%,transparent),transparent 62%),linear-gradient(180deg,#0e1220,#1a2034);border:1px solid color-mix(in srgb,var(--rc) 45%,rgba(255,255,255,.08));box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
+.eqrays{position:absolute;left:50%;top:55%;width:240%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 30%,transparent) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%);animation:eqspin 26s linear infinite;z-index:-1;opacity:.75}
+.equip[data-t=c] .eqrays{opacity:.3}
+.equip[data-t=m] .eqrays,.equip[data-t=d] .eqrays{opacity:1;animation-duration:16s}
+.eqfloor{position:absolute;left:18%;right:18%;bottom:12%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.eqk{position:absolute;inset:8% 5% 18%;display:grid;place-items:center;animation:eqbob 3.6s ease-in-out infinite}
+.eqk .kn{width:100%;height:auto;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--rc) 70%,transparent)) drop-shadow(0 10px 10px rgba(0,0,0,.55))}
+.eqshine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);transform:translateX(-100%);animation:eqsh 5.5s ease-in-out infinite;pointer-events:none}
+.eqsp{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--rc);animation:eqtw 2.8s ease-in-out infinite;opacity:0}
+.eqsp.s1{left:22%;top:26%}.eqsp.s2{left:74%;top:22%;animation-delay:.9s}.eqsp.s3{left:62%;top:70%;animation-delay:1.8s}
+.eqv .none{position:absolute;inset:0;display:grid;place-items:center}
+@keyframes eqspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes eqbob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes eqsh{0%,55%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+@keyframes eqtw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.knm{font:600 26px/1.1 var(--disp);letter-spacing:-.015em;color:#fff}
+.knf{font:600 14px/1.2 Lexend,system-ui,sans-serif;color:color-mix(in srgb,var(--rc) 55%,#fff);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.eqb{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--rc) 16%,rgba(0,0,0,.25));border:1px solid color-mix(in srgb,var(--rc) 35%,transparent)}
+.eqb b{font:700 28px/1 var(--disp);color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--rc) 80%,transparent);white-space:nowrap}
+.eqb span{font-size:13px;line-height:1.25;color:#d5dbea}
+.eqnone{font-size:14px;color:#c9d0e2;margin:0}
+.eqs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
+.eqst{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07)}
+.eqst span{font-size:14px;color:#c9d0e2;font-variant-numeric:tabular-nums}
+.eqst b{font:700 22px/1 var(--disp);color:#fff}
+.eqst small{font-size:12px;color:#aab3c9}
+.eqbar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.eqbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ffd84d,#ff9f43);transition:width .6s}
+.eqg{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px dashed rgba(255,255,255,.16)}
+.eqg:empty{display:none}
+.eqgt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:#aab3c9;text-transform:uppercase;letter-spacing:.06em}
+.eqgt b{font-size:14px;color:#fff;text-transform:none;letter-spacing:0;text-align:right}
+.eqgb{height:8px;border-radius:4px;background:rgba(255,255,255,.1);margin:8px 0 6px;overflow:hidden}
+.eqgb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 70%,#fff),var(--rc));box-shadow:0 0 10px var(--rc);transition:width .6s}
+.eqgn{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#c9d0e2}
+
+/* ===== Caisses ===== */
+.ccard{--acc:#ff9f43}
+.cases{gap:10px}
+.case{position:relative;gap:4px;padding:30px 10px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--rc) 35%,rgba(255,255,255,.08));background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.05),transparent),var(--s3);transition:transform .15s,box-shadow .15s,border-color .15s}
+.case:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px var(--rc)}
+.case[aria-pressed=true]{border-color:#ffd84d;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--rc) 34%,transparent),transparent 62%),linear-gradient(180deg,rgba(255,216,77,.12),transparent),var(--s3);box-shadow:0 0 0 2px #ffd84d,0 16px 30px -16px #ffd84d}
+.ctop{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:3px 12px 4px;border-radius:0 0 10px 10px;background:var(--rc);color:#fff;font-size:11px;font-weight:600;letter-spacing:.03em;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.4);box-shadow:0 4px 12px -4px var(--rc)}
+.ctop b{font-weight:800;text-transform:uppercase}
+.cart{position:relative;display:block;width:min(118px,100%)}
+.case .cart svg{width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.case .cn{font-size:15px;line-height:1.2;margin-top:2px}
+.case .cp{color:#ffd84d;font-weight:700;font-size:14px}
+.case .csub{font-size:12.5px;color:#c9d0e2}
+.case.clk .cart svg{filter:grayscale(.85) brightness(.55) drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.case.clk .ctop{filter:saturate(.5) brightness(.8)}
+.cpad{position:absolute;left:50%;top:52%;width:30px;height:30px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.cneed{display:block;width:80%;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}
+.cneed i{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff9f43)}
+.case .cnt2{font-size:12px;color:#aab3c9;font-variant-numeric:tabular-nums}
+.odd small{display:block;font-size:11.5px;color:#8f98ae;margin-top:2px}
+.cev{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:#aab3c9}
+.cev b{color:#fff}
+.case .cst{display:none}
+
+/* ===== Roue du jour ===== */
+.wcard{--acc:#ff7ad9}
+.wheel::before{content:'';position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.22),transparent 66%);z-index:-1}
+.wheel svg{filter:drop-shadow(0 0 18px rgba(255,216,77,.28)) drop-shadow(0 16px 22px rgba(0,0,0,.5))}
+.wtx{font-size:8.6px}
+.wtx.jp{font-size:10px;fill:#fff7cf}
+.wptr{width:34px;height:44px;margin-left:-17px;top:-14px}
+#wodds .odd{border-top:0;border-left:4px solid var(--rc);background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 18%,transparent),transparent 70%),var(--s3)}
+
+/* ===== Classement ===== */
+.lcard{--acc:#ffd84d}
+.lr{background:linear-gradient(90deg,rgba(255,255,255,.04),transparent 60%),var(--s3);transition:transform .12s}
+.lr:nth-child(1){background:linear-gradient(90deg,rgba(255,216,77,.2),transparent 55%),var(--s3);border-color:rgba(255,216,77,.45)}
+.lr:nth-child(2){background:linear-gradient(90deg,rgba(213,218,230,.14),transparent 55%),var(--s3)}
+.lr:nth-child(3){background:linear-gradient(90deg,rgba(208,139,78,.16),transparent 55%),var(--s3)}
+.lr:nth-child(1) .lrk{box-shadow:0 0 14px rgba(255,216,77,.7)}
+.lr.me{border-color:#ffd84d}
+
+/* ===== Duels ===== */
+.drules{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drules li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--s3);border:1px solid rgba(255,255,255,.08);font-size:14px;color:#d5dbea;line-height:1.3}
+.drules i{font-style:normal;font-size:22px;flex:none}
+.drules b{color:#fff}
+@media(max-width:560px){.drules{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Atelier de fusion ===== */
+.fhelp{margin:8px 52px 0 0}
+.fodds{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.fodds span{display:inline-flex;align-items:baseline;gap:6px;padding:5px 11px;border-radius:20px;font-size:13px;color:#d5dbea;background:var(--s3);border:1px solid rgba(255,255,255,.1)}
+.fodds b{font-size:14px;color:#fff}
+.fodds .ok{border-color:rgba(120,160,255,.5)}
+.fodds .cr{border-color:rgba(255,122,217,.6)}
+.fodds .ko{border-color:rgba(170,179,201,.4)}
+.fodds .rv{border-color:rgba(255,216,77,.55)}
+
+/* ===== Grandes animations : caisse débloquée, catégorie terminée ===== */
+.fxsp.sq{border-radius:2px;width:9px;height:14px}
+.fxo.cas .fxbg{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--rc,#f2a516) 60%,#10142a),rgba(4,6,16,.97) 72%)}
+.fxo.cas .fxfl{background:radial-gradient(circle at 50% 42%,#fff,color-mix(in srgb,var(--rc,#f2a516) 50%,#fff) 45%,var(--rc,#f2a516))}
+.fxo.cas .fxring{border-color:#fff3b0;box-shadow:0 0 24px var(--rc,#f2a516)}
+.fxo.cas .fxl{background:linear-gradient(90deg,#fff3b0,#ffd84d,#fff,#ffd84d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,216,77,.55))}
+.fxc{width:min(60vw,320px)}
+.fxc svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 22px var(--rc,#f2a516)) drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.fxc.lk svg{filter:grayscale(1) brightness(.35) drop-shadow(0 0 10px rgba(255,255,255,.2))}
+.fxc .cpad{width:22%;height:auto;aspect-ratio:1;top:55%}
+.fxo.cas .fxt{top:calc(42% + min(22vw,140px))}
+.fxo .rar{vertical-align:2px}
+.fxgo{width:auto;margin-top:16px;padding:0 28px;min-height:46px}
+.fxo.cat .fxbg{background:radial-gradient(circle at 50% 42%,rgba(46,110,70,.9),rgba(4,10,12,.97) 72%)}
+.fxo.cat .fxfl{background:radial-gradient(circle at 50% 42%,#fff,#fff3b0 40%,#ffd84d)}
+.fxo.cat .fxring{border-color:#fff3b0;box-shadow:0 0 24px #ffd84d}
+.fxo.cat .fxl{background:linear-gradient(90deg,#ffd84d,#fff3b0,#8dffbf,#ffd84d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(141,255,191,.5))}
+.fxe{width:10px;height:10px}
+.fxe span{position:absolute;left:50%;top:50%;margin:-22px 0 0 -22px;width:44px;height:44px;display:grid;place-items:center;font-size:34px;transform:rotate(var(--a)) translateY(-150px) rotate(calc(-1 * var(--a)))}
+.fxmed{width:auto}
+.medal{position:relative;display:grid;place-items:center;width:min(42vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cf,#ffd84d 38%,#c88f00 75%,#8a5f00);box-shadow:0 0 0 6px rgba(255,243,176,.35),0 0 50px rgba(255,216,77,.7),inset 0 -8px 16px rgba(0,0,0,.25)}
+.medal::before{content:'';position:absolute;inset:11%;border-radius:50%;border:3px dashed rgba(122,85,0,.45)}
+.medal span{font-size:min(17vw,84px);line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.mrib{position:absolute;top:80%;width:30%;height:44%;z-index:-1;background:linear-gradient(180deg,#2f6be0,#1b3d8f);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.mrib.l{left:18%;transform:rotate(14deg)}
+.mrib.r{right:18%;transform:rotate(-14deg);background:linear-gradient(180deg,#e6403a,#8f1d18)}
+.fxo.cat .fxt{top:calc(42% + min(28vw,150px))}
+@media(prefers-reduced-motion:reduce){.eqrays,.eqk,.eqshine,.eqsp{animation:none}.eqsp{opacity:.8}}
+@media(max-width:600px){.case{padding:28px 6px 12px}.ctop{font-size:10px;padding:3px 8px}.knm{font-size:22px}.eqb b{font-size:24px}}
+.case .cart svg.cpad{width:36%;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.fxc.lk svg.cpad{filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.ctop i{font-style:normal}
+@media(max-width:440px){.ctop i{display:none}.ctop{font-size:10px;padding:3px 9px 4px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:360px){.ctop{font-size:9px;letter-spacing:0;padding:3px 6px 4px}}
+.equip:not([data-t]) .eqrays{opacity:.22}
+.eqghost .kn{filter:brightness(0) drop-shadow(0 0 1.5px rgba(255,255,255,.4))!important;opacity:.55}
+.eqq{position:absolute;left:50%;top:40%;translate:-50% -50%;font:700 54px/1 var(--disp);font-style:normal;color:#fff;opacity:.85;text-shadow:0 0 20px rgba(143,211,255,.7);animation:eqbob 3.6s ease-in-out infinite}
+.eqv .none{place-items:end center;margin:0;padding-bottom:7%;font-size:14px;font-weight:600;color:#c9d0e2}
+@media(prefers-reduced-motion:reduce){.eqq{animation:none}}
 .lscope{display:none}
 </style>
 </head>
@@ -591,25 +772,25 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     </div>
   </section>
   <aside class="equip steel" aria-label="Mon couteau">
-    <div class="vents" aria-hidden="true"></div>
-    <h2>Mon couteau</h2>
+    <div class="eqh"><h2>Mon couteau</h2><span id="eqr"></span></div>
     <div class="eqv" id="eqv"></div>
     <div id="eqi"></div>
-    <div class="eqs"><span><b id="kO">0</b> / <span id="kT">25</span> couteaux</span><span><b id="kC">0</b> caisses ouvertes</span></div>
+    <div class="eqs"><div class="eqst"><span><b id="kO">0</b> / <span id="kT">50</span></span><small>couteaux</small><i class="eqbar"><i id="kB"></i></i></div><div class="eqst"><span><b id="kC">0</b></span><small>caisses ouvertes</small></div></div>
+    <div class="eqg" id="eqg"></div>
     <button class="gold" id="eqOpen">Ouvrir une caisse</button>
     <button class="ghost2 eqf" id="eqFuse">Fusionner des couteaux</button>
   </aside>
   <section class="lockers" aria-label="Mes casiers">
     <div class="locker steel">
       <div class="vents" aria-hidden="true"></div>
-      <div class="lhead"><h2>Casier des armes</h2><span class="plate">Couteaux <small id="kP">0/25</small></span></div>
+      <div class="lhead"><h2><i class="lic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/></svg></i>Casier des armes</h2><span class="plate">Couteaux <small id="kP">0/25</small></span></div>
       <p class="lnote">Touche un couteau que tu possèdes pour l'équiper. Il colore tes traits et augmente les points de chaque bonne réponse.</p>
       <button class="ghost2 fopen" id="fOpen">Atelier de fusion</button>
       <div class="slots" id="slots"></div>
     </div>
     <div class="locker steel blue">
       <div class="vents" aria-hidden="true"></div>
-      <div class="lhead"><h2>Casier des mots</h2><div class="tabs"><button class="tab" data-t="ok" aria-pressed="true">Appris <span id="tA">0</span></button><button class="tab" data-t="go" aria-pressed="false">En cours <span id="tG">0</span></button></div></div>
+      <div class="lhead"><h2><i class="lic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg></i>Casier des mots</h2><div class="tabs"><button class="tab" data-t="ok" aria-pressed="true">Appris <span id="tA">0</span></button><button class="tab" data-t="go" aria-pressed="false">En cours <span id="tG">0</span></button></div></div>
       <div class="wmeter"><b id="mL">0</b> mots appris sur <span id="mT">0</span>. Touche un mot pour l'écouter.<div class="mbar"><i id="mB"></i></div></div>
       <div class="wgrid" id="wgrid"></div>
     </div>
@@ -633,7 +814,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     <button class="wx" id="fx" aria-label="Fermer l'atelier de fusion">×</button>
     <div class="vents" aria-hidden="true"></div>
     <h2 id="ft">Atelier de fusion</h2>
-    <p class="lnote" style="margin:8px 52px 0 0">Choisis deux couteaux que tu possèdes, même un double. Le premier donne la lame, le second le manche, et leurs couleurs se mélangent. Le bonus du nouveau couteau, c'est les deux bonus additionnés puis divisés par 1,75. 2,5 % du temps, la fusion est critique et on divise par 1,5 seulement. 15 % du temps, elle rate : le bonus reste la moyenne des deux. Les deux couteaux utilisés disparaissent. Revente d'un couteau fusionné : les prix des deux couteaux selon leur rareté, additionnés, plus 25 %. Le résultat de la fusion ne change pas ce prix.</p>
+    <p class="lnote fhelp">Choisis 2 couteaux : le 1<sup>er</sup> donne la lame, le 2<sup>e</sup> le manche.</p><div class="fodds" aria-label="Résultats possibles"><span class="ok"><b>82,5 %</b>réussie</span><span class="cr"><b>2,5 %</b>critique</span><span class="ko"><b>15 %</b>ratée</span><span class="rv"><b>+25 %</b>à la revente</span></div>
     <div class="forge" id="forge">
       <button class="fs empty" id="fsA"></button>
       <span class="fop" aria-hidden="true">+</span>
@@ -681,7 +862,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     <button class="wx" id="wx" aria-label="Fermer la roue">×</button>
     <div class="vents" aria-hidden="true"></div>
     <h2 id="wt">Roue du jour</h2>
-    <p class="lnote" style="margin:8px 52px 0 0">Une fois par jour, mise autant de points que tu veux et tourne la roue. Tu peux multiplier ta mise jusqu'à 10 fois, ne rien gagner, ou tout perdre.</p>
+    <p class="lnote" style="margin:8px 52px 0 0">Une fois par jour, mise des points et tourne la roue. Tu as 5 chances sur 8 de gagner, mais le ×5 et le ×10 restent rares.</p>
     <div class="wlay">
       <div class="wheel"><i class="wptr" aria-hidden="true"></i><svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="108" fill="#161c2e" stroke="#ffd84d" stroke-width="3"/><g id="wrot"></g><circle r="15" fill="#161c2e" stroke="#ffd84d" stroke-width="3"/><circle r="5" fill="#ffd84d"/></svg></div>
       <div class="wside">
@@ -742,7 +923,15 @@ const CATS=[
 {id:'pro2',fr:'Business avancé',hard:1,w:'💼 briefcase|mallette;💬 feedback|retour, avis;™️ trademark|marque déposée;📍 location|emplacement|faux ami : une location = a rental;🗓️ schedule|planning;🗃️ archives|archives;📥 inbox|boîte de réception;📤 outbox|boîte d\'envoi;💱 currency exchange|bureau de change;🖇️ attachment|pièce jointe;📽️ projector|projecteur;🔁 subscription|abonnement;🔐 confidential|confidentiel;🗞️ press release|communiqué de presse'},
 {id:'idiomes',fr:'Expressions anglaises',hard:1,w:'🍰 a piece of cake|c\'est du gâteau;🧊 to break the ice|briser la glace;🐘 the elephant in the room|le sujet que tout le monde évite;🦋 to have butterflies|avoir le trac;🐈 let the cat out of the bag|vendre la mèche;🐔 to chicken out|se dégonfler;🐤 an early bird|un lève-tôt;🦉 a night owl|un couche-tard;🔔 that rings a bell|ça me dit quelque chose;🌙 once in a blue moon|tous les 36 du mois;🙈 to turn a blind eye|fermer les yeux sur quelque chose;🙉 to turn a deaf ear|faire la sourde oreille;💸 to cost an arm and a leg|coûter les yeux de la tête;🎯 spot on|en plein dans le mille;🔥 to play with fire|jouer avec le feu;🧱 to hit a brick wall|se heurter à un mur;🚀 it\'s not rocket science|ce n\'est pas sorcier;🫖 not my cup of tea|pas mon truc;🛌 to sleep on it|la nuit porte conseil;🍀 good luck!|bonne chance !;🐌 at a snail\'s pace|à pas de tortue;🐒 monkey business|des magouilles;🌧️ under the weather|patraque;⏰ against the clock|contre la montre'},
 {id:'adjectifs',fr:'Adjectifs',hard:1,w:'🐢 slow|lent;🐆 fast|rapide;🐭 small|petit;🐘 huge|énorme;🪶 light|léger;🏋️ heavy|lourd;🧼 clean|propre;🐷 dirty|sale;💧 wet|mouillé;🏜️ dry|sec;🌑 dark|sombre;💡 bright|lumineux;🤑 rich|riche;🪫 empty|vide;🔋 full|plein;🆕 new|neuf;🏚️ old|vieux;🤫 quiet|silencieux;🌶️ spicy|épicé;🍋 sour|acide;🧂 salty|salé;🧊 frozen|gelé;🦒 tall|grand;🦔 prickly|piquant;🧸 soft|doux;🪨 hard|dur;💎 precious|précieux;🤡 funny|drôle;🥱 boring|ennuyeux'},
-{id:'transports2',fr:'Transports avancés',hard:1,w:'🛩️ light aircraft|avion de tourisme;🚄 high-speed train|train à grande vitesse;🚝 monorail|monorail;🚎 trolleybus|trolleybus;🛺 rickshaw|tuk-tuk;🦼 mobility scooter|fauteuil roulant électrique;🛵 moped|cyclomoteur;⛴️ ferry|ferry;🚙 SUV|4x4;🚃 carriage|wagon|US : railroad car;🚟 suspension railway|train suspendu;🚞 mountain railway|train de montagne;🛥️ motor yacht|yacht à moteur'}
+{id:'transports2',fr:'Transports avancés',hard:1,w:'🛩️ light aircraft|avion de tourisme;🚄 high-speed train|train à grande vitesse;🚝 monorail|monorail;🚎 trolleybus|trolleybus;🛺 rickshaw|tuk-tuk;🦼 mobility scooter|fauteuil roulant électrique;🛵 moped|cyclomoteur;⛴️ ferry|ferry;🚙 SUV|4x4;🚃 carriage|wagon|US : railroad car;🚟 suspension railway|train suspendu;🚞 mountain railway|train de montagne;🛥️ motor yacht|yacht à moteur'},
+{id:'phrasal',fr:'Verbes à particule',hard:1,w:'🛫 to take off|décoller;🛬 to touch down|atterrir;📴 to hang up|raccrocher;⏰ to wake up|se réveiller;🧥 to put on|mettre (un vêtement);🏳️ to give up|abandonner;🔍 to look for|chercher;💡 to switch on|allumer;🌱 to grow up|grandir;💔 to break up|rompre;👯 to get along|bien s\'entendre;📝 to fill in|remplir (un formulaire);🚕 to pick up|passer prendre;🚓 to pull over|se ranger sur le côté;🧩 to figure out|trouver la solution;⛽ to run out of|être à court de|ex. : to run out of petrol;🍼 to look after|s\'occuper de;🙋 to show up|se pointer, arriver;⛺ to set up|installer, monter;🔉 to turn down|baisser (le son);🎚️ to turn up|monter (le son);📆 to put off|remettre à plus tard;🔙 to come back|revenir;🍽️ to wash up|faire la vaisselle|US : to do the dishes;📣 to speak up|parler plus fort;🪑 to sit down|s\'asseoir'},
+{id:'caractere',fr:'Traits de caractère',hard:1,w:'🦁 brave|courageux;🦊 cunning|rusé;🦉 wise|sage;🐝 hard-working|travailleur;🦥 lazy|paresseux;🦚 vain|vaniteux;🫏 stubborn|têtu;🤑 greedy|cupide;🎭 two-faced|hypocrite;🤗 caring|attentionné;🫣 shy|timide;🧐 fussy|pointilleux;🤐 discreet|discret;🐒 cheeky|effronté;🐕 loyal|fidèle;🐿️ thrifty|économe;🦈 ruthless|impitoyable;🐑 gullible|crédule;👑 bossy|autoritaire;🦜 talkative|bavard;🐺 a loner|un solitaire;😤 proud|fier;💞 affectionate|affectueux;🐻 grumpy|grognon;🎁 generous|généreux'},
+{id:'medecine',fr:'Médecine',hard:1,w:'💉 vaccine|vaccin;🫀 heartbeat|battement de cœur;😵‍💫 dizziness|vertige;🤢 nausea|nausée;🥜 allergy|allergie|ex. : peanut allergy;🦾 bionic arm|bras bionique;❤️‍🩹 recovery|guérison;⚕️ medicine|la médecine;🛌 bed rest|repos au lit;🤧 hay fever|rhume des foins;🧴 ointment|pommade;🩺 check-up|bilan de santé;🩸 blood test|prise de sang;🦷 dentist|dentiste;🪡 stitches|points de suture;🫁 breathing|respiration;🦠 virus|virus;💊 painkiller|antidouleur;🩹 wound|plaie;🚑 emergency|urgence;😷 contagious|contagieux;🤒 flu|grippe;🦴 fracture|fracture;🧠 mental health|santé mentale'},
+{id:'sciences',fr:'Sciences',hard:1,w:'🔬 microscope|microscope;🌡️ temperature|température;⚡ electricity|électricité;💎 crystal|cristal;⚖️ scales|balance;⚗️ experiment|expérience (scientifique);🧮 abacus|boulier;🌋 eruption|éruption;🔥 combustion|combustion;🌀 vortex|tourbillon;🍎 gravity|gravité|la pomme de Newton;🧬 gene|gène;☢️ nuclear power|énergie nucléaire;☀️ solar power|énergie solaire;🌬️ wind power|énergie éolienne;🛢️ fossil fuel|énergie fossile;💡 invention|invention;📐 geometry|géométrie;➗ division|division;✖️ multiplication|multiplication;➕ addition|addition;➖ subtraction|soustraction;♾️ infinity|l\'infini;🧫 bacteria|bactéries'},
+{id:'idiomes2',fr:'Expressions anglaises 2',hard:1,w:'☔ it\'s raining cats and dogs|il pleut des cordes;🍎 the apple of my eye|la prunelle de mes yeux;🐦 to kill two birds with one stone|faire d\'une pierre deux coups;🔨 to hit the nail on the head|mettre le doigt dessus;⏱️ in the nick of time|juste à temps;🧂 to take it with a pinch of salt|prendre avec des pincettes;🐟 a fish out of water|comme un poisson hors de l\'eau;💤 to hit the sack|aller se coucher;🥜 in a nutshell|en bref;🎻 as fit as a fiddle|en pleine forme;✂️ to cut corners|bâcler le travail;🍞 the best thing since sliced bread|la meilleure invention du monde;🐴 straight from the horse\'s mouth|de source sûre;🎂 to have your cake and eat it|vouloir le beurre et l\'argent du beurre;🥒 as cool as a cucumber|d\'un calme olympien;🐂 to take the bull by the horns|prendre le taureau par les cornes;🍋 when life gives you lemons|faire contre mauvaise fortune bon cœur;🦶 to put your foot in it|mettre les pieds dans le plat;🥚 to walk on eggshells|marcher sur des œufs;🌊 to make waves|faire des vagues;🐝 the bee\'s knees|le top du top;🎩 to keep it under your hat|garder ça pour soi;🎣 to fish for compliments|chercher les compliments;🐺 to cry wolf|crier au loup;🚢 to miss the boat|rater le coche;🧀 say cheese!|souriez !|pour une photo;🦆 like water off a duck\'s back|ça glisse comme sur les plumes d\'un canard'},
+{id:'web',fr:'Internet et informatique',hard:1,w:'🔐 password|mot de passe;🐛 bug|bogue|aussi : un bug;☁️ the cloud|le cloud;⏬ to download|télécharger;⏫ to upload|mettre en ligne;🆙 to update|mettre à jour;💾 to save|enregistrer;🗑️ to delete|supprimer;📶 Wi-Fi|wifi;🤖 artificial intelligence|intelligence artificielle|aussi : AI = IA;💽 hard drive|disque dur;🔔 notification|notification;🔎 search engine|moteur de recherche;🗨️ comment|commentaire;👍 like|un j\'aime;🎙️ podcast|podcast;📹 live stream|direct (vidéo);🖱️ to click|cliquer;⌨️ to type|taper (au clavier);🖨️ to print|imprimer;📤 to share|partager;🛡️ antivirus|antivirus;🧑‍🤝‍🧑 followers|abonnés;🥫 spam|courrier indésirable;👾 hacker|pirate informatique;🌐 website|site web;📲 app|application;⏳ loading|chargement;👤 profile|profil'},
+{id:'metiers2',fr:'Métiers rares',hard:1,w:'🗝️ locksmith|serrurier;🪠 plumber|plombier;⚡ electrician|électricien;🛟 lifeguard|maître-nageur;🐝 beekeeper|apiculteur;⚒️ blacksmith|forgeron;💍 jeweller|bijoutier|US : jeweler;💐 florist|fleuriste;🧵 tailor|tailleur;🥩 butcher|boucher;🥖 baker|boulanger;🐟 fishmonger|poissonnier;🪚 carpenter|charpentier;🐑 shepherd|berger;🪓 lumberjack|bûcheron;⛏️ miner|mineur;⌚ watchmaker|horloger;👓 optician|opticien;💊 pharmacist|pharmacien;🐾 vet|vétérinaire;📚 librarian|bibliothécaire;🟨 referee|arbitre;💵 cashier|caissier;🎬 film director|réalisateur;📰 journalist|journaliste;🧹 cleaner|agent d\'entretien;🏺 archaeologist|archéologue;🔭 astronomer|astronome'},
+{id:'verbes3',fr:'Verbes avancés',hard:1,w:'🫗 to pour|verser;🫳 to drop|lâcher;🪒 to shave|se raser;🧽 to scrub|frotter;🔪 to chop|hacher;🥄 to stir|remuer;🧂 to season|assaisonner;🔨 to hammer|enfoncer au marteau;🗳️ to vote|voter;🤿 to dive|plonger;🏄 to surf|surfer;🎯 to aim|viser;🔮 to predict|prédire;🪂 to skydive|sauter en parachute;🧭 to find your way|trouver son chemin;🌱 to plant|planter;🪴 to water the plants|arroser les plantes;🧊 to freeze|geler;🧯 to put out a fire|éteindre un feu;🎀 to wrap a present|emballer un cadeau;🔒 to lock|fermer à clé;🦘 to hop|sauter à cloche-pied;🐍 to crawl|ramper;🏹 to shoot an arrow|tirer une flèche;🤾 to throw|lancer;🤸 to do a cartwheel|faire la roue;🥧 to bake|cuire au four;🥊 to punch|donner un coup de poing;🤺 to fence|faire de l\'escrime'}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -848,12 +1037,10 @@ const KN=[['kitchen','craie',0],['cleaver','rouille',0],['throwing','graphite',0
 ['bread','ardoise',0],['stiletto','cuivre',0],['seax','brume',0],['kris','olive',1],['scimitar','corail',1],['trench','ciel',1],['stiletto','jade',2],['seax','saphir',2],['bread','rubis',2],['trench','obsidienne',3],['scimitar','sakura',3],['kris','plasma',3],['scimitar','soleil',4],['seax','abysse',4],['kris','nebuleuse',5],['divine','divin',6],
 ['pocket','carbone',0],['bayonet','kaki',1],['karambit','cerise',1],['pocket','emeraude',2],['tanto','turquoise',2],['bayonet','venin',3],['bayonet','eclipse',4],['pocket','prisme',5],
 ['mystery','mystere',7]].map(([t,f,r])=>({id:t+'-'+f,t,f,r}));
-const CASES=[{id:'cahier',fr:'Caisse Scimitar Soleil',star:'scimitar-soleil',cost:150,need:0,step:1,col:'#2448c9',sub:'pour commencer',odds:[62,26,9.5,2.2,.3,0,0]},{id:'plume',fr:'Caisse Butterfly Diamant',star:'butterfly-diamant',cost:400,need:15,step:3,col:'#7a3fd1',sub:'meilleures chances',odds:[30,34,24,9.5,2.2,.3,0]},{id:'dico',fr:'Caisse Karambit Arc-en-ciel',star:'karambit-arc',cost:1000,need:50,step:5,col:'#b8860b',sub:'la plus généreuse',odds:[10,26,34,21,7.5,1.5,0]},{id:'mythique',fr:'Caisse Seraph Divin',star:'divine-divin',cost:5000,need:250,step:0,col:'#a3164a',sub:'Divin : 1 sur 1 000',odds:[0,0,42,38,19.9,0,.1]}];
-/* Chaque ouverture d'une caisse demande quelques mots appris de plus pour la suivante */
+const CASES=[{id:'cahier',fr:'Caisse Rouillée',art:'rust',cost:120,need:10,sub:'pour débuter',top:3,odds:[72,21,6,1,0,0,0]},{id:'plume',fr:'Caisse Militaire',art:'mil',cost:300,need:50,sub:'pour progresser',top:4,odds:[38,32,20,8,2,0,0]},{id:'dico',fr:'Coffre Royal',art:'roy',cost:800,need:120,sub:'pour les pros',top:5,odds:[10,24,32,22,10,2,0]},{id:'mythique',fr:'Caisse Seraph Divin',art:'div',cost:5000,need:250,sub:'Divin : 1 sur 1 000',top:6,odds:[0,0,42,38,19.9,0,.1]}];
+/* Chaque caisse se débloque une fois pour toutes : 10, 50, 120 puis 250 mots appris */
 const mw=n=>`${n} mot${n>1?'s':''} appris`;
-/* Plafond : 5 fois le nombre de départ (ou le premier palier pour les caisses qui démarrent à 0) */
-const capOf=c=>5*Math.max(c.need,c.step);
-const needOf=c=>Math.min(capOf(c),c.need+c.step*((D.co&&D.co[c.id])||0));
+const needOf=c=>c.need;
 const LB={db:null,uid:null,ro:false,admin:false,state:'init',rows:[],last:'',synced:false,busy:false,again:false,err:'',t:0,timer:0,prev:null,bump:new Map(),bt:0};
 const RMS={room:null,on:false,peers:[],inc:new Map(),dec:new Set(),card:'',gone:0,rl:{},et:0};
 const CS={doc:null,ready:false,t:0,last:'',at:0,busy:false};
@@ -906,7 +1093,7 @@ function renderChips(){
   const list=[{id:'all',fr:'Tous les mots',c:`${L}/${TOTAL}`},{id:'review',fr:'À revoir',c:String(rv)},...cs.map(({c,n,s})=>({id:c.id,fr:c.fr,hard:c.hard,fin:s===2,c:`${n}/${c.items.length}`}))];
   const ch=$('chips'),order=list.map(c=>c.id).join();
   ch.innerHTML=list.map(c=>`<button class="chip${c.hard?' hard':''}${c.fin?' fin':''}" data-cat="${c.id}" aria-pressed="${c.id===D.cat}"${c.fin?' title="Catégorie terminée"':''}>${c.hard?'<i class="hd">Difficile ×2</i>':''}${esc(c.fr)} <small>${c.c}</small></button>`).join('');
-  if(renderChips.o&&renderChips.o!==order){const a=ch.querySelector('[aria-pressed=true]');if(a){const ar=a.getBoundingClientRect(),cr=ch.getBoundingClientRect(),x=ar.right-cr.left+ch.scrollLeft;if(x+8<=ch.clientWidth)ch.scrollLeft=0;else if(ar.left<cr.left)ch.scrollLeft-=cr.left-ar.left+8;else if(ar.right>cr.right)ch.scrollLeft+=ar.right-cr.right+8}}
+  if(renderChips.o&&renderChips.o!==order)ch.scrollTo({left:0,behavior:RM()?'auto':'smooth'});
   renderChips.o=order;
 }
 /* Couteau mystère : offert une seule fois, quand le joueur atteint 1 000 mots appris */
@@ -919,7 +1106,7 @@ function checkMyst(L){
   D.myst=Date.now();D.kn[MYST]=(D.kn[MYST]||0)+1;
   const k=info(MYST),cur=eqI();if(!cur||k.bonus>=cur.bonus)D.eq=MYST;
   save();mystBusy=true;
-  setTimeout(()=>playMyst(info(MYST),()=>{mystBusy=false;renderLockers();renderEquip();drawLines()}),80);
+  setTimeout(()=>playMyst(info(MYST),()=>{mystBusy=false;renderLockers();renderEquip();drawLines();setTimeout(renderStats,300)}),80);
 }
 function playMyst(k,end){
   const o=$('fxo'),rm=RM(),t0=performance.now(),sil=knifeSVG({...KN.find(x=>x.id===MYST),r:0}),n=MYST_N.toLocaleString('fr-FR');
@@ -944,8 +1131,67 @@ function playMyst(k,end){
   SND.fuse();setTimeout(()=>{if(!closed)SND.crit()},D1*.68);
   T=setTimeout(close,D1+4500);
 }
+/* Grandes animations, sur le modèle de la fusion : une nouvelle caisse débloquée, une catégorie terminée */
+let fxBusy=false;
+function fxRun(cls,{pre,res,txt,cols,snd,D1=2100,dur=4800},end){
+  const o=$('fxo'),rm=RM(),t0=performance.now();
+  o.getAnimations().forEach(a=>a.cancel());o.className='fxo '+cls;o.hidden=false;
+  o.innerHTML=`<i class="fxbg"></i>${pre}<i class="fxring"></i><i class="fxfl"></i>${res}<div class="fxt">${txt}</div><p class="fxh">Touche l'écran pour continuer</p>`;
+  let closed=false,T=0;
+  const close=go=>{if(closed)return;closed=true;clearTimeout(T);const an=o.animate([{opacity:1},{opacity:0}],{duration:rm?1:280,fill:'forwards'});an.onfinish=()=>{o.hidden=true;o.innerHTML='';o.className='fxo';an.cancel();end(go)}};
+  o.onclick=e=>{const g=e.target.closest('[data-fxgo]');if(g){close(true);return}if(performance.now()-t0>(rm?200:1800))close()};
+  const q=o.querySelector('.fxpre'),r=o.querySelector('.fxr'),t=o.querySelector('.fxt'),h=o.querySelector('.fxh');
+  if(rm){if(q)q.remove();r.style.opacity=1;t.style.opacity=1;h.style.opacity=1;snd[1]();T=setTimeout(close,dur);return}
+  const tr='translate(-50%,-50%)';
+  if(q)q.animate([{opacity:0,transform:`${tr} scale(.6)`},{opacity:1,transform:`${tr} scale(.9)`,offset:.25},{transform:`${tr} scale(.9) rotate(-3deg)`,offset:.4},{transform:`${tr} scale(.92) rotate(3deg)`,offset:.5},{transform:`${tr} scale(.94) rotate(-4deg)`,offset:.58},{opacity:1,transform:`${tr} scale(.98) rotate(0deg)`,offset:.66},{opacity:0,transform:`${tr} scale(1.2)`,offset:.7},{opacity:0,transform:`${tr} scale(1.2)`}],{duration:D1,easing:'ease-in-out',fill:'forwards'});
+  o.querySelector('.fxfl').animate([{opacity:0},{opacity:0,offset:.66},{opacity:.9,offset:.69},{opacity:0,offset:.88},{opacity:0}],{duration:D1,fill:'forwards'});
+  o.querySelector('.fxring').animate([{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:0,offset:.67},{transform:'scale(1)',opacity:1,offset:.69},{transform:'scale(28)',opacity:0}],{duration:D1,easing:'ease-out',fill:'forwards'});
+  r.animate([{opacity:0,transform:`${tr} scale(.4)`},{opacity:0,transform:`${tr} scale(.4)`,offset:.68},{opacity:1,transform:`${tr} scale(1.12)`,offset:.8},{opacity:1,transform:`${tr} scale(1)`}],{duration:D1,easing:'ease-out',fill:'forwards'});
+  t.animate([{opacity:0,transform:'translateY(16px)'},{opacity:0,transform:'translateY(16px)',offset:.78},{opacity:1,transform:'none'}],{duration:D1+300,fill:'forwards'});
+  h.animate([{opacity:0},{opacity:0,offset:.9},{opacity:1}],{duration:D1+900,fill:'forwards'});
+  for(let i=0;i<30;i++){const p=document.createElement('i');p.className='fxsp'+(i%3?'':' sq');p.style.background=cols[i%cols.length];o.appendChild(p);const a=i/30*Math.PI*2+Math.random()*.3,d=160+Math.random()*Math.min(innerWidth*.42,360);
+    p.animate([{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*d).toFixed(0)}px),calc(-50% + ${(Math.sin(a)*d).toFixed(0)}px)) scale(.25) rotate(${Math.round(Math.random()*540)}deg)`,opacity:0}],{duration:1200+Math.random()*600,delay:D1*.68,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'})}
+  snd[0]();setTimeout(()=>{if(!closed)snd[1]()},D1*.68);
+  T=setTimeout(close,D1+dur);
+  return o;
+}
+const fxPre=(cl,inner)=>`<div class="fxk fxpre ${cl}">${inner}</div>`;
+function playCaseUnlock(c,end){
+  const r=RAR[c.top],i=CASES.indexOf(c);
+  $('sr').textContent=`Nouvelle caisse débloquée : ${c.fr}, jusqu'à ${r.fr}.`;
+  fxRun('cas',{pre:fxPre('fxc lk',caseSVG(c)+PADLOCK),res:`<div class="fxr fxc">${caseSVG(c)}</div>`,
+    txt:`<p class="fxl">Nouvelle caisse débloquée !</p><p class="fxs"><b>${c.fr}</b> · jusqu'à <span class="rar" style="--rc:${r.col}">${r.fr}</span></p><p class="fxs">Bravo, tu as appris ${c.need} mots.</p><button class="gold fxgo" data-fxgo>Voir la caisse</button>`,
+    cols:[r.col,'#ffd84d','#ffffff',r.col,'#fff3b0'],snd:[()=>{SND.rattle();setTimeout(SND.rattle,700)},()=>{SND.open();SND.reveal(c.top)}],dur:9000},
+    go=>{end();if(go){ci=i;openCases()}});
+  $('fxo').style.setProperty('--rc',r.col);
+}
+function playCatDone(c,more,end){
+  const em=c.items.slice(0,12).map((w,i)=>`<span style="--a:${(i/Math.min(12,c.items.length)*360).toFixed(0)}deg">${w.e}</span>`).join('');
+  $('sr').textContent=`Catégorie terminée : ${c.fr}, ${c.items.length} mots appris.`;
+  const o=fxRun('cat',{pre:fxPre('fxe',em),res:`<div class="fxr fxmed"><div class="medal"><span>${c.items[0].e}</span></div><i class="mrib l"></i><i class="mrib r"></i></div>`,
+    txt:`<p class="fxl">Catégorie terminée !</p><p class="fxs"><b>${esc(c.fr)}</b> · ${c.items.length} mots appris sur ${c.items.length}${c.hard?' · difficile':''}</p><p class="fxs">${more?`Et aussi : ${more}. `:''}De nouvelles catégories t'attendent au début de la liste.</p>`,
+    cols:['#ffd84d','#3fae5a','#3d7bff','#ff7ad9','#ffffff','#f2a516'],snd:[()=>{},()=>{SND.fusok();SND.reveal(3)}],D1:1900},end);
+  if(!RM())o.querySelectorAll('.fxe span').forEach((sp,i)=>sp.animate([{transform:`rotate(var(--a)) translateY(-150px) rotate(calc(-1 * var(--a)))`,opacity:1},{transform:`rotate(calc(var(--a) + 200deg)) translateY(0) rotate(calc(-1 * var(--a) - 200deg)) scale(.3)`,opacity:0}],{duration:1300,delay:i*25,easing:'cubic-bezier(.5,0,.8,.6)',fill:'both'}));
+}
+function checkCases(L){
+  const un=CASES.filter(c=>L>=c.need).map(c=>c.id);
+  if(!Array.isArray(D.cul)){D.cul=un;save();return}
+  const nw=CASES.filter(c=>un.includes(c.id)&&!D.cul.includes(c.id));
+  if(!nw.length||fxBusy||mystBusy||duelAct()||!$('fxo').hidden)return;
+  D.cul=[...D.cul,...nw.map(c=>c.id)];save();fxBusy=true;
+  setTimeout(()=>playCaseUnlock(nw[nw.length-1],()=>{fxBusy=false;renderEquip();if(!cm.hidden)renderCases();setTimeout(renderStats,300)}),120);
+}
+function checkCats(){
+  const done=CATS.filter(c=>learnedIn(c.items)>=c.items.length).map(c=>c.id);
+  if(!Array.isArray(D.cdone)){D.cdone=done;save();return}
+  const nw=done.filter(id=>!D.cdone.includes(id));
+  if(!nw.length||fxBusy||mystBusy||duelAct()||!$('fxo').hidden)return;
+  D.cdone=[...D.cdone,...nw];save();fxBusy=true;
+  const cs=nw.map(id=>CATS.find(c=>c.id===id)),main=cs.find(c=>c.id===D.cat)||cs[0],more=cs.filter(c=>c!==main).map(c=>c.fr).join(', ');
+  setTimeout(()=>playCatDone(main,more,()=>{fxBusy=false;const ch=$('chips');if(ch)ch.scrollTo({left:0,behavior:RM()?'auto':'smooth'});setTimeout(renderStats,300)}),R&&R.fin?900:450);
+}
 function renderStats(){
-  const L=learnedIn(ALLW);checkMyst(L);
+  const L=learnedIn(ALLW);checkMyst(L);checkCases(L);checkCats();
   $('sL').innerHTML=`${L}<small> / ${TOTAL}</small>`;$('sS').textContent=streak;$('skF').title=`Bonnes réponses d'affilée. Meilleure série : ${D.best}`;$('skF').classList.toggle('on',streak>=3);
   {const ps=D.pst||0,today=D.pday===dk(),w=$('skW');$('sW').textContent=ps;w.classList.toggle('on',ps>=2);w.classList.toggle('warn',ps>0&&!today);w.title='Manches parfaites d\'affilée, sans erreur ni indice. Un jour sans jouer et elle repart à zéro.';
     $('sWt').innerHTML=`win streak${ps&&pB()?` · +${pc2(pB())}`:''}<br>${ps&&!today?'<em>joue aujourd\'hui pour la garder</em>':`record : ${Math.max(D.pstMax||0,ps)}`}`;
@@ -990,7 +1236,25 @@ function knifeSVG(k){
   const H=`<g fill="${f.h}" stroke="${f.h}">${t.h}</g>${t.x||''}`;
   return`<svg class="kn" viewBox="0 0 160 60" aria-hidden="true">${k.r===6?'<ellipse cx="96" cy="30" rx="68" ry="26" fill="url(#kdv)"/>':k.r===7?'<ellipse cx="98" cy="31" rx="70" ry="27" fill="url(#kmy)"/>':''}${t.top?B+H:H+B}${t.g?`<g fill="${t.gc||'#b9c0cc'}">${t.g}</g>`:''}${k.r>=4?SPARK:''}</svg>`;
 }
-const caseSVG=(c,cl='')=>`<svg${cl?` class="${cl}"`:''} viewBox="0 0 120 80" overflow="visible" aria-hidden="true"><g class="cbody"><rect x="10" y="26" width="100" height="48" rx="6" fill="${c.col}"/><rect x="10" y="26" width="100" height="48" rx="6" fill="url(#ksh)"/><rect class="cglow" x="13" y="28" width="94" height="5" rx="2.5" fill="#fff3b0" opacity="0"/><rect x="24" y="30" width="8" height="44" fill="rgba(0,0,0,.28)"/><rect x="88" y="30" width="8" height="44" fill="rgba(0,0,0,.28)"/><rect x="50" y="31" width="20" height="14" rx="3" fill="#ffd84d" stroke="#7a5a00"/><circle cx="60" cy="37.5" r="2.4" fill="#5a4200"/></g><g class="clid"><rect x="6" y="16" width="108" height="16" rx="5" fill="${c.col}" stroke="rgba(0,0,0,.35)"/><rect x="6" y="16" width="108" height="16" rx="5" fill="url(#ksh)"/><rect x="24" y="16" width="8" height="16" fill="rgba(0,0,0,.28)"/><rect x="88" y="16" width="8" height="16" fill="rgba(0,0,0,.28)"/><rect x="54" y="26" width="12" height="8" rx="2" fill="#ffd84d" stroke="#7a5a00"/></g></svg>`;
+const CASEDEFS='<linearGradient id="cg-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77d4f"/><stop offset="1" stop-color="#6a4829"/></linearGradient><linearGradient id="cg-rust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8693b"/><stop offset=".55" stop-color="#8a4524"/><stop offset="1" stop-color="#5e2c14"/></linearGradient><linearGradient id="cg-olive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76873f"/><stop offset="1" stop-color="#3c481d"/></linearGradient><linearGradient id="cg-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e7ee"/><stop offset="1" stop-color="#7c8391"/></linearGradient><linearGradient id="cg-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d41d52"/><stop offset="1" stop-color="#560520"/></linearGradient><linearGradient id="cg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#e6b422"/><stop offset="1" stop-color="#94690a"/></linearGradient><radialGradient id="cg-ruby" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0e8"/><stop offset=".35" stop-color="#ff2e63"/><stop offset="1" stop-color="#6e0020"/></radialGradient><linearGradient id="cg-ivory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecdcae"/></linearGradient><radialGradient id="cg-aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>';
+const WING='<path d="M27 50 Q12 46 4 30 Q12 33 17 33 Q8 25 7 15 Q15 23 21 25 Q17 16 19 8 Q26 21 31 38Z" fill="#fffdf6" stroke="#d9b54a" stroke-width="1"/><path d="M26 46 Q16 41 11 33 M25 40 Q17 33 13 24 M27 34 Q22 25 21 16" fill="none" stroke="#e7cf86" stroke-width=".8"/>';
+const CART={
+rust:{b:'<rect x="11" y="30" width="98" height="44" rx="2.5" fill="url(#cg-wood)"/><path d="M11 44.5h98M11 59h98" stroke="#4a311a" stroke-width="1.3" opacity=".7"/><path d="M18 37q18-2 36 0M62 52q22 2 42-1M22 66q16-2 28 0M70 68q12 1 22-1" stroke="#553a20" stroke-width=".7" fill="none" opacity=".7"/><path d="M13 66L100 32L107 33V38L20 72H13Z" fill="#8f6842" stroke="#4a311a" stroke-width=".8"/><path d="M78 47l3 4-2 4 3 4" stroke="#3a2614" stroke-width=".9" fill="none"/><path d="M11 30h9v4h-5v8h-4ZM109 30h-9v4h5v8h4ZM11 74h9v-4h-5v-8h-4ZM109 74h-9v-4h5v-8h4Z" fill="url(#cg-rust)"/><circle cx="15.5" cy="36" r="1.1" fill="#2e2a26"/><circle cx="104.5" cy="36" r="1.1" fill="#2e2a26"/><circle cx="15.5" cy="68" r="1.1" fill="#2e2a26"/><circle cx="104.5" cy="68" r="1.1" fill="#2e2a26"/><text x="27" y="56" font-family="Lexend,sans-serif" font-weight="700" font-size="8" fill="#2e1f10" opacity=".35">N°1</text>',
+  g:'<rect x="54" y="31" width="12" height="11" rx="1.5" fill="url(#cg-rust)" stroke="#3b1f0f" stroke-width=".8"/><circle cx="60" cy="36.5" r="1.6" fill="#2a160a"/>',
+  l:'<rect x="8" y="19" width="104" height="13" rx="2" fill="url(#cg-wood)" stroke="#4a311a" stroke-width=".8"/><path d="M8 25.5h104" stroke="#4a311a" stroke-width="1" opacity=".55"/><path d="M30 22q14-1.5 26 0M70 29q14 1 26-1" stroke="#553a20" stroke-width=".7" fill="none" opacity=".7"/><rect x="21" y="19" width="7" height="13" fill="url(#cg-rust)"/><rect x="92" y="19" width="7" height="13" fill="url(#cg-rust)"/><circle cx="24.5" cy="22.5" r=".9" fill="#2e2a26"/><circle cx="95.5" cy="22.5" r=".9" fill="#2e2a26"/><rect x="56" y="27" width="8" height="8" rx="1.5" fill="url(#cg-rust)" stroke="#3b1f0f" stroke-width=".8"/>'},
+mil:{b:'<rect x="9" y="30" width="102" height="44" rx="5" fill="url(#cg-olive)"/><path d="M9 41h102M9 63h102" stroke="#2c3614" stroke-width="1.2" opacity=".6"/><rect x="9" y="30" width="6" height="44" rx="3" fill="#323d17"/><rect x="105" y="30" width="6" height="44" rx="3" fill="#323d17"/><path d="M33 44.5l2.3 4.8 5.2.6-3.9 3.6 1.1 5.2-4.7-2.6-4.7 2.6 1.1-5.2-3.9-3.6 5.2-.6z" fill="#ecead2" opacity=".8"/><text x="47" y="56.5" font-family="Lexend,sans-serif" font-weight="700" font-size="8" letter-spacing="1" fill="#ecead2" opacity=".75">CC-04</text><rect x="15" y="66" width="90" height="5" fill="#1b1f12"/><path d="M17 71l5-5h4l-5 5zM27 71l5-5h4l-5 5zM37 71l5-5h4l-5 5zM47 71l5-5h4l-5 5zM57 71l5-5h4l-5 5zM67 71l5-5h4l-5 5zM77 71l5-5h4l-5 5zM87 71l5-5h4l-5 5zM97 71l5-5h3l-5 5z" fill="#f2a516"/><rect x="23" y="28" width="10" height="13" rx="2" fill="#1d2110"/><rect x="87" y="28" width="10" height="13" rx="2" fill="#1d2110"/><rect x="25.5" y="31" width="5" height="6" rx="1" fill="url(#cg-steel)"/><rect x="89.5" y="31" width="5" height="6" rx="1" fill="url(#cg-steel)"/>',
+  g:'<rect x="53" y="30" width="14" height="11" rx="2" fill="url(#cg-steel)" stroke="#2a2f38" stroke-width=".8"/><path d="M60 33.5v4" stroke="#2a2f38" stroke-width="1.6" stroke-linecap="round"/>',
+  l:'<path d="M47 18v-5q0-3 3-3h20q3 0 3 3v5" fill="none" stroke="#1d2110" stroke-width="3" stroke-linecap="round"/><rect x="7" y="18" width="106" height="14" rx="5" fill="url(#cg-olive)" stroke="#2c3614" stroke-width=".8"/><path d="M10 30.3h100" stroke="#f2a516" stroke-width="1.5"/><circle cx="15" cy="24" r="1.2" fill="#262d12"/><circle cx="105" cy="24" r="1.2" fill="#262d12"/><circle cx="40" cy="24" r="1.2" fill="#262d12"/><circle cx="80" cy="24" r="1.2" fill="#262d12"/>'},
+roy:{b:'<rect x="12" y="36" width="96" height="38" rx="4" fill="url(#cg-red)"/><path d="M34 63q7-11 16-4M86 63q-7-11-16-4M38 47q5-4 10 0M82 47q-5-4-10 0" stroke="#e6b422" stroke-width="1.1" fill="none" opacity=".85"/><rect x="21" y="36" width="8" height="38" fill="url(#cg-gold)"/><rect x="91" y="36" width="8" height="38" fill="url(#cg-gold)"/><rect x="12" y="68" width="96" height="6" rx="2" fill="url(#cg-gold)"/><circle cx="25" cy="46" r="2.1" fill="url(#cg-ruby)"/><circle cx="95" cy="46" r="2.1" fill="url(#cg-ruby)"/><circle cx="25" cy="60" r="1.5" fill="#fff3b0"/><circle cx="95" cy="60" r="1.5" fill="#fff3b0"/>',
+  g:'<path d="M51 37h18v14q0 8-9 11-9-3-9-11z" fill="url(#cg-gold)" stroke="#7a5500" stroke-width=".8"/><path d="M60 42l5.2 5.2L60 55l-5.2-7.8z" fill="url(#cg-ruby)" stroke="#fff" stroke-width=".5"/>',
+  l:'<path d="M10 37Q10 13 60 11Q110 13 110 37Z" fill="url(#cg-red)" stroke="#3b0313" stroke-width=".8"/><path d="M15 34Q15 17 60 15Q105 17 105 34" fill="none" stroke="#e6b422" stroke-width="1" opacity=".7"/><path d="M21 37V21Q23 16 29 14.6V37Z" fill="url(#cg-gold)"/><path d="M99 37V21Q97 16 91 14.6V37Z" fill="url(#cg-gold)"/><rect x="9" y="33.5" width="102" height="5" rx="2" fill="url(#cg-gold)"/><circle cx="60" cy="18.5" r="3.6" fill="url(#cg-ruby)" stroke="#fff3b0" stroke-width=".8"/>'},
+div:{b:WING+'<g transform="translate(120 0) scale(-1 1)">'+WING+'</g><circle cx="60" cy="54" r="24" fill="url(#cg-aura)"/><rect x="22" y="36" width="76" height="38" rx="6" fill="url(#cg-ivory)" stroke="#d9b54a" stroke-width="1"/><rect x="31" y="36" width="5" height="38" fill="url(#cg-gold)" opacity=".9"/><rect x="84" y="36" width="5" height="38" fill="url(#cg-gold)" opacity=".9"/><rect x="22" y="68" width="76" height="6" rx="3" fill="url(#cg-gold)"/><circle cx="60" cy="52" r="10" fill="#fff3b0" opacity=".6"/>',
+  g:'<path d="M60 41l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="url(#cg-gold)" stroke="#fff" stroke-width=".7"/>',
+  l:'<ellipse cx="60" cy="10" rx="21" ry="4.6" fill="none" stroke="#fff6c8" stroke-width="5" opacity=".35"/><ellipse cx="60" cy="10" rx="21" ry="4.6" fill="none" stroke="#ffd84d" stroke-width="2.2"/><rect x="19" y="22" width="82" height="15" rx="6" fill="url(#cg-ivory)" stroke="#d9b54a" stroke-width="1"/><rect x="19" y="32.5" width="82" height="4.5" rx="2" fill="url(#cg-gold)"/><circle cx="60" cy="28" r="2.6" fill="#8ff0ff" stroke="#fff" stroke-width=".8"/>'}
+};
+const caseSVG=(c,cl='')=>{const a=CART[c.art]||CART.rust;return`<svg${cl?` class="${cl}"`:''} viewBox="0 0 120 80" overflow="visible" aria-hidden="true"><g class="cbody">${a.b}<rect class="cglow" x="16" y="31" width="88" height="4" rx="2" fill="#fff3b0" opacity="0"/>${a.g}</g><g class="clid">${a.l}</g></svg>`};
+$('kdefs').insertAdjacentHTML('beforeend',CASEDEFS);
+const PADLOCK='<svg class="cpad" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#1a1f2d" stroke="#fff" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.6" fill="#fff"/></svg>';
 /* Fusion : [début du manche, fin du manche, début de la lame] pour chaque forme */
 const GEO={kitchen:[6,54,54],hunting:[6,55,55],butterfly:[1,68,68],dagger:[5,53,53],machete:[4,44,44],cleaver:[6,50,50],karambit:[4,70,70],tanto:[6,61,61],bowie:[4,55,55],kukri:[4,46,46],throwing:[14,44,40],swiss:[6,88,84],stiletto:[3,56,56],bread:[4,50,50],kris:[4,56,56],scimitar:[6,52,52],trench:[2,55,55],seax:[4,56,56],divine:[4,61,61],mystery:[2,58,58],pocket:[5,61,61],bayonet:[4,52,52]};
 const SEYS=['#dfe7ff','#fbfcff','#8ea5ee'];
@@ -1062,12 +1326,18 @@ function renderLockers(){
     :`<p class="lempty">${wtab==='ok'?'Aucun mot appris pour l\'instant. Un mot entre ici après deux réussites du premier coup, sans indice.':'Les mots que tu as déjà croisés apparaîtront ici avec leur niveau.'}</p>`;
 }
 function renderEquip(){
-  const k=eqI(),own=KN.filter(x=>D.kn[x.id]).length;
-  $('kO').textContent=own;$('kT').textContent=KN.length;$('kC').textContent=D.opened||0;
-  const eqv=$('eqv');
-  if(k){eqv.style.setProperty('--rc',k.col);eqv.innerHTML=k.svg;$('eqi').innerHTML=`<div class="knm" lang="en">${esc(k.name)}</div><div class="knf">${esc(k.fin)}</div><span class="rar" style="--rc:${k.col}">${k.rar}</span> <span style="font-size:14px;color:#c9d0e2;white-space:nowrap">+${pc(k.bonus)} de points</span>`}
-  else{eqv.style.removeProperty('--rc');eqv.innerHTML='<p class="none">Aucun couteau équipé</p>';$('eqi').innerHTML=`<p style="font-size:14px;color:#c9d0e2;margin:0">${D.freeCase>0?(D.opened?'Tu as une caisse offerte : ouvre-la pour gagner un couteau.':'Ta première caisse est offerte : ouvre-la pour gagner ton premier couteau.'):'Ouvre une caisse pour gagner un couteau, puis équipe-le dans ton casier.'}</p>`}
-  $('cbc').textContent=D.freeCase>0?`${D.freeCase} offerte${D.freeCase>1?'s':''}`:'dès 150 pts';
+  const k=eqI(),own=KN.filter(x=>D.kn[x.id]).length,L=learnedN(),eqv=$('eqv'),box=eqv.closest('.equip');
+  $('kO').textContent=own;$('kT').textContent=KN.length;$('kC').textContent=D.opened||0;$('kB').style.width=(own/KN.length*100).toFixed(1)+'%';
+  if(k){const t=k.bonus>=1?'d':k.bonus>=.6?'m':k.bonus>=.35?'l':k.bonus>=.2?'e':'c';box.style.setProperty('--rc',k.col);box.dataset.t=t;
+    if(eqv.dataset.k!==k.id+k.bonus){eqv.dataset.k=k.id+k.bonus;eqv.innerHTML=`<i class="eqrays" aria-hidden="true"></i><i class="eqfloor" aria-hidden="true"></i><div class="eqk">${k.svg}</div><i class="eqshine" aria-hidden="true"></i>${t!=='c'?'<i class="eqsp s1"></i><i class="eqsp s2"></i><i class="eqsp s3"></i>':''}`}
+    $('eqr').innerHTML=`<span class="rar" style="--rc:${k.col}">${k.rar}</span>`;
+    $('eqi').innerHTML=`<div class="knm" lang="en">${esc(k.name)}</div><div class="knf">${esc(k.fin)}</div><div class="eqb"><b>+${pc(k.bonus)}</b><span>de points à chaque bonne réponse</span></div>`}
+  else{box.style.removeProperty('--rc');delete box.dataset.t;if(eqv.dataset.k!=='-'){eqv.dataset.k='-';eqv.innerHTML=`<i class="eqrays" aria-hidden="true"></i><i class="eqfloor" aria-hidden="true"></i><div class="eqk eqghost" aria-hidden="true">${knifeSVG(KN.find(k=>k.r===3)||KN[0])}</div><i class="eqq" aria-hidden="true">?</i><p class="none">Aucun couteau équipé</p>`}$('eqr').innerHTML='';
+    $('eqi').innerHTML=`<p class="eqnone">${D.freeCase>0?(L<CASES[0].need?`Apprends ${CASES[0].need} mots pour débloquer ta première caisse : elle est offerte.`:D.opened?'Tu as une caisse offerte : ouvre-la pour gagner un couteau.':'Ta première caisse est offerte : ouvre-la pour gagner ton premier couteau.'):'Ouvre une caisse pour gagner un couteau, puis équipe-le dans ton casier.'}</p>`}
+  const nx=CASES.find(c=>L<c.need);
+  $('eqg').innerHTML=nx?`<div class="eqgt"><span>Prochaine caisse</span><b>${nx.fr}</b></div><div class="eqgb" style="--rc:${RAR[nx.top].col}"><i style="width:${(L/nx.need*100).toFixed(1)}%"></i></div><div class="eqgn"><span>${L} / ${mw(nx.need)}</span><span>jusqu'à <b style="color:${RAR[nx.top].col}">${RAR[nx.top].fr}</b></span></div>`
+    :!D.myst?`<div class="eqgt"><span>Couteau mystère</span><b>${Math.min(L,MYST_N).toLocaleString('fr-FR')} / ${MYST_N.toLocaleString('fr-FR')} mots</b></div><div class="eqgb" style="--rc:#19e3d0"><i style="width:${(Math.min(L,MYST_N)/MYST_N*100).toFixed(1)}%"></i></div>`:'';
+  $('cbc').textContent=L<CASES[0].need?`à ${CASES[0].need} mots`:D.freeCase>0?`${D.freeCase} offerte${D.freeCase>1?'s':''}`:`dès ${CASES[0].cost} pts`;
   const ps=D.pst||0;
   $('bdg').innerHTML=(streak>=3?`<span class="badge fire" title="Bonnes réponses d'affilée">Série de ${streak}</span>`:'')+(ps?`<span class="badge pf" title="Manches parfaites d'affilée">★ ${ps} parfaite${ps>1?'s':''}${pB()?` +${pc2(pB())}`:''}</span>`:'')+(k?`<span class="badge">Couteau +${pc(k.bonus)}</span>`:'');
   if(k){const one=(f,a,b)=>finStops(f).map((c,i,s)=>[a+i/(s.length-1)*(b-a),c]),st=k.f1===k.f2?one(k.f1,0,1):[...one(k.f1,0,.45),...one(k.f2,.55,1)];
@@ -1082,12 +1352,13 @@ const cm=$('cm'),strip=$('strip');let ci=0,opening=false,openId=0;
 const learnedN=()=>learnedIn(ALLW);
 function renderCases(){
   const L=learnedN();
-  $('cases').innerHTML=CASES.map((c,i)=>{const n=needOf(c),lk=L<n;return`<button class="case${lk?' clk':''}" data-c="${i}" aria-pressed="${i===ci}">${caseSVG(c)}<b>${c.fr}</b><span class="cp">${i===0&&D.freeCase>0?'offerte':c.cost.toLocaleString('fr-FR')+' pts'}</span><span>${lk?`${mw(n)} requis`:c.sub}</span><span class="cst" style="--rc:${RAR[KN.find(k=>k.id===c.star).r].col}">${RAR[KN.find(k=>k.id===c.star).r].fr}</span></button>`}).join('');
+  $('cases').innerHTML=CASES.map((c,i)=>{const n=needOf(c),lk=L<n,r=RAR[c.top],fr=i===0&&D.freeCase>0;
+    return`<button class="case${lk?' clk':''}" data-c="${i}" data-art="${c.art}" aria-pressed="${i===ci}" style="--rc:${r.col}"><span class="ctop"><i>Jusqu'à </i><b>${r.fr}</b></span><span class="cart">${caseSVG(c)}${lk?PADLOCK:''}</span><b class="cn">${c.fr}</b><span class="cp">${fr&&!lk?'offerte':c.cost.toLocaleString('fr-FR')+' pts'}</span>${lk?`<span class="cneed" aria-hidden="true"><i style="width:${Math.min(100,L/n*100).toFixed(1)}%"></i></span><span class="cnt2">${L} / ${mw(n)}</span>`:`<span class="csub">${c.sub}</span>`}</button>`}).join('');
   const c=CASES[ci],need=needOf(c),lk=L<need,free=ci===0&&D.freeCase>0,can=!lk&&(free||D.score>=c.cost),b=$('copen');
-  b.disabled=opening||!can;b.textContent=opening?'Ouverture…':free?'Ouvrir gratuitement':`Ouvrir pour ${c.cost.toLocaleString('fr-FR')} pts`;
-  const nn=Math.min(capOf(c),need+c.step),nx=!c.step&&need?` Il faudra toujours ${mw(need)}, pas plus.`:nn>need?` Ensuite, il faudra ${mw(nn)} pour la rouvrir.`:need?` C'est le maximum pour cette caisse : ${mw(need)}.`:'';
-  $('cbal').textContent=lk?`Il te faut ${mw(need)} pour cette caisse, tu en as ${L}.`:(free?(D.opened?(D.freeCase>1?`Cette caisse est offerte (${D.freeCase} offertes).`:'Cette caisse est offerte.'):'Ta première caisse est offerte.'):D.score>=c.cost?`Tu as ${D.score.toLocaleString('fr-FR')} points.`:`Tu as ${D.score.toLocaleString('fr-FR')} points, encore ${(c.cost-D.score).toLocaleString('fr-FR')} à gagner.`)+nx;
-  $('odds').innerHTML=RAR.map((r,i)=>!c.odds[i]?'':`<div class="odd" style="--rc:${r.col}">${r.fr}<b>${c.odds[i].toLocaleString('fr-FR')} %</b>+${pc(r.bonus)} de points</div>`).join('');
+  b.disabled=opening||!can;b.textContent=opening?'Ouverture…':lk?`Se débloque à ${mw(need)}`:free?'Ouvrir gratuitement':`Ouvrir pour ${c.cost.toLocaleString('fr-FR')} pts`;
+  $('cbal').textContent=lk?`Encore ${need-L} mot${need-L>1?'s':''} à apprendre pour débloquer cette caisse.`:(free?(D.opened?(D.freeCase>1?`Cette caisse est offerte (${D.freeCase} offertes).`:'Cette caisse est offerte.'):'Ta première caisse est offerte.'):D.score>=c.cost?`Tu as ${D.score.toLocaleString('fr-FR')} points.`:`Tu as ${D.score.toLocaleString('fr-FR')} points, encore ${(c.cost-D.score).toLocaleString('fr-FR')} à gagner.`);
+  const ev=Math.round(RAR.reduce((a,r,i)=>a+(c.odds[i]||0)/100*r.sell,0));
+  $('odds').innerHTML=RAR.map((r,i)=>!c.odds[i]?'':`<div class="odd" style="--rc:${r.col}">${r.fr}<b>${c.odds[i].toLocaleString('fr-FR')} %</b>+${pc(r.bonus)} de points<small>revente ${r.sell.toLocaleString('fr-FR')} pts</small></div>`).join('')+`<p class="cev">Revente moyenne d'un couteau de cette caisse : <b>${ev.toLocaleString('fr-FR')} pts</b>.</p>`;
 }
 const stripHTML=items=>items.map(k=>`<div class="it2" style="--rc:${RAR[k.r].col}">${knifeSVG(k)}</div>`).join('');
 function rollR(c){let x=Math.random()*100;for(let i=0;i<RAR.length;i++){x-=c.odds[i]||0;if(x<0)return i}return 0}
@@ -1171,7 +1442,7 @@ function renderForge(){
     res.innerHTML=`${fout&&fout.m==='crit'?'<span class="fnew crit">Fusion critique !</span>':fout&&fout.m==='fail'?'<span class="fnew fail">Fusion ratée</span>':'<span class="fnew">Nouveau !</span>'}${p.svg}<b lang="en">${esc(p.name)}</b><span class="knf">${esc(p.fin)}</span><span class="fh">+${pc(p.bonus)} de points</span>${D.eq===p.id?'<span class="fh"><b>Équipé.</b></span>':`<button class="ghost2" data-eq="${p.id}">Équiper</button>`}`;
     $('fbal').textContent=fout&&fout.m==='crit'?`Fusion critique ! Bonus : (${pc(fout.a)} + ${pc(fout.b)}) ÷ 1,5 = ${pc(p.bonus)}.`:fout&&fout.m==='fail'?`Fusion ratée : le bonus n'augmente pas, c'est juste la moyenne des deux, ${pc(p.bonus)}.`:'Fusion réussie, le nouveau couteau est dans ton casier.'}
   else{res.style.removeProperty('--rc');res.className='fres empty';res.innerHTML='<span class="fq">?</span><span class="fh">Ton nouveau couteau</span>';
-    $('fbal').textContent=fsel[0]||fsel[1]?'Choisis un deuxième couteau.':'Choisis deux couteaux : le premier donne la lame, le second le manche.'}
+    $('fbal').textContent=fsel[0]||fsel[1]?'Choisis un deuxième couteau.':''}
   $('fgo').disabled=!full||fbusy;$('fsw').disabled=!full||fbusy;
   const one=(fsel[0]&&!fsel[1])?fsel[0]:(!fsel[0]&&fsel[1])?fsel[1]:null,sb=$('fsell');
   sb.hidden=!one;if(one){const k=info(one);sb.textContent=`Revendre ${k.name} : +${k.sell.toLocaleString('fr-FR')} pts`;sb.dataset.id=one}
@@ -1469,6 +1740,7 @@ D.friends=D.friends&&typeof D.friends==='object'?D.friends:{};
 D.du=Object.assign({out:{},seen:{},hist:[]},D.du&&typeof D.du==='object'?D.du:{});
 const DU_TIME=60000,DU_N=6,DU_BOARDS=10,DU_HARD=2,DU_TOT=DU_N*DU_BOARDS;
 const DU_RULES='Une minute chrono, les mêmes mots pour vous deux, avec des mots difficiles dans chaque tableau. Pas d\'indice ni de traduction. Chaque paire trouvée du premier coup rapporte 1 point, et un nouveau tableau arrive dès que le précédent est fini. À égalité de points, celui qui a fait le moins d\'erreurs gagne. Le gagnant remporte les deux couteaux misés. Le duel ne change ni tes points ni tes mots appris.';
+const DU_LIST='<ul class="drules"><li><i aria-hidden="true">⏱️</i><span><b>1 minute</b> chrono, les mêmes mots pour vous deux</span></li><li><i aria-hidden="true">🎯</i><span><b>1 point</b> par paire trouvée du premier coup</span></li><li><i aria-hidden="true">⚖️</i><span>À égalité, le <b>moins d\'erreurs</b> gagne</span></li><li><i aria-hidden="true">🔪</i><span>Le gagnant remporte <b>les deux couteaux</b> misés</span></li></ul><p class="lnote" style="margin:8px 0 0">Pas d\'indice ni de traduction. Le duel ne change ni tes points ni tes mots appris.</p>';
 const HARDW=CATS.filter(c=>c.hard).flatMap(c=>c.items);
 const rid=()=>(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,10);
 const pts=n=>`${n} point${n>1?'s':''}`;
@@ -1773,7 +2045,7 @@ function renderDuels(){
   const hi=D.du.hist.slice(0,12);
   if(hi.length)h+=`<p class="dh">Derniers duels</p><ul class="dli">${hi.map(x=>{const lab=x.res==='win'?'Gagné':x.res==='loss'?'Perdu':'Égalité',k=x.res==='win'?betInfo(x.theirs):x.res==='loss'?betInfo(x.mine):null;
     return`<li class="${x.res}"><span><b class="res">${lab}</b> contre <b>${esc(x.vs.name)}</b>${x.live?' en direct':''} · ${x.s} à ${x.os}${k?` · ${x.res==='win'?'gagné':'perdu'} : <span lang="en">${esc(k.name)}</span>`:''}</span>${x.code?`<span class="lnote" style="margin:0">Envoie ce code à ${esc(x.vs.name)} pour régler le duel de son côté :</span><span class="dcode"><input class="lin" readonly value="${esc(x.code)}" aria-label="Code du résultat pour ${esc(x.vs.name)}"><button class="ghost2" data-cpy>Copier</button></span>`:''}</li>`}).join('')}</ul>`;
-  if(!DS&&!d&&!v)h+=`<p class="lnote" style="margin:14px 0 0">${DU_RULES}</p>`;
+  if(!DS&&!d&&!v)h+=DU_LIST;
   $('dbox').innerHTML=h;
 }
 function copyIn(inp,b){
@@ -1835,14 +2107,14 @@ $('dbox').addEventListener('click',e=>{
     const o=D.du.out[c.dataset.cancel];if(o){giveBet(o.bet);delete D.du.out[o.id];save();render();renderDuels()}}
 });
 /* Roue du jour : une fois par jour, on mise les points qu'on veut */
-const WK={x0:{m:0,lab:'Perdu',col:'#b3263a'},h:{m:.5,lab:'×0,5',col:'#6a3dbd'},x1:{m:1,lab:'Rien',col:'#4a5370'},x15:{m:1.5,lab:'×1,5',col:'#2457d6'},x2:{m:2,lab:'×2',col:'#13844a'},x3:{m:3,lab:'×3',col:'#0b7a8c'},cs:{m:1,lab:'Caisse',col:'#d06a0a'},x10:{m:10,lab:'×10',col:'#b8890a'}};
-const WS=['x0','x15','x1','h','x2','x0','x1','x15','h','x10','x0','x1','x15','h','x3','x0','x1','x2','x15','h','x0','cs','x0','x1'];
+const WK={x0:{m:0,lab:'Perdu',col:'#b3263a'},h:{m:.5,lab:'×0,5',col:'#6a3dbd'},x1:{m:1,lab:'Rien',col:'#4a5370'},x15:{m:1.5,lab:'×1,5',col:'#2457d6'},x2:{m:2,lab:'×2',col:'#13844a'},x3:{m:3,lab:'×3',col:'#0b7a8c'},cs:{m:1,lab:'Caisse',col:'#d06a0a'},x5:{m:5,lab:'×5',col:'#c0267a'},x10:{m:10,lab:'×10',col:'#b8890a'}};
+const WS=['x15','x0','x2','x1','x15','h','x3','x15','x0','x2','cs','x15','h','x10','x1','x15','x0','x2','x15','h','x1','x5','x15','x2','x0','cs','x15','h','x3','x1','x15','x2'];
 const WSTEP=360/WS.length,wm=$('wm'),wrot=$('wrot');
 let wAng=0,wBusy=false;
 {const r=100,a=2*Math.PI/WS.length;let s='';
   WS.forEach((k,i)=>{const a0=(i-.5)*a-Math.PI/2,a1=(i+.5)*a-Math.PI/2,c=WK[k];
     s+=`<path d="M0 0L${(r*Math.cos(a0)).toFixed(2)} ${(r*Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(r*Math.cos(a1)).toFixed(2)} ${(r*Math.sin(a1)).toFixed(2)}Z" fill="${c.col}"/>`;
-    s+=`<text transform="rotate(${(i*WSTEP).toFixed(2)}) translate(0 -64) rotate(-90)" class="wtx${k==='x10'?' jp':''}">${c.lab}</text>`});
+    s+=`<text transform="rotate(${(i*WSTEP).toFixed(2)}) translate(0 -64) rotate(-90)" class="wtx${k==='x10'||k==='x5'?' jp':''}">${c.lab}</text>`});
   WS.forEach((_,i)=>{const t=(i+.5)*a-Math.PI/2;s+=`<line x1="0" y1="0" x2="${(100*Math.cos(t)).toFixed(2)}" y2="${(100*Math.sin(t)).toFixed(2)}" class="wsep"/><circle cx="${(96*Math.cos(t)).toFixed(2)}" cy="${(96*Math.sin(t)).toFixed(2)}" r="2.3" class="wpeg"/>`});
   wrot.innerHTML=s;}
 const wpct=k=>{const n=WS.filter(x=>x===k).length;return(Math.round(n/WS.length*1000)/10).toLocaleString('fr-FR')+' %'};
@@ -1854,7 +2126,7 @@ function wheelMsg(w){
   return w.k==='x0'?`<b>Perdu.</b> Ta mise de ${fmtP(w.s)} points est partie.`
     :w.k==='h'?`<b>×0,5.</b> Tu récupères ${fmtP(w.s+w.g)} points sur ${fmtP(w.s)}.`
     :w.k==='x1'?'<b>Rien.</b> Ni gagné ni perdu : tu récupères ta mise.'
-    :w.k==='cs'?'<b>Caisse offerte !</b> Tu récupères ta mise et une caisse Scimitar gratuite.'
+    :w.k==='cs'?'<b>Caisse offerte !</b> Tu récupères ta mise et une Caisse Rouillée gratuite.'
     :w.k==='x10'?`<b>Jackpot ×10 !</b> Tu gagnes ${fmtP(w.g)} points.`
     :`<b>${c.lab} !</b> Tu gagnes ${fmtP(w.g)} points.`;
 }
@@ -1960,6 +2232,7 @@ function applySave(o){
   }
   if(o.friends&&typeof o.friends==='object')for(const f of Object.values(o.friends)){const e=cleanEntry(f);if(e&&e.pid)addFriend(e,f.at)}
   if(typeof o.eq==='string'&&owns(o.eq))D.eq=o.eq;reEquip();
+  delete D.cul;delete D.cdone;
   save();render();if(!lm.hidden)renderLB();updateRank();
 }
 let SVP=null;
@@ -2043,7 +2316,7 @@ function start(data){
   else if(dd)resumeDuel(dd);
   else if(okR(D.r)){R=D.r;R.bad=null;streak=Math.max(0,Math.floor(Number(D.sk))||0);R.cat=R.cat||D.cat;const lost=checkPst();render();if(R.fin)showDone();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),1200)}
   else{newRound(D.cat,!D.seen);if(!D.seen){D.seen=true;save()}}
-  const ch=$('chips'),a=ch.querySelector('[aria-pressed=true]');if(a){const ar=a.getBoundingClientRect(),cr=ch.getBoundingClientRect();if(ar.right>cr.right)ch.scrollLeft+=ar.right-cr.right+8}
+  const ch=$('chips'),a=ch.querySelector('[aria-pressed=true]:not(.fin)');if(a){const ar=a.getBoundingClientRect(),cr=ch.getBoundingClientRect();if(ar.right>cr.right)ch.scrollLeft+=ar.right-cr.right+8}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 /* Cadeaux de points du créateur du jeu pour un joueur précis : une seule fois, retenu dans la sauvegarde */
