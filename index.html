@@ -723,6 +723,38 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 .eqq{position:absolute;left:50%;top:40%;translate:-50% -50%;font:700 54px/1 var(--disp);font-style:normal;color:#fff;opacity:.85;text-shadow:0 0 20px rgba(143,211,255,.7);animation:eqbob 3.6s ease-in-out infinite}
 .eqv .none{place-items:end center;margin:0;padding-bottom:7%;font-size:14px;font-weight:600;color:#c9d0e2}
 @media(prefers-reduced-motion:reduce){.eqq{animation:none}}
+
+/* ===== v8 ===== */
+/* Bonus du couteau : le pourcentage au-dessus, le texte en dessous, jamais l'un sur l'autre (même à +100 % et plus) */
+.eqb{display:block;padding:10px 14px 12px}
+.eqb b{display:block;font-size:30px;line-height:1.05;white-space:nowrap;letter-spacing:0;padding-right:.15em}
+.eqb span{display:block;margin-top:4px;font-size:13px}
+@media(max-width:600px){.eqb b{font-size:28px}}
+
+/* Atelier : explication en un paragraphe court */
+.fhelp{margin:8px 52px 0 0;line-height:1.45}
+
+/* Duels par code : 3 étapes numérotées */
+.dstep{margin:14px 0 0;padding:14px;border-radius:14px;background:var(--s3);border:1px solid rgba(255,255,255,.09)}
+.dstep h3{display:flex;align-items:center;gap:10px;margin:0;font:600 19px/1.2 var(--disp);letter-spacing:-.01em;color:#fff}
+.dstep h3 i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#ffd84d;color:#2a2000;font:700 15px/1 Lexend,system-ui,sans-serif;font-style:normal;box-shadow:0 2px 0 #c79a00}
+.dstep .lnote{margin:8px 0 0}
+.dstep.d3{border-color:rgba(255,216,77,.5);background:linear-gradient(180deg,rgba(255,216,77,.08),transparent 60%),var(--s3)}
+.dstep.d3 .lform{margin:12px 0 0}
+.dstep.d3 .lin{flex:1 1 220px}
+.dstep .bal:empty{display:none}
+.dstep .bal{margin:8px 0 0}
+.dfr{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.dfr li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
+.dfr b{color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dfr .gold{width:auto;min-height:36px;padding:0 16px;font-size:14px;box-shadow:0 2px 0 #c79a00;flex:none}
+.dgoto{margin:10px 0 0}
+.dstep .dli{margin:10px 0 0}
+.dstep .dli li{background:rgba(255,255,255,.05)}
+.dstep .dcode .gold{width:auto;min-height:40px;padding:0 16px;font-size:14px;margin:0}
+.dwait{color:#aab3c9;font-size:12.5px;line-height:1.35}
+.dnext{max-width:540px}
+.done .dcode .btn{min-height:44px;padding:0 20px}
 .lscope{display:none}
 </style>
 </head>
@@ -743,6 +775,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <button class="hb pri" id="cb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v11H4z"/><path d="M3 5h18v4H3z"/><path d="M10 13h4"/></svg>Caisses <small id="cbc">1 offerte</small></button>
       <button class="hb" id="whOpen" aria-haspopup="dialog" aria-label="Roue du jour"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><span class="lbt">Roue du jour</span><i class="dot" id="whDot" hidden></i></button>
       <button class="hb" id="lbOpen" aria-haspopup="dialog" aria-label="Classement"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M9.5 17h5"/></svg><span class="lbt">Classement</span><small id="lbr" hidden></small></button>
+      <button class="hb" id="frOpen" aria-haspopup="dialog" aria-label="Amis"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.2" cy="9" r="2.7"/><path d="M16.3 14.1A5.5 5.5 0 0 1 22 19.6"/></svg><span class="lbt">Amis</span></button>
       <button class="hb" id="duOpen" aria-haspopup="dialog" aria-label="Duels"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L13 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg><span class="lbt">Duels</span><i class="dot" id="duDot" hidden></i></button>
     </nav>
   </div>
@@ -814,7 +847,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     <button class="wx" id="fx" aria-label="Fermer l'atelier de fusion">×</button>
     <div class="vents" aria-hidden="true"></div>
     <h2 id="ft">Atelier de fusion</h2>
-    <p class="lnote fhelp">Choisis 2 couteaux : le 1<sup>er</sup> donne la lame, le 2<sup>e</sup> le manche.</p><div class="fodds" aria-label="Résultats possibles"><span class="ok"><b>82,5 %</b>réussie</span><span class="cr"><b>2,5 %</b>critique</span><span class="ko"><b>15 %</b>ratée</span><span class="rv"><b>+25 %</b>à la revente</span></div>
+    <p class="lnote fhelp">Choisis deux couteaux : le premier donne la lame, le second le manche. Le nouveau bonus, c'est leurs deux bonus additionnés puis divisés par 1,75. 5&nbsp;% du temps, la fusion est critique (divisé par 1,5 seulement) ; 15&nbsp;% du temps, elle rate (la moyenne des deux). Les deux couteaux disparaissent, et le nouveau se revend 25&nbsp;% de plus qu'eux deux réunis.</p>
     <div class="forge" id="forge">
       <button class="fs empty" id="fsA"></button>
       <span class="fop" aria-hidden="true">+</span>
@@ -839,13 +872,13 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <ol class="lb" id="lbl"></ol>
     </div>
     <div class="lpanel" id="pFr" hidden>
-      <p class="lnote" style="margin:12px 0 0">Ton code ami : envoie-le à tes potes, et colle le leur juste en dessous. Pas besoin de passer par quelqu'un d'autre. Les codes de duel se collent au même endroit.</p>
+      <p class="lnote" style="margin:12px 0 0">Ton code ami : envoie-le à tes potes, et colle le leur juste en dessous. Pour défier un ami, touche « Défier » à côté de son nom.</p>
       <div class="lform"><input class="lin" id="lcv" readonly aria-label="Ton code ami"><button class="ghost2" id="lcc" type="button" data-cpy>Copier</button></div>
       <form class="lform" id="laf"><input class="lin" id="lai" aria-label="Coller un code" placeholder="Colle un code ami, de défi ou de résultat" autocomplete="off" spellcheck="false"><button class="gold" id="lab">Valider</button></form>
       <p class="bal" id="las" role="status"></p>
       <ol class="lb" id="lfl"></ol>
     </div>
-    <div class="lpanel" id="pDu" hidden><div id="dbox"></div></div>
+    <div class="lpanel" id="pDu" hidden><div id="dbox"></div><section class="dstep d3" id="dstep3"><h3><i>3</i>Colle le code de ton ami</h3><p class="lnote">Ton ami t'a défié ? Colle son code pour jouer. Tu l'as défié ? Colle le code résultat qu'il t'a renvoyé : le duel se termine et le gagnant récupère les couteaux.</p><form class="lform" id="dcf"><input class="lin" id="dci" aria-label="Coller un code de défi ou de résultat" placeholder="Colle le code ici" autocomplete="off" spellcheck="false"><button class="gold" id="dcb">Valider</button></form><p class="bal" id="dcs" role="status"></p></section><div id="dbox2"></div></div>
     <div class="lpanel" id="pSv" hidden>
       <p class="lnote" style="margin:12px 0 0">Ta progression est gardée dans ce navigateur. Si tu changes d'appareil ou de navigateur, si tu ouvres le jeu en navigation privée ou si tes données sont effacées, elle ne te suit pas. Copie ce code et garde-le (dans tes notes, ou envoie-le toi par message) : colle-le ici pour tout retrouver, sur n'importe quel appareil.</p>
       <div class="lform"><input class="lin" id="svv" readonly aria-label="Ton code de sauvegarde"><button class="ghost2" id="svc" type="button" data-cpy>Copier</button></div>
@@ -1422,7 +1455,7 @@ function sellOne(id){
   D.score+=k.sell;if(!owns(D.eq))D.eq=null;SND.sell();save();render();return k.sell;
 }
 /* Atelier de fusion */
-const FDIV=1.75,FCRIT=1.5,FP_FAIL=.15,FP_CRIT=.025;
+const FDIV=1.75,FCRIT=1.5,FP_FAIL=.15,FP_CRIT=.05;
 const fDiv=m=>m==='crit'?FCRIT:m==='fail'?2:FDIV;
 let fout=null;
 const fm=$('fm');let fsel=[null,null],fdone=null,fbusy=false;
@@ -1436,7 +1469,7 @@ function renderForge(){
   const full=fsel[0]&&fsel[1],res=$('fres');
   if(full){const A=info(fsel[0]),B=info(fsel[1]),p=fInfo(fuse(A,B));res.style.setProperty('--rc',p.col);res.className='fres';
     const s=A.bonus+B.bonus;
-    res.innerHTML=`${p.svg}<b lang="en">${esc(p.name)}</b><span class="knf">${esc(p.fin)}</span><span class="fh">+${pc(p.bonus)} de points · revente ${p.sell.toLocaleString('fr-FR')} pts</span><span class="fodd">2,5 % critique : +${pc(s/FCRIT)} · 15 % ratée : +${pc(s/2)}</span>`;
+    res.innerHTML=`${p.svg}<b lang="en">${esc(p.name)}</b><span class="knf">${esc(p.fin)}</span><span class="fh">+${pc(p.bonus)} de points · revente ${p.sell.toLocaleString('fr-FR')} pts</span><span class="fodd">5 % critique : +${pc(s/FCRIT)} · 15 % ratée : +${pc(s/2)}</span>`;
     $('fbal').textContent=`Bonus : (${pc(A.bonus)} + ${pc(B.bonus)}) ÷ 1,75 = ${pc(p.bonus)}`}
   else if(fdone&&owns(fdone)){const p=info(fdone);res.style.setProperty('--rc',p.col);res.className='fres made';
     res.innerHTML=`${fout&&fout.m==='crit'?'<span class="fnew crit">Fusion critique !</span>':fout&&fout.m==='fail'?'<span class="fnew fail">Fusion ratée</span>':'<span class="fnew">Nouveau !</span>'}${p.svg}<b lang="en">${esc(p.name)}</b><span class="knf">${esc(p.fin)}</span><span class="fh">+${pc(p.bonus)} de points</span>${D.eq===p.id?'<span class="fh"><b>Équipé.</b></span>':`<button class="ghost2" data-eq="${p.id}">Équiper</button>`}`;
@@ -1703,7 +1736,7 @@ function renderLB(){
   document.querySelectorAll('[data-ltab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ltab===ltab)));
   $('pRank').hidden=ltab!=='rank';$('pFr').hidden=ltab!=='fr';$('pDu').hidden=ltab!=='du';$('pSv').hidden=ltab!=='sv';
   $('lt').textContent=ltab==='rank'?'Classement':ltab==='fr'?'Amis':ltab==='sv'?'Sauvegarde':'Duels';
-  $('llive').hidden=!((ltab==='rank'&&LB.state==='ok')||(ltab==='du'&&RMS.on));
+  $('llive').hidden=!(ltab==='du'&&RMS.on);
   const st=ltab==='rank'?lbStatus():'';$('lst').textContent=st;$('lst').hidden=!st;
   if(ltab==='rank')renderRank();else if(ltab==='fr')renderFriends();else if(ltab==='sv')renderSave();else renderDuels();
 }
@@ -1730,6 +1763,7 @@ async function initLB(){
 }
 $('lbOpen').addEventListener('click',()=>{lbFrom='lbOpen';openLB('rank')});
 $('duOpen').addEventListener('click',()=>{lbFrom='duOpen';openLB('du')});
+$('frOpen').addEventListener('click',()=>{lbFrom='frOpen';openLB('fr')});
 $('lx').addEventListener('click',closeLB);
 lm.addEventListener('click',e=>{if(e.target===lm)closeLB()});
 $('lnf').addEventListener('submit',e=>{e.preventDefault();const v=cleanTxt($('lnick').value).slice(0,16);
@@ -1860,7 +1894,8 @@ function timeUp(){
   if(d.role==='live')endLive();else finishDuel();
 }
 const GRADE=t=>`<div class="grade"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="31" rx="47" ry="26" transform="rotate(-4 50 31)"/></svg>${t}</div>`;
-const codeBox=(c,l)=>`<div class="dcode"><input class="dcv" readonly value="${esc(c)}" aria-label="${l}"><button class="btn" data-cpy>Copier le code</button></div>`;
+const SHARE=typeof navigator.share==='function';
+const codeBox=(c,l)=>`<div class="dcode"><input class="dcv" readonly value="${esc(c)}" aria-label="${l}"><button class="btn" data-cpy>Copier le code</button>${SHARE?'<button class="btn" data-share>Partager</button>':''}</div>`;
 function resHTML(res,d,o){
   const vs=esc(d.vs.name),won=betInfo(o.bet),mine=betInfo(d.bet),fig=(k,t)=>`<figure>${k.svg}<figcaption>${t} <b lang="en">${esc(k.name)}</b></figcaption></figure>`;
   return`<p class="dres ${res}">${res==='win'?'Victoire !':res==='loss'?'Défaite':'Égalité'}</p><p>Toi : <b>${pts(d.score)}</b>, ${errs(d.err)} · ${vs} : <b>${pts(o.score)}</b>, ${errs(o.err)}${o.gone?' (parti avant la fin)':o.q?' (a abandonné)':''}</p><div class="dkn">${res==='win'?fig(won,'Tu gagnes')+fig(mine,'Tu gardes'):res==='loss'?fig(mine,'Tu perds'):fig(mine,'Tu récupères')}</div>`;
@@ -1875,14 +1910,14 @@ function finishDuel(){
     const code='DUEL2.'+b64e(JSON.stringify({v:2,id:d.id,from:me,to:d.vs.pid,bet:d.bet,score:d.score,err:d.err,words:d.words}));
     D.du.out[d.id]={v:2,id:d.id,vs:d.vs,bet:d.bet,score:d.score,err:d.err,at:Date.now(),code};
     const k=betInfo(d.bet);
-    h=`${GRADE(pts(d.score))}<p class="msg">Défi prêt !</p><p>${pts(d.score)} et ${errs(d.err)} en une minute. Envoie ce code à <b>${vs}</b> : il jouera les mêmes mots et devra faire mieux. Ton <span lang="en">${esc(k.name)}</span> est mis de côté jusqu'au résultat.</p>${codeBox(code,`Code du défi pour ${vs}`)}<p>Tu retrouves ce code dans Duels.</p><button class="ghost" id="dback">Retour au jeu</button>`;
+    h=`${GRADE(pts(d.score))}<p class="msg">Défi prêt !</p><p>${pts(d.score)} et ${errs(d.err)} en une minute. Envoie ce code à <b>${vs}</b> : il jouera les mêmes mots et devra faire mieux. Ton <span lang="en">${esc(k.name)}</span> est mis de côté jusqu'au résultat.</p>${codeBox(code,`Code du défi pour ${vs}`)}<p class="dnext"><b>Et après ?</b> Quand ${vs} aura joué, il te renverra un code résultat. Colle-le dans Duels, étape 3, pour terminer le duel.</p><button class="ghost" id="dback">Retour au jeu</button>`;
     SND.forge();
   }else{
     const o=d.opp,res=duelRes(d.score,d.err,o.score,o.err);
     if(res==='win'){giveBet(d.bet);giveBet(o.bet)}else if(res==='draw')giveBet(d.bet);
     const code='RES2.'+b64e(JSON.stringify({v:2,id:d.id,from:me,score:d.score,err:d.err,bet:d.bet}));
     D.du.hist.unshift({id:d.id,vs:d.vs,res,mine:d.bet,theirs:o.bet,s:d.score,os:o.score,code,at:Date.now()});
-    h=resHTML(res,d,o)+`<p>Envoie ce code à <b>${vs}</b> pour régler le duel de son côté.</p>${codeBox(code,`Code du résultat pour ${vs}`)}<button class="ghost" id="dback">Retour au jeu</button>`;
+    h=resHTML(res,d,o)+`<p class="dnext"><b>Dernière étape :</b> envoie ce code à <b>${vs}</b>. Il le collera dans Duels, étape 3, pour terminer le duel de son côté.</p>${codeBox(code,`Code du résultat pour ${vs}`)}<button class="ghost" id="dback">Retour au jeu</button>`;
     resSound(res);
   }
   D.du.hist=D.du.hist.slice(0,30);D.duel=null;save();render();
@@ -2003,7 +2038,7 @@ function liveUI(){
   $('duDot').hidden=!RMS.inc.size;
   if(lm.hidden)return;
   if(ltab==='du'&&!DS)renderDuels();else if(ltab==='fr')renderFriends();
-  $('llive').hidden=!((ltab==='rank'&&LB.state==='ok')||(ltab==='du'&&RMS.on));
+  $('llive').hidden=!(ltab==='du'&&RMS.on);
 }
 function startDuel(){
   if(!DS||!DS.pick||duelAct()||D.dlv||!D.nick)return;
@@ -2020,7 +2055,8 @@ function startDuel(){
 }
 const myKnives=()=>[...D.fu].sort((a,b)=>b.bonus-a.bonus).map(f=>f.id).concat([...KN].sort((a,b)=>b.r-a.r).filter(k=>D.kn[k.id]).map(k=>k.id));
 function renderDuels(){
-  const d=duelAct(),v=D.dlv,live=!!(RMS.room&&RMS.on);let h='';
+  const d=duelAct(),v=D.dlv,live=!!(RMS.room&&RMS.on),busy=!!(DS||d||v);let h='',h2='';
+  $('dstep3').hidden=busy;
   if(DS){
     const vs=esc(DS.vs.name),c=DS.ch,m=DS.mode,mine=myKnives();
     if(DS.pick&&!mine.includes(DS.pick))DS.pick=null;
@@ -2033,33 +2069,44 @@ function renderDuels(){
     h+=`<div class="crow"><button class="gold" id="dgo"${DS.pick&&!d&&!v?'':' disabled'}>${lab}</button><button class="ghost2" id="dno">Annuler</button><span class="bal">${DS.pick?`Tu mises ${esc(info(DS.pick).name)}.`:'Touche un couteau pour le miser.'}</span></div></div>`;
   }else if(d)h+=`<div class="dset"><h3>Duel en cours contre ${esc(d.vs.name)}</h3><p class="lnote">${pts(d.score)}. Ferme cette fenêtre pour continuer.</p></div>`;
   else if(v)h+=`<div class="dset"><h3>${v.host?`En attente de ${esc(v.name)}…`:`${esc(v.name)} va lancer le duel…`}</h3><p class="lnote">${v.host?'Ton défi est envoyé. Il a 90 secondes pour accepter, et le duel démarre tout seul.':'Le duel démarre dans quelques secondes.'} Ta mise : <span lang="en">${esc(betInfo(v.bet).name)}</span>.</p>${v.host?'<button class="ghost2" id="dlx">Annuler le défi</button>':''}</div>`;
-  if(live){h+='<p class="dh">En direct</p>';
-    const inc=[...RMS.inc.values()];
-    if(inc.length)h+=`<ul class="dli">${inc.map(i=>{const k=betInfo(i.bet);return`<li class="inv"><span><b>${esc(i.from.name)}</b> te défie en direct · sa mise : <span lang="en">${esc(k.name)}</span>, +${pc(k.bonus)}</span><span class="lact"><button class="gold" data-lacc="${esc(i.id)}">Répondre</button><button class="ghost2" data-ldec="${esc(i.id)}">Refuser</button></span></li>`}).join('')}</ul>`;
-    const on=online();
-    h+=on.length?`<p class="lnote">Connectés en ce moment :</p><ol class="lb">${on.map((r,i)=>rowHTML(deco({...r,key:r.pid,friend:!!D.friends[r.pid]}),i,`<span class="lact"><button class="gold" data-live="${esc(r.pid)}">Défier en direct</button></span>`)).join('')}</ol>`
-      :'<p class="lnote">Personne d\'autre n\'est connecté pour l\'instant. Dès qu\'un joueur ouvre le jeu, il apparaît ici et tu peux le défier en direct.</p>';
-  }else h+='<p class="lnote">Pour défier un ami, ouvre l\'onglet Amis et touche « Défier » à côté de son nom.</p>';
-  const out=Object.values(D.du.out).sort((a,b)=>b.at-a.at);
-  if(out.length)h+=`<p class="dh">Défis par code en attente</p><ul class="dli">${out.map(o=>{const k=betInfo(o.bet);return`<li><span>Défi pour <b>${esc(o.vs.name)}</b> · ton score : <b>${pts(o.score)}</b>, ${errs(o.err)} · ta mise : <span lang="en">${esc(k.name)}</span></span><span class="dcode"><input class="lin" readonly value="${esc(o.code)}" aria-label="Code du défi pour ${esc(o.vs.name)}"><button class="ghost2" data-cpy>Copier</button><button class="ghost2" data-cancel="${esc(o.id)}">Annuler</button></span></li>`}).join('')}</ul>`;
-  const hi=D.du.hist.slice(0,12);
-  if(hi.length)h+=`<p class="dh">Derniers duels</p><ul class="dli">${hi.map(x=>{const lab=x.res==='win'?'Gagné':x.res==='loss'?'Perdu':'Égalité',k=x.res==='win'?betInfo(x.theirs):x.res==='loss'?betInfo(x.mine):null;
-    return`<li class="${x.res}"><span><b class="res">${lab}</b> contre <b>${esc(x.vs.name)}</b>${x.live?' en direct':''} · ${x.s} à ${x.os}${k?` · ${x.res==='win'?'gagné':'perdu'} : <span lang="en">${esc(k.name)}</span>`:''}</span>${x.code?`<span class="lnote" style="margin:0">Envoie ce code à ${esc(x.vs.name)} pour régler le duel de son côté :</span><span class="dcode"><input class="lin" readonly value="${esc(x.code)}" aria-label="Code du résultat pour ${esc(x.vs.name)}"><button class="ghost2" data-cpy>Copier</button></span>`:''}</li>`}).join('')}</ul>`;
-  if(!DS&&!d&&!v)h+=DU_LIST;
-  $('dbox').innerHTML=h;
+  if(!busy){
+    const fr=Object.values(D.friends).map(f=>cleanEntry(f)).filter(f=>f&&f.pid).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+    h+=`<section class="dstep"><h3><i>1</i>Lance le défi</h3><p class="lnote">Choisis un ami, mise un couteau et joue ta minute.</p>${fr.length?`<ul class="dfr">${fr.map(f=>`<li><b>${esc(f.name)}</b><button class="gold" data-duel="${esc(f.pid)}" aria-label="Défier ${esc(f.name)}">Défier</button></li>`).join('')}</ul>`:`<p class="lnote">Ajoute d'abord un ami : échangez vos codes amis dans l'onglet Amis.</p><button class="ghost2 dgoto" data-goto="fr">Ajouter un ami</button>`}</section>`;
+    const out=Object.values(D.du.out).sort((a,b)=>b.at-a.at),now=Date.now(),back=D.du.hist.filter(x=>x.code&&now-(x.at||0)<7*864e5).slice(0,3);
+    const cb=(c,l)=>`<span class="dcode"><input class="lin" readonly value="${esc(c)}" aria-label="${l}"><button class="gold" data-cpy>Copier le code</button>${SHARE?'<button class="ghost2" data-share>Partager</button>':''}`;
+    h+=`<section class="dstep"><h3><i>2</i>Envoie ton code</h3>`+(out.length||back.length
+      ?`<ul class="dli">${out.map(o=>{const k=betInfo(o.bet);return`<li><span>Défi pour <b>${esc(o.vs.name)}</b> · ton score : <b>${pts(o.score)}</b>, ${errs(o.err)} · ta mise : <span lang="en">${esc(k.name)}</span></span>${cb(o.code,`Code du défi pour ${esc(o.vs.name)}`)}<button class="ghost2" data-cancel="${esc(o.id)}">Annuler</button></span><small class="dwait">Envoie ce code à ${esc(o.vs.name)}. Quand il aura joué, il te renverra un code résultat : colle-le à l'étape 3.</small></li>`}).join('')}${back.map(x=>`<li><span>Résultat pour <b>${esc(x.vs.name)}</b> : envoie-lui ce code, il le collera à l'étape 3 pour terminer le duel.</span>${cb(x.code,`Code du résultat pour ${esc(x.vs.name)}`)}</span></li>`).join('')}</ul>`
+      :'<p class="lnote">Après ta minute de jeu, ton code apparaît ici. Copie-le et envoie-le à ton ami par message.</p>')+'</section>';
+  }
+  if(!DS){
+    if(live){h2+='<p class="dh">En direct</p>';
+      const inc=[...RMS.inc.values()];
+      if(inc.length)h2+=`<ul class="dli">${inc.map(i=>{const k=betInfo(i.bet);return`<li class="inv"><span><b>${esc(i.from.name)}</b> te défie en direct · sa mise : <span lang="en">${esc(k.name)}</span>, +${pc(k.bonus)}</span><span class="lact"><button class="gold" data-lacc="${esc(i.id)}">Répondre</button><button class="ghost2" data-ldec="${esc(i.id)}">Refuser</button></span></li>`}).join('')}</ul>`;
+      const on=online();
+      h2+=on.length?`<p class="lnote">Connectés en ce moment :</p><ol class="lb">${on.map((r,i)=>rowHTML(deco({...r,key:r.pid,friend:!!D.friends[r.pid]}),i,`<span class="lact"><button class="gold" data-live="${esc(r.pid)}">Défier en direct</button></span>`)).join('')}</ol>`
+        :'<p class="lnote">Personne d\'autre n\'est connecté pour l\'instant. Dès qu\'un joueur ouvre le jeu, il apparaît ici et tu peux le défier en direct.</p>';
+    }
+    const hi=D.du.hist.slice(0,12);
+    if(hi.length)h2+=`<p class="dh">Derniers duels</p><ul class="dli">${hi.map(x=>{const lab=x.res==='win'?'Gagné':x.res==='loss'?'Perdu':'Égalité',k=x.res==='win'?betInfo(x.theirs):x.res==='loss'?betInfo(x.mine):null;
+      return`<li class="${x.res}"><span><b class="res">${lab}</b> contre <b>${esc(x.vs.name)}</b>${x.live?' en direct':''} · ${x.s} à ${x.os}${k?` · ${x.res==='win'?'gagné':'perdu'} : <span lang="en">${esc(k.name)}</span>`:''}</span></li>`}).join('')}</ul>`;
+    if(!busy)h2+='<p class="dh">Règles</p>'+DU_LIST;
+  }
+  $('dbox').innerHTML=h;$('dbox2').innerHTML=h2;
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const inp=b.parentElement.querySelector('input');if(!inp||!inp.value)return;
+  navigator.share({text:inp.value}).catch(err=>{if(!err||err.name!=='AbortError')copyIn(inp,b)})});
 function copyIn(inp,b){
   const t=b.textContent,ok=()=>{b.textContent='Copié !';setTimeout(()=>b.textContent=t,1800)};
   const fb=()=>{inp.focus();inp.select();b.textContent='Sélectionné, copie-le'};
   try{navigator.clipboard.writeText(inp.value).then(ok,fb)}catch(e){fb()}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cpy]');if(!b)return;const inp=b.parentElement.querySelector('input');if(!inp||!inp.value||/^Préparation/.test(inp.value))return;copyIn(inp,b);if(b.id==='svc'){D.bk=learnedN();save()}});
-$('laf').addEventListener('submit',async e=>{
-  e.preventDefault();const out=$('las'),t=$('lai').value.trim();out.textContent='';
+async function useCode(t,out,inp){
+  out.textContent='';
   if(/^VOC1\./.test(t)){
     const en=readCode(t);if(!en){out.textContent='Ce code ami n\'est pas valide.';return}
     if(en.pid===D.pid){out.textContent='C\'est ton propre code : envoie-le à tes potes.';return}
-    const isNew=addFriend(en,(readPay(t,'VOC1')||{}).at);save();$('lai').value='';renderLB();updateRank();
+    const isNew=addFriend(en,(readPay(t,'VOC1')||{}).at);save();inp.value='';renderLB();updateRank();
     let msg=isNew?`${en.name} est maintenant ton ami.`:`Score de ${en.name} mis à jour.`;
     if(LB.admin&&LB.db){try{await LB.db.doc('scores/c-'+en.pid).set({...en,at:Date.now(),via:'code'});msg+=' Ajouté aussi au classement de tout le monde.'}catch(err){}}
     out.textContent=msg;return;
@@ -2072,16 +2119,18 @@ $('laf').addEventListener('submit',async e=>{
     if(c.to!==D.pid){out.textContent=`Ce défi de ${c.from.name} a été lancé pour quelqu'un d'autre.`;return}
     if(D.du.seen[c.id]){out.textContent='Tu as déjà joué ce défi.';return}
     if(duelAct()||D.dlv){out.textContent='Termine d\'abord ton duel en cours.';return}
-    addFriend(c.from,c.fat);save();$('lai').value='';
+    addFriend(c.from,c.fat);save();inp.value='';
     DS={mode:'accept',vs:{pid:c.from.pid,name:c.from.name},ch:c,pick:null};ltab='du';renderLB();updateRank();return;
   }
   if(/^RES2\./.test(t)){
     const r=readRes(t);if(!r){out.textContent='Ce code de résultat n\'est pas valide.';return}
-    const msg=applyRes(r);out.textContent=msg;if(!/^Ce /.test(msg))$('lai').value='';renderLB();updateRank();return;
+    const msg=applyRes(r);out.textContent=msg;if(!/^Ce /.test(msg))inp.value='';renderLB();updateRank();return;
   }
-  if(/^SAVE1\./.test(t.replace(/\s+/g,''))){$('svi').value=t;$('lai').value='';ltab='sv';renderLB();loadSave();return}
+  if(/^SAVE1\./.test(t.replace(/\s+/g,''))){$('svi').value=t;inp.value='';ltab='sv';renderLB();loadSave();return}
   out.textContent='Ce code n\'est pas reconnu. Un code ami commence par VOC1, un défi par DUEL2, un résultat par RES2, une sauvegarde par SAVE1.';
-});
+}
+$('laf').addEventListener('submit',e=>{e.preventDefault();useCode($('lai').value.trim(),$('las'),$('lai'))});
+$('dcf').addEventListener('submit',e=>{e.preventDefault();useCode($('dci').value.trim(),$('dcs'),$('dci'))});
 function askDuel(pid,mode){
   if(!D.nick){$('las').textContent='Choisis d\'abord un pseudo.';ltab='fr';renderLB();return}
   if(duelAct()||D.dlv){toast('Termine d\'abord ton duel en cours.');return}
@@ -2094,7 +2143,9 @@ $('lfl').addEventListener('click',e=>{
   const u=e.target.closest('[data-unf]');
   if(u){if(!u.dataset.armed){u.dataset.armed='1';u.textContent='Confirmer';return}delete D.friends[u.dataset.unf];save();renderLB();updateRank()}
 });
-$('dbox').addEventListener('click',e=>{
+const dClick=e=>{
+  const dv=e.target.closest('[data-duel]');if(dv){askDuel(dv.dataset.duel,'new');return}
+  const gt=e.target.closest('[data-goto]');if(gt){ltab=gt.dataset.goto;renderLB();return}
   const b=e.target.closest('[data-bet]');if(b&&DS){DS.pick=b.dataset.bet;renderDuels();const nb=$('dbox').querySelector(`[data-bet="${DS.pick}"]`);if(nb)nb.focus({preventScroll:true});return}
   if(e.target.closest('#dgo')){startDuel();return}
   if(e.target.closest('#dno')){DS=null;renderDuels();return}
@@ -2105,7 +2156,8 @@ $('dbox').addEventListener('click',e=>{
   const c=e.target.closest('[data-cancel]');
   if(c){if(!c.dataset.armed){c.dataset.armed='1';c.textContent='Confirmer l\'annulation';return}
     const o=D.du.out[c.dataset.cancel];if(o){giveBet(o.bet);delete D.du.out[o.id];save();render();renderDuels()}}
-});
+};
+$('dbox').addEventListener('click',dClick);$('dbox2').addEventListener('click',dClick);
 /* Roue du jour : une fois par jour, on mise les points qu'on veut */
 const WK={x0:{m:0,lab:'Perdu',col:'#b3263a'},h:{m:.5,lab:'×0,5',col:'#6a3dbd'},x1:{m:1,lab:'Rien',col:'#4a5370'},x15:{m:1.5,lab:'×1,5',col:'#2457d6'},x2:{m:2,lab:'×2',col:'#13844a'},x3:{m:3,lab:'×3',col:'#0b7a8c'},cs:{m:1,lab:'Caisse',col:'#d06a0a'},x5:{m:5,lab:'×5',col:'#c0267a'},x10:{m:10,lab:'×10',col:'#b8890a'}};
 const WS=['x15','x0','x2','x1','x15','h','x3','x15','x0','x2','cs','x15','h','x10','x1','x15','x0','x2','x15','h','x1','x5','x15','x2','x0','cs','x15','h','x3','x1','x15','x2'];
