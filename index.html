@@ -1060,6 +1060,35 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 .medb[aria-pressed=true] .medi{box-shadow:0 0 0 1.5px #ffd84d,0 0 10px rgba(255,216,77,.8)}
 .medb:focus-visible .medi{outline:2px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.medi::after{animation:none}}
+
+/* ===== v13 ===== */
+/* Prénom sous le titre : plus grand */
+.pname{gap:9px;font-size:21px;margin-left:4px}
+.pname svg{width:21px;height:21px}
+@media(max-width:600px){.pname{font-size:19px}.pname svg{width:19px;height:19px}}
+
+/* Fenêtre « Comment tu t'appelles ? » au premier lancement */
+.nmod{z-index:20}
+.nmc{width:min(440px,100%);padding:22px 22px 18px;display:grid;justify-items:start}
+.nmc .nmplt{justify-self:center;margin:4px 0 16px;padding:12px 30px 10px;max-width:100%;box-sizing:border-box}
+.nmc .nmplt b{font-size:22px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nmc .nmplt::after{animation-delay:.2s}
+.ccard.nmc h2{margin:0;font-size:clamp(23px,5.6vw,28px);line-height:1.15}
+.nmc .lnote{margin:8px 0 14px}
+.nmf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%}
+.nmf .lin{min-height:50px;font-size:18px}
+.nmf .gold{width:auto;margin:0;padding:0 22px;min-height:50px}
+.nmst{margin:8px 0 0;min-height:1.3em;color:#ffb3bd}
+@media(max-width:400px){.nmf{grid-template-columns:minmax(0,1fr)}.nmf .gold{width:100%}}
+
+/* ===== v14 ===== */
+/* Titres des animations : le dégradé couvre aussi les jambages (g, p, q, y) et les accents */
+.fxo .fxl,.x5w .fxl{padding:.12em .08em .22em;margin:-.12em -.08em -.22em}
+/* Médaillon des caisses : posé dans la ligne, collé au dernier mot du titre (même sur deux lignes),
+   centré sur les minuscules (vertical-align:middle = ligne de base + moitié de la hauteur d'x) */
+.cth{display:block;margin-right:52px;font-family:var(--disp);font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.1;white-space:nowrap}
+.ccard .cth h2{display:inline;white-space:normal;font-size:inherit;line-height:inherit}
+.cth .medb{display:inline-grid;vertical-align:middle;margin:-12px -12px -12px 4px}
 .lscope{display:none}
 </style>
 </head>
@@ -1067,7 +1096,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="kdefs"></defs></svg>
 <header class="cover">
   <div class="head">
-    <div class="brand"><div class="label lplt"><h1><span class="sr">Cutting Class</span><span class="plt" aria-hidden="true"><i class="scr s1"></i><i class="scr s2"></i><i class="scr s3"></i><i class="scr s4"></i><b>CUTTING CLASS</b><small>CASIER N° 07</small></span></h1></div><p class="pname" id="pnm" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6 8-6s6.8 1.8 8 6"/></svg><b id="lnm"></b></p></div>
+    <div class="brand"><div class="label lplt"><h1><span class="sr">Cutting Class</span><span class="plt" aria-hidden="true"><i class="scr s1"></i><i class="scr s2"></i><i class="scr s3"></i><i class="scr s4"></i><b>CUTTING CLASS</b><small id="pltn">CASIER N° —</small></span></h1></div><p class="pname" id="pnm" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6 8-6s6.8 1.8 8 6"/></svg><b id="lnm"></b></p></div>
     <div class="stats">
       <div class="stat"><b id="sL">0</b><span>mots appris</span></div>
       <div class="stat"><b id="sP">0</b><span>points</span></div>
@@ -1210,6 +1239,16 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
         <details class="wpd"><summary>Pourcentages</summary><div class="wodds" id="wodds"></div></details>
       </div>
     </div>
+  </div>
+</div>
+<div class="modal nmod" id="nm" hidden>
+  <div class="ccard steel nmc" role="dialog" aria-modal="true" aria-labelledby="nmt" aria-describedby="nmd">
+    <div class="vents" aria-hidden="true"></div>
+    <span class="plt nmplt" aria-hidden="true"><i class="scr s1"></i><i class="scr s2"></i><i class="scr s3"></i><i class="scr s4"></i><b id="nmpv">TON PRÉNOM</b><small>NOUVEAU CASIER</small></span>
+    <h2 id="nmt">Bienvenue ! Comment tu t'appelles ?</h2>
+    <p class="lnote" id="nmd">Ton prénom ou un pseudo. Il s'affiche sur ton casier et dans le classement.</p>
+    <form class="nmf" id="nmf"><label class="sr" for="nmi">Ton prénom</label><input class="lin" id="nmi" maxlength="16" autocomplete="given-name" spellcheck="false" placeholder="Ton prénom"><button class="gold" id="nmgo">C'est parti</button></form>
+    <p class="bal nmst" id="nmst" role="status"></p>
   </div>
 </div>
 <div class="fxo" id="fxo" hidden aria-hidden="true"></div>
@@ -1598,7 +1637,7 @@ function renderStats(){
   {const ps=D.pst||0,today=D.pday===dk(),w=$('skW');$('sW').textContent=ps;w.classList.toggle('on',ps>=2);w.classList.toggle('warn',ps>0&&!today);w.title='Manches parfaites d\'affilée, sans erreur ni indice. Un jour sans jouer et elle repart à zéro.';
     $('sWt').innerHTML=`win streak${ps&&pB()?` · +${pc2(pB())}`:''}<br>${ps&&!today?'<em>joue aujourd\'hui pour la garder</em>':`record : ${Math.max(D.pstMax||0,ps)}`}`;
     if(ps>(renderStats.ps||0)&&renderStats.ps!=null){w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')}renderStats.ps=ps}
-  {const n=D.nick||'';if($('lnm').textContent!==n)$('lnm').textContent=n;$('pnm').hidden=!n;$('pnm').title=n?'Ton pseudo':''}
+  {const n=D.nick||'';if($('lnm').textContent!==n)$('lnm').textContent=n;$('pnm').hidden=!n;$('pnm').title=n?'Ton pseudo':'';const t=okNo(D.no)?`CASIER N° ${String(D.no).padStart(2,'0')}`:'CASIER N° —';if($('pltn').textContent!==t)$('pltn').textContent=t;if(n&&!$('nm').hidden)$('nm').hidden=true}
   wheelDot();$('sP').textContent=D.score.toLocaleString('fr-FR');
   $('mL').textContent=L;$('mT').textContent=TOTAL;$('mB').style.width=(L/TOTAL*100).toFixed(1)+'%';
 }
@@ -2127,15 +2166,27 @@ function cleanEntry(o){
   if(typeof o.kid==='string'){const k=KN.find(x=>x.id===o.kid);if(k){kid=k.id;kb=RAR[k.r].bonus}}
   else if(o.kfu&&typeof o.kfu==='object'){const f=o.kfu;if(isT(f.b)&&isT(f.h)&&isF(f.f1)&&isF(f.f2)){kfu={b:f.b,h:f.h,f1:f.f1,f2:f.f2,...(f.lk?{lk:1}:{}),...(f.md?{md:1}:{})};kc=typeof o.kc==='string'&&/^#[0-9a-f]{6}$/i.test(o.kc)?o.kc:'#ffd84d';kb=Number(o.kb);kb=isFinite(kb)?Math.max(0,Math.min(100,kb)):0}}
   let ps=Math.floor(Number(o.ps));ps=isFinite(ps)?Math.max(0,Math.min(100000,ps)):0;
-  return{name,learned,pid,kid,kfu,kc,kb,ps};
+  const no=okNo(o.no);let nt=Math.floor(Number(o.nt));nt=no&&isFinite(nt)&&nt>0?nt:0;
+  return{name,learned,pid,kid,kfu,kc,kb,ps,no,nt};
 }
 function myBest(){let best=null;for(const id of [...(D.fu||[]).map(f=>f.id),...KN.filter(k=>(D.kn[k.id]||0)>0).map(k=>k.id)]){const k=info(id);if(k&&(!best||k.bonus>best.bonus))best=k}return best}
-function myEntry(){const k=myBest();return{name:D.nick||'',learned:learnedN(),pid:D.pid,kid:k&&!k.fu?k.id:null,kfu:k&&k.fu?{b:k.b,h:k.h,f1:k.f1,f2:k.f2,...(k.lk?{lk:1}:{}),...(k.md?{md:1}:{})}:null,kc:k&&k.fu?k.col:null,kb:k?k.bonus:0,ps:Math.max(D.pstMax||0,D.pst||0)}}
+function myEntry(){const k=myBest();return{name:D.nick||'',learned:learnedN(),pid:D.pid,kid:k&&!k.fu?k.id:null,kfu:k&&k.fu?{b:k.b,h:k.h,f1:k.f1,f2:k.f2,...(k.lk?{lk:1}:{}),...(k.md?{md:1}:{})}:null,kc:k&&k.fu?k.col:null,kb:k?k.bonus:0,ps:Math.max(D.pstMax||0,D.pst||0),no:okNo(D.no),nt:okNo(D.no)?Number(D.nt)||0:0}}
 const myKey=()=>JSON.stringify(cleanEntry(myEntry()));
 const b64e=t=>{let b='';new TextEncoder().encode(t).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))};
 const myCode=()=>'VOC1.'+b64e(JSON.stringify({...cleanEntry(myEntry()),at:Math.floor(Date.now()/60000)*60000}));
 function readCode(t){const m=/^VOC1\.([A-Za-z0-9_-]{8,2000})$/.exec(String(t).trim());if(!m)return null;try{const e=cleanEntry(JSON.parse(b64d(m[1])));return e&&e.pid?e:null}catch(err){return null}}
+function okNo(v){v=Math.floor(Number(v));return isFinite(v)&&v>=1&&v<=99999?v:0}
+function lockNo(){
+  if(!D.nick||!LB.db||!LB.uid||LB.ro||!LB.synced||LB.state!=='ok')return;
+  const by=new Map();
+  for(const r of LB.rows){const d=r.d||{},pid=typeof d.pid==='string'?d.pid:'',no=okNo(d.no);if(!pid||!no)continue;const nt=Number(d.nt)||0,p=by.get(pid);if(!p||nt<p.nt)by.set(pid,{pid,no,nt})}
+  const oth=[...by.values()].filter(v=>v.pid!==D.pid),mx=oth.reduce((a,v)=>Math.max(a,v.no),0),mine=by.get(D.pid);
+  if(!okNo(D.no)&&mine){D.no=mine.no;D.nt=mine.nt}
+  let ch=false;const myT=Number(D.nt)||0;
+  if(!okNo(D.no)||oth.some(v=>v.no===D.no&&(v.nt<myT||(v.nt===myT&&v.pid<D.pid)))){D.no=mx+1;D.nt=Date.now();ch=true}
+  if(ch){save();renderStats();queueSync()}
+}
 function queueSync(){if(!LB.db||!LB.uid||LB.ro||!LB.synced||!D.nick)return;clearTimeout(LB.t);LB.t=setTimeout(pushScore,800)}
 async function pushScore(){
   if(!LB.db||!LB.uid||LB.ro||!LB.synced||!D.nick)return;
@@ -2230,7 +2281,7 @@ async function initLB(){
     if(!snap.metadata.fromCache){clearTimeout(LB.timer);LB.state='ok';
       if(!LB.synced){LB.synced=true;const mine=LB.rows.find(r=>r.id===LB.uid);if(mine)LB.last=JSON.stringify(cleanEntry(mine.d));queueSync()}}
     else if(LB.state!=='ok')LB.state='cache';
-    lbTrack();if(ltab==='rank')renderLB();updateRank();
+    lbTrack();lockNo();if(ltab==='rank')renderLB();updateRank();
   },()=>{clearTimeout(LB.timer);LB.state='err';renderLB()})}catch(e){clearTimeout(LB.timer);LB.state='err';renderLB()}
 }
 $('lbOpen').addEventListener('click',()=>{lbFrom='lbOpen';openLB('rank')});
@@ -2240,7 +2291,12 @@ $('lx').addEventListener('click',closeLB);
 lm.addEventListener('click',e=>{if(e.target===lm)closeLB()});
 $('lnf').addEventListener('submit',e=>{e.preventDefault();const v=cleanTxt($('lnick').value).slice(0,16);
   if(v.length<2){$('lst').textContent='Ton pseudo doit faire au moins 2 caractères.';$('lnick').focus();return}
-  D.nick=v;save();renderStats();clearTimeout(LB.t);pushScore();renderLB();updateRank();$('lst').hidden=false;$('lst').textContent=LB.db&&!LB.ro?'Pseudo enregistré, envoi de ton score…':`Pseudo enregistré : ${v}.`});
+  D.nick=v;save();renderStats();clearTimeout(LB.t);pushScore();lockNo();renderLB();updateRank();$('lst').hidden=false;$('lst').textContent=LB.db&&!LB.ro?'Pseudo enregistré, envoi de ton score…':`Pseudo enregistré : ${v}.`});
+function askName(){if(D.nick)return;$('nm').hidden=false;setTimeout(()=>{if(!$('nm').hidden)$('nmi').focus({preventScroll:true})},80)}
+$('nmi').addEventListener('input',()=>{const v=cleanTxt($('nmi').value).slice(0,16);$('nmpv').textContent=v?v.toLocaleUpperCase('fr-FR'):'TON PRÉNOM';$('nmst').textContent=''});
+$('nmf').addEventListener('submit',e=>{e.preventDefault();const v=cleanTxt($('nmi').value).slice(0,16);
+  if(v.length<2){$('nmst').textContent='Ton prénom doit faire au moins 2 lettres.';$('nmi').focus();return}
+  D.nick=v;save();$('nm').hidden=true;renderStats();clearTimeout(LB.t);pushScore();lockNo();renderLB();updateRank();toast(`Bienvenue, ${v} ! Ton casier est prêt.`)});
 /* Amis et duels : des codes à s'envoyer, ou le direct quand claude.ai relie les deux joueurs */
 D.friends=D.friends&&typeof D.friends==='object'?D.friends:{};
 D.du=Object.assign({out:{},seen:{},hist:[]},D.du&&typeof D.du==='object'?D.du:{});
@@ -2714,7 +2770,7 @@ const u8b64=u=>{let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.a
 const b64u8=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 function saveObj(){
   const o={v:1};
-  for(const k of ['score','best','kn','fu','eq','opened','freeCase','freeRoy','mo','myst','co','pst','pstMax','pday','nick','pid','friends','gift25','gift30','wheel','used'])if(D[k]!==undefined&&D[k]!==null)o[k]=D[k];
+  for(const k of ['score','best','kn','fu','eq','opened','freeCase','freeRoy','mo','myst','co','pst','pstMax','pday','nick','pid','friends','gift25','gift30','wheel','used','no','nt'])if(D[k]!==undefined&&D[k]!==null)o[k]=D[k];
   o.lv=Object.fromEntries(Object.entries(D.lv||{}).filter(([,v])=>v>0));
   o.miss=Object.fromEntries(Object.entries(D.miss||{}).filter(([k,v])=>v>0&&lv(k)<NEED));
   o.du={out:D.du.out};
@@ -2746,7 +2802,7 @@ function svSummary(o){
 function applySave(o){
   if(o.lv&&typeof o.lv==='object')for(const [k,v] of Object.entries(o.lv))if(UNIQ.has(k))D.lv[k]=Math.max(lv(k),svNum(v,NEED));
   if(o.miss&&typeof o.miss==='object')for(const [k,v] of Object.entries(o.miss))if(UNIQ.has(k)&&lv(k)<NEED)D.miss[k]=Math.max(D.miss[k]||0,svNum(v,999));
-  const who=()=>{if(typeof o.nick==='string'){const n=cleanTxt(o.nick).slice(0,16);if(n.length>=2)D.nick=n}if(okId(o.pid))D.pid=o.pid};
+  const who=()=>{if(typeof o.nick==='string'){const n=cleanTxt(o.nick).slice(0,16);if(n.length>=2)D.nick=n}if(okId(o.pid)){D.pid=o.pid;D.no=okNo(o.no);D.nt=D.no?Number(o.nt)||0:0}};
   if(o.gift){
     if(o.kn&&typeof o.kn==='object')for(const [k,v] of Object.entries(o.kn))if(KN.some(x=>x.id===k))D.kn[k]=(D.kn[k]||0)+svNum(v,99);
     D.score+=svNum(o.score,1e7);if(o.adopt||!D.nick)who();
@@ -2867,7 +2923,7 @@ function playerGifts(){
   D.score+=add;save();renderStats();if(!cm.hidden)renderCases();if(!wm.hidden)renderWheel();
   setTimeout(()=>toast(`Cadeau du créateur du jeu : +${add.toLocaleString('fr-FR')} points !`),duelAct()?300:3800);
 }
-initLB().then(()=>initCloud());initRoom();gift();playerGifts();
+initLB().then(()=>initCloud());initRoom();gift();playerGifts();askName();
 }
 </script>
 </body>
