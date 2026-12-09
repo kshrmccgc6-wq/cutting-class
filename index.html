@@ -1227,7 +1227,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     <button class="wx" id="fx" aria-label="Fermer l'atelier de fusion">×</button>
     <div class="vents" aria-hidden="true"></div>
     <h2 id="ft">Atelier de fusion</h2>
-    <p class="lnote fhelp">Choisis deux couteaux : le premier donne la lame, le second le manche. Le nouveau bonus, c'est leurs deux bonus additionnés puis divisés par 1,75. 5&nbsp;% du temps, la fusion est critique (divisé par 1,5 seulement) ; 15&nbsp;% du temps, elle rate (la moyenne des deux). Les deux couteaux disparaissent, et le nouveau se revend 25&nbsp;% de plus qu'eux deux réunis.</p>
+    <p class="lnote fhelp">Choisis deux couteaux : le premier donne la lame, le second le manche. Le nouveau bonus, c'est leurs deux bonus additionnés puis divisés par 1,75. 5&nbsp;% du temps, la fusion est critique (divisé par 1,25 seulement) ; 15&nbsp;% du temps, elle rate (la moyenne des deux). Les deux couteaux disparaissent, et le nouveau se revend 25&nbsp;% de plus qu'eux deux réunis.</p>
     <div class="forge" id="forge">
       <button class="fs empty" id="fsA"></button>
       <span class="fop" aria-hidden="true">+</span>
@@ -2021,7 +2021,7 @@ function sellOne(id){
   D.score+=k.sell;if(!owns(D.eq))D.eq=null;SND.sell();save();render();return k.sell;
 }
 /* Atelier de fusion */
-const FDIV=1.75,FCRIT=1.5,FP_FAIL=.15,FP_CRIT=.05;
+const FDIV=1.75,FCRIT=1.25,FP_FAIL=.15,FP_CRIT=.05;
 const fDiv=m=>m==='crit'?FCRIT:m==='fail'?2:FDIV;
 let fout=null;
 const fm=$('fm');let fsel=[null,null],fdone=null,fbusy=false;
@@ -2039,7 +2039,7 @@ function renderForge(){
     $('fbal').textContent=`Bonus : (${pc(A.bonus)} + ${pc(B.bonus)}) ÷ 1,75 = ${pc(p.bonus)}`}
   else if(fdone&&owns(fdone)){const p=info(fdone);res.style.setProperty('--rc',p.col);res.className='fres made';
     res.innerHTML=`${fout&&fout.m==='crit'?'<span class="fnew crit">Fusion critique !</span>':fout&&fout.m==='fail'?'<span class="fnew fail">Fusion ratée</span>':'<span class="fnew">Nouveau !</span>'}${p.svg}<b lang="en">${esc(p.name)}</b><span class="knf">${esc(p.fin)}</span><span class="fh">+${pc(p.bonus)} de points</span>${D.eq===p.id?'<span class="fh"><b>Équipé.</b></span>':`<button class="ghost2" data-eq="${p.id}">Équiper</button>`}`;
-    $('fbal').textContent=fout&&fout.m==='crit'?`Fusion critique ! Bonus : (${pc(fout.a)} + ${pc(fout.b)}) ÷ 1,5 = ${pc(p.bonus)}.`:fout&&fout.m==='fail'?`Fusion ratée : le bonus n'augmente pas, c'est juste la moyenne des deux, ${pc(p.bonus)}.`:'Fusion réussie, le nouveau couteau est dans ton casier.'}
+    $('fbal').textContent=fout&&fout.m==='crit'?`Fusion critique ! Bonus : (${pc(fout.a)} + ${pc(fout.b)}) ÷ 1,25 = ${pc(p.bonus)}.`:fout&&fout.m==='fail'?`Fusion ratée : le bonus n'augmente pas, c'est juste la moyenne des deux, ${pc(p.bonus)}.`:'Fusion réussie, le nouveau couteau est dans ton casier.'}
   else{res.style.removeProperty('--rc');res.className='fres empty';res.innerHTML='<span class="fq">?</span><span class="fh">Ton nouveau couteau</span>';
     $('fbal').textContent=fsel[0]||fsel[1]?'Choisis un deuxième couteau.':''}
   $('fgo').disabled=!full||fbusy;$('fsw').disabled=!full||fbusy;
@@ -2066,7 +2066,7 @@ function doFuse(){
 function playFuse(A,B,P,m,ra,rb,end){
   const o=$('fxo'),rm=RM(),t0=performance.now();
   const lab=m==='crit'?'Fusion critique !':m==='fail'?'Fusion ratée':'Fusion réussie';
-  const sub=m==='crit'?`Bonus ÷ 1,5 au lieu de ÷ 1,75 : +${pc(P.bonus)}`:m==='fail'?`Le bonus n'augmente pas : +${pc(P.bonus)}`:`Nouveau bonus : +${pc(P.bonus)}`;
+  const sub=m==='crit'?`Bonus ÷ 1,25 au lieu de ÷ 1,75 : +${pc(P.bonus)}`:m==='fail'?`Le bonus n'augmente pas : +${pc(P.bonus)}`:`Nouveau bonus : +${pc(P.bonus)}`;
   o.getAnimations().forEach(a=>a.cancel());o.className='fxo '+m;o.hidden=false;
   o.innerHTML=`<i class="fxbg"></i><div class="fxk" id="fxA" style="--rc:${A.col}">${A.svg}</div><div class="fxk" id="fxB" style="--rc:${B.col}">${B.svg}</div><i class="fxring"></i><i class="fxfl"></i><div class="fxr" style="--rc:${P.col}">${P.svg}</div><div class="fxt"><p class="fxl">${lab}</p><p class="fxs"><span lang="en">${esc(P.name)}</span> · ${sub}</p></div><p class="fxh">Touche l'écran pour continuer</p>`;
   $('sr').textContent=`${lab}. ${P.name}, ${sub}`;
