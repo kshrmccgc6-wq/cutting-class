@@ -1213,6 +1213,17 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 @keyframes lvpop{0%{transform:scale(.2)}60%{transform:scale(1.8)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.wlv i.pop{animation:none}}
 .board.wmode:has(> .done:not([hidden])) > .wbox{visibility:hidden}
+
+/* Menu du haut sur une seule ligne, quelle que soit la largeur */
+@media(min-width:601px){
+  .acts{flex-wrap:nowrap}
+  .acts .hb{flex:none;white-space:nowrap}
+  .acts.tight .hb .lbt{display:none}
+  .acts.tight .hb:not(.pri){width:44px;padding:0;justify-content:center}
+  .acts.tight .hb small#lbr{position:absolute;right:-5px;bottom:-5px;font-size:10px;padding:3px 5px;background:#ffd84d;color:#3a2a00;box-shadow:0 0 0 2px var(--cover)}
+  .acts.tight2 .hb.pri small{display:none}
+  .acts.tight2 .hb.pri.free::after{content:'';position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #ffd84d}
+}
 .lscope{display:none}
 </style>
 </head>
@@ -2034,7 +2045,7 @@ function renderEquip(){
   const nx=CASES.find(c=>L<c.need);
   $('eqg').innerHTML=nx?`<div class="eqgt"><span>Prochaine caisse</span><b>${nx.fr}</b></div><div class="eqgb" style="--rc:${RAR[nx.top].col}"><i style="width:${(L/nx.need*100).toFixed(1)}%"></i></div><div class="eqgn"><span>${L} / ${mw(nx.need)}</span><span>jusqu'à <b style="color:${RAR[nx.top].col}">${RAR[nx.top].fr}</b></span></div>`
     :!D.myst?`<div class="eqgt"><span>Couteau mystère</span><b>${Math.min(L,MYST_N).toLocaleString('fr-FR')} / ${MYST_N.toLocaleString('fr-FR')} mots</b></div><div class="eqgb" style="--rc:#19e3d0"><i style="width:${(Math.min(L,MYST_N)/MYST_N*100).toFixed(1)}%"></i></div>`:'';
-  {const fT=(L<CASES[0].need?0:D.freeCase||0)+(D.freeRoy||0);$('cb').classList.toggle('free',fT>0);$('cbc').textContent=fT>0?`${fT} offerte${fT>1?'s':''}`:L<CASES[0].need?`à ${CASES[0].need} mots`:`dès ${CASES[0].cost} pts`}
+  {const fT=(L<CASES[0].need?0:D.freeCase||0)+(D.freeRoy||0);$('cb').classList.toggle('free',fT>0);$('cbc').textContent=fT>0?`${fT} offerte${fT>1?'s':''}`:L<CASES[0].need?`à ${CASES[0].need} mots`:`dès ${CASES[0].cost} pts`;fitActs()}
   const ps=D.pst||0;
   $('bdg').innerHTML=(ps?`<span class="badge pf" title="Manches parfaites d'affilée">★ ${ps} parfaite${ps>1?'s':''}${pB()?` +${pc2(pB())}`:''}</span>`:'')+(k?`<span class="badge">Couteau +${pc(k.bonus)}</span>`:'');
   if(k){const one=(f,a,b)=>finStops(f).map((c,i,s)=>[a+i/(s.length-1)*(b-a),c]),st=k.f1===k.f2?one(k.f1,0,1):[...one(k.f1,0,.45),...one(k.f2,.55,1)];
@@ -2407,6 +2418,19 @@ $('wbox').addEventListener('input',e=>{if(e.target.id!=='wIn'||!R||R.mode!=='w'|
 $('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||!R)return;const w=b.dataset.mode==='write';if((R.mode==='w')===w)return;
   if(duelAct()){toast('Termine ton duel ou abandonne-le d\'abord.');return}
   D.mode=w?'write':'link';save();newRound(D.cat);if(w)setTimeout(()=>{const i=$('wIn');if(i)i.focus({preventScroll:true})},50)});
+/* Menu du haut : on mesure la place disponible et on passe en icônes si la ligne ne tient pas */
+function fitActs(){
+  const a=document.querySelector('.acts');if(!a)return;const h=a.parentElement,ph=matchMedia('(max-width:600px)').matches;
+  a.classList.remove('tight','tight2');
+  if(!ph){const c=getComputedStyle(h),av=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),g=parseFloat(getComputedStyle(a).columnGap)||0;
+    const w=()=>[...a.children].reduce((t,b)=>t+(b.offsetWidth?b.offsetWidth+g:0),-g);
+    if(w()>av){a.classList.add('tight');if(w()>av)a.classList.add('tight2')}}
+}
+{let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fitActs()})};
+  addEventListener('resize',f);
+  if(window.ResizeObserver){const ro=new ResizeObserver(f);document.querySelectorAll('.acts .hb').forEach(b=>ro.observe(b))}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);
+  fitActs()}
 $('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';return}delete b.dataset.armed;abandonDuel();return}newRound(D.cat)});
 $('oFr').checked=!!D.opts.fr;$('oSay').checked=D.opts.say!==false;
 if(!TTS)$('sayW').hidden=true;
@@ -2489,7 +2513,7 @@ function lbTrack(){
 function updateRank(){
   const el=$('lbr'),b=$('lbOpen');let i=-1;
   if(D.nick&&(LB.state==='ok'||LB.state==='cache'))i=lbList().findIndex(v=>v.me);
-  const t=i<0?'':i===0?'1er':`${i+1}e`;el.textContent=t;el.hidden=!t;
+  const t=i<0?'':i===0?'1er':`${i+1}e`;el.textContent=t;el.hidden=!t;fitActs();
   b.setAttribute('aria-label',t?`Classement, tu es ${i===0?'premier':t}`:'Classement');
 }
 function lbStatus(){
