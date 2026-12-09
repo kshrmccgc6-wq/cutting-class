@@ -1224,6 +1224,21 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
   .acts.tight2 .hb.pri small{display:none}
   .acts.tight2 .hb.pri.free::after{content:'';position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #ffd84d}
 }
+
+/* Mode Écrire : progression dans la catégorie et série de 3 */
+.segs i.wpr{display:block;width:clamp(70px,13vw,150px);height:6px;border-radius:3px;background:var(--l1);overflow:hidden}
+.segs i.wpr i{display:block;height:100%;border-radius:3px;background:var(--pen);transition:width .3s}
+.segs .wrun{display:inline-flex;align-items:center;gap:3px;margin-left:4px}
+.segs .wrun i{display:block;width:8px;height:8px;border-radius:50%;background:var(--l1);transition:background .2s,transform .2s}
+.segs .wrun i.on{background:#ffd84d}
+.segs .wrun.full i{transform:scale(1.3);box-shadow:0 0 6px #ffd84d}
+.up-pf{background:#ffd84d;color:#3a2a00}
+@media (prefers-reduced-motion:reduce){.segs i.wpr i,.segs .wrun i{transition:none}}
+
+/* Pastille ×2 du mode Écrire, et petite secousse quand toutes les cases sont remplies */
+.mode .x2{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:8px;background:#ffd84d;color:#3a2a00;font-style:normal;font-size:10.5px;font-weight:800;line-height:1.35;vertical-align:1px}
+.wslots.full{animation:shake .3s}
+@media (prefers-reduced-motion:reduce){.wslots.full{animation:none}}
 .lscope{display:none}
 </style>
 </head>
@@ -1262,7 +1277,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <h2 id="cN">Business</h2>
       <div class="round"><span id="bdg"></span><span id="rN">Manche 1</span><span class="segs" id="segs"></span></div>
     </div>
-    <div class="pline"><p class="prompt"><span id="cI"></span> <span id="pT">Relie chaque image à son mot anglais : touche une image puis un mot, ou trace un trait de l'un à l'autre. Trouve un mot 2 fois du premier coup pour l'apprendre.</span></p><span class="mode" id="mode" role="group" aria-label="Mode de jeu"><button type="button" data-mode="link" aria-pressed="true">Relier</button><button type="button" data-mode="write" aria-pressed="false">Écrire</button></span></div>
+    <div class="pline"><p class="prompt"><span id="cI"></span> <span id="pT">Relie chaque image à son mot anglais : touche une image puis un mot, ou trace un trait de l'un à l'autre. Trouve un mot 2 fois du premier coup pour l'apprendre.</span></p><span class="mode" id="mode" role="group" aria-label="Mode de jeu"><button type="button" data-mode="link" aria-pressed="true">Relier</button><button type="button" data-mode="write" aria-pressed="false" title="Points doublés en mode Écrire">Écrire<i class="x2" aria-hidden="true">×2</i><span class="sr">, points doublés</span></button></span></div>
     <div class="board" id="board">
       <div class="col pics" id="pics"></div>
       <div class="col words" id="words"></div>
@@ -1610,12 +1625,19 @@ function pick(id,f){
   for(const w of sorted){if(E.has(w.e)||N.has(w.en))continue;out.push(w);E.add(w.e);N.add(w.en);if(out.length===6)break}
   return out;
 }
-function newRound(id,demo){
+/* Mode Écrire : toute la catégorie d'un coup. Les mots les moins connus d'abord, les longues expressions à la fin */
+function wAll(id){
+  const seen=new Set(),p=pool(id).filter(w=>!seen.has(w.en)&&seen.add(w.en));
+  if(p.length<6)return pick(id);
+  const sc=w=>(wFilter(w)?0:1e3)+lv(w.en)*1.2+Math.random()*2.4+(recent.includes(w.en)?3:0)-((D.miss[w.en]||0)>0&&lv(w.en)<NEED?.8:0);
+  return p.map(w=>[sc(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+}
+function newRound(id,demo,lk){
   const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),1200);
-  const wm=D.mode==='write',items=pick(id,wm&&pool(id).some(w=>wFilter(w)&&lv(w.en)<NEED)?wFilter:null),n=items.length,idx=[...Array(n).keys()];WF=null;
+  const wm=D.mode==='write'&&!lk,items=wm?wAll(id):pick(id),n=items.length,idx=[...Array(n).keys()];WF=null;
   recent=[...items.map(w=>w.en),...recent].slice(0,18);
-  const po=shuffle([...idx]);let wo=shuffle([...idx]);
-  while(n>2&&wo.filter((v,k)=>v===po[k]).length>2)wo=shuffle([...idx]);
+  const po=wm?[...idx]:shuffle([...idx]);let wo=wm?[...idx]:shuffle([...idx]);
+  while(!wm&&n>2&&wo.filter((v,k)=>v===po[k]).length>2)wo=shuffle([...idx]);
   R={cat:id,items:items.map(({e,en,fr,n})=>({e,en,fr,n})),po,wo,done:Array(n).fill(0),miss:Array(n).fill(0),hint:Array(n).fill(0),demo:-1,no:(R&&R.cat===id?R.no:0)+1,fin:0,bad:null,usedFr:D.opts.fr?1:0,...(wm?{mode:'w'}:{})};
   if(demo&&!wm){R.demo=po[0];R.done[R.demo]=1}
   if(R.usedFr)breakPerfect();
@@ -1790,7 +1812,7 @@ function svDotUp(){const b=$('svDot');if(!b)return;const on=learnedN()-(D.bk||0)
 function renderStats(){
   const L=learnedIn(ALLW);svDotUp();checkMyst(L);checkCases(L);checkCats();
   $('sL').innerHTML=`${L}<small> / ${TOTAL}</small>`;
-  {const ps=D.pst||0,today=D.pday===dk(),w=$('skW');$('sW').textContent=ps;w.classList.toggle('on',ps>=2);w.classList.toggle('warn',ps>0&&!today);w.title='Manches parfaites d\'affilée : sans erreur, avec un indice au plus. Un jour sans jouer et elle repart à zéro.';
+  {const ps=D.pst||0,today=D.pday===dk(),w=$('skW');$('sW').textContent=ps;w.classList.toggle('on',ps>=2);w.classList.toggle('warn',ps>0&&!today);w.title='Manches parfaites d\'affilée. Relier : une manche sans erreur, avec un indice au plus. Écrire : 3 bonnes réponses d\'affilée, sans indice. Un jour sans jouer et elle repart à zéro.';
     $('sWt').innerHTML=`win streak${ps&&pB()?` · +${pc2(pB())}`:''}<br>${ps&&!today?'<em>joue aujourd\'hui pour la garder</em>':`record : ${Math.max(D.pstMax||0,ps)}`}`;
     if(ps>(renderStats.ps||0)&&renderStats.ps!=null){w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')}renderStats.ps=ps}
   {const n=D.nick||'';if($('lnm').textContent!==n)$('lnm').textContent=n;$('pnm').hidden=!n;$('pnm').title=n?'Ton pseudo':'';if(n&&!$('nm').hidden)$('nm').hidden=true}
@@ -1798,7 +1820,7 @@ function renderStats(){
   $('mL').textContent=L;$('mT').textContent=TOTAL;$('mB').style.width=(L/TOTAL*100).toFixed(1)+'%';
 }
 const showPT=()=>(D.rp||0)<3&&learnedN()<10;
-const PTW='Écris en anglais le mot de l\'image. Les cases donnent le nombre de lettres.';
+const PTW='Écris en anglais le mot de l\'image. Les cases donnent le nombre de lettres. 3 bonnes réponses d\'affilée, sans indice : 1 manche parfaite.';
 var WF=null;
 const WR_MULT=2;
 function wFocus(sel){const i=$('wIn');if(!i)return;i.focus({preventScroll:true});const n=i.value.length;if(sel)i.setSelectionRange(0,n);else i.setSelectionRange(n,n)}
@@ -1811,9 +1833,9 @@ function wOk(it,typed){const c=wCore(typed),t=wCore(it.en);if(!c)return 0;if(c==
 function wCur(){if(WF)return WF.i;return R.po.find(i=>!R.done[i])}
 function wSplit(en){const m=/^to /i.exec(en);return m?['to',en.slice(3)]:['',en]}
 function wSlots(it,typed,hint){
-  const [pre,base]=wSplit(it.en);let t=wNorm(typed);if(pre)t=t.replace(/^to /,'');t=t.replace(/[^a-z0-9]/g,'');let k=0;
+  const [pre,base]=wSplit(it.en);let t=wNorm(typed);if(pre)t=t.replace(/^to /,'');t=t.replace(/[^a-z0-9]/g,'');let k=0;const hk=hint?(hint>1?hint-2:0):-1;
   return(pre?'<span class="ww pre">to</span>':'')+base.split(' ').map(word=>`<span class="ww">${[...word].map(ch=>{
-    if(/[A-Za-z0-9À-ɏ]/.test(ch)){const c=t[k],first=k===0;k++;const show=c||(hint&&first?wNorm(ch):'');return`<i class="${c?'f':hint&&first?'h':''}">${esc(show)}</i>`}
+    if(/[A-Za-z0-9À-ɏ]/.test(ch)){const c=t[k],h=k===hk;k++;const show=c||(h?wNorm(ch):'');return`<i class="${c?'f':h?'h':''}">${esc(show)}</i>`}
     return`<i class="pn">${esc(ch)}</i>`}).join('')}</span>`).join('');
 }
 function wTpl(){return`<div class="wcard" id="wCard"><div class="wpic" id="wPic"></div><div class="wslots" id="wSl" aria-hidden="true"></div><p class="wfb" id="wFb" hidden></p>
@@ -1829,11 +1851,11 @@ function renderWrite(){
   const lvv=Math.min(lv(it.en),NEED),pop=st==='ok'&&R.up&&(R.up[i]==='plus'||R.up[i]==='new');
   $('wPic').className='wpic'+(hf?' hf':'')+(!st&&lvv===1?' prog':'');
   $('wPic').innerHTML=`<span class="lvd wlv" role="img" title="Niveau ${lvv} sur ${NEED}" aria-label="Niveau ${lvv} sur ${NEED}">${Array.from({length:NEED},(_,j)=>`<i class="${j<lvv?'on':''}${pop&&j===lvv-1?' pop':''}"></i>`).join('')}</span><span class="emo" aria-hidden="true">${it.e}</span>${hf?`<span class="fr">${esc(it.fr)}</span>`:''}`;
-  inp.setAttribute('aria-label','Mot anglais pour cette image'+(hf?' : '+it.fr:''));
+  inp.setAttribute('aria-label','Mot anglais pour cette image'+(hf?' : '+it.fr:'')+`, ${wLetters(it.en).length} lettres`);
   const fb=$('wFb'),sl=$('wSl');
   if(st){
     const u=R.up&&R.up[i],tag=u==='new'?'<em class="up up-new">appris !</em>':u==='plus'?`<em class="up up-plus">niveau ${Math.min(lv(it.en),NEED)}/${NEED}</em>`:'';
-    fb.innerHTML=st==='ok'?`<b lang="en">${esc(it.en)}</b> ${tag}${WF.alt?`<small>Tu as écrit « ${esc(WF.alt)} » : ça marche aussi.</small>`:''}`:`La réponse : <b lang="en">${esc(it.en)}</b>`;
+    fb.innerHTML=st==='ok'?`<b lang="en">${esc(it.en)}</b> ${tag}${WF.pf?' <em class="up up-pf">manche parfaite !</em>':''}${WF.alt?`<small>Tu as écrit « ${esc(WF.alt)} » : ça marche aussi.</small>`:''}`:`La réponse : <b lang="en">${esc(it.en)}</b>`;
     fb.hidden=false;sl.hidden=true;
   }else{fb.hidden=true;sl.hidden=false;sl.innerHTML=wSlots(it,inp.value,R.hint[i])}
   $('wGo').textContent=st==='skip'?(R.fin?'Voir le résultat':'Suivant'):'Valider';
@@ -1841,7 +1863,27 @@ function renderWrite(){
 }
 function wMsg(t){const m=$('wMsg');if(!m)return;m.textContent=t;clearTimeout(wMsg.t);if(t)wMsg.t=setTimeout(()=>{m.textContent=''},2600)}
 function wShake(){for(const el of [$('wPic'),$('wIn')]){if(!el)continue;el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}clearTimeout(wShake.t);wShake.t=setTimeout(()=>{for(const id of ['wPic','wIn']){const el=$(id);if(el)el.classList.remove('bad')}},450)}
-function wMissOf(i){if(!R.miss[i]){R.miss[i]=1;const k=R.items[i].en;D.lv[k]=Math.max(0,lv(k)-1);D.miss[k]=(D.miss[k]||0)+1}streak=0;breakPerfect()}
+function wMissOf(i){if(!R.miss[i]){R.miss[i]=1;const k=R.items[i].en;D.lv[k]=Math.max(0,lv(k)-1);D.miss[k]=(D.miss[k]||0)+1}streak=0;R.run=0;breakPerfect()}
+/* 3 bonnes réponses d'affilée, sans erreur ni indice : 1 manche parfaite pour la win streak */
+function wRun(p){
+  if(R.done.filter(Boolean).length%3===0){D.rp=(D.rp||0)+1;D.wrp=(D.wrp||0)+1}
+  if(R.miss[p]||R.hint[p]||D.opts.fr){R.run=0;return 0}
+  R.run=(R.run||0)+1;if(R.run<3)return 0;
+  R.run=0;{const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900)}
+  D.pst=(D.pst||0)+1;D.pday=dk();D.pstMax=Math.max(D.pstMax||0,D.pst);R.pf=(R.pf||0)+1;R.pbroke=0;return 1;
+}
+function wEnd(){const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900);R.perf=0;R.pnow=D.pst||0}
+/* Nombre de lettres tapées, compté comme les cases (le « to » des verbes ne compte pas) */
+function wCount(it,v){let t=wNorm(v);if(wSplit(it.en)[0])t=t.replace(/^to /,'');return t.replace(/[^a-z0-9]/g,'').length}
+/* Retire les lettres en trop, à partir de la fin */
+function wFit(it,v){const max=wLetters(it.en).length,m=wSplit(it.en)[0]?/^\s*to[\s-]+/i.exec(v):null;let out=m?m[0]:'',n=0;
+  for(const ch of v.slice(out.length)){if(/[a-z0-9]/.test(wNorm(ch))){if(n>=max)continue;n++}out+=ch}return out}
+function wFull(){const s=$('wSl');if(!s)return;s.classList.remove('full');void s.offsetWidth;s.classList.add('full');clearTimeout(wFull.t);wFull.t=setTimeout(()=>s.classList.remove('full'),350)}
+function wLetters(en){return[...wSplit(en)[1]].filter(ch=>/[A-Za-z0-9À-ɏ]/.test(ch)).map(wNorm)}
+function wPfl(){const n=R.pf||0,ps=D.pst||0,mp=x=>`${x} manche${x>1?'s':''} parfaite${x>1?'s':''}`;
+  return n?`<p class="pfl"><b>${mp(n)} !</b> ${ps?`Win streak : ${ps}${pBn(ps)?` · +${pc2(pBn(ps))}`:''}`:'Ta win streak s\'est arrêtée en route.'}</p>`
+    :R.pbroke?`<p class="pfl">Ta série de ${mp(R.pbroke)} s'est arrêtée.</p>`
+    :`<p class="pfl">3 bonnes réponses d'affilée, sans indice : 1 manche parfaite.</p>`}
 function wLog(it){D.log=[{e:it.e,en:it.en,fr:it.fr,n:it.n},...D.log.filter(x=>x.en!==it.en)].slice(0,80)}
 function wHit(p,alt){
   const it=R.items[p],k=it.en,clean=!R.miss[p]&&!R.hint[p];
@@ -1852,11 +1894,11 @@ function wHit(p,alt){
   $('sr').textContent=msg;
   streak++;D.best=Math.max(D.best,streak);addPts((10+Math.min(streak,10)*2)*(HARDSET.has(k)?2:1)*(1+eqBonus()+pB())*WR_MULT);
   wLog(it);if(D.opts.say)sayOnce(k);
-  WF={i:p,kind:'ok',alt};
-  if(R.done.every(Boolean)){R.fin=1;endPerfect()}
+  const pf=wRun(p);WF={i:p,kind:'ok',alt,pf};if(pf)$('sr').textContent=msg+'. Manche parfaite !';
+  if(R.done.every(Boolean)){R.fin=1;wEnd()}
   save();render();
   if(R.fin)setTimeout(showDone,1000);
-  else setTimeout(()=>{if(WF&&WF.i===p&&WF.kind==='ok'){WF=null;renderWrite()}},1000);
+  else setTimeout(()=>{if(WF&&WF.i===p&&WF.kind==='ok'){WF=null;renderHead();renderWrite()}},1000);
 }
 function wSubmit(){
   if(!R||R.mode!=='w'||R.duel)return;
@@ -1874,27 +1916,32 @@ function wSkip(){
   if(!R||WF||R.fin)return;const i=wCur(),it=R.items[i];
   wMissOf(i);R.done[i]=1;R.up=R.up||[];R.up[i]='none';wLog(it);$('wIn').value='';wMsg('');
   $('sr').textContent=`La réponse était ${it.en}`;if(D.opts.say)sayOnce(it.en);
-  WF={i,kind:'skip'};if(R.done.every(Boolean)){R.fin=1;endPerfect()}
+  wRun(i);WF={i,kind:'skip'};if(R.done.every(Boolean)){R.fin=1;wEnd()}
   save();render();$('wGo').focus({preventScroll:true});
 }
 function wHintUse(){
   if(!R||WF||R.fin)return;const i=wCur();if(R.hint[i])return;
-  R.hint[i]=1;if(R.hint.filter((x,j)=>x&&j!==R.demo).length>1)breakPerfect();else if(D.pst)toast('Un indice dans la manche : ta win streak continue. Au deuxième, elle s\'arrête.');
-  save();renderWrite();$('wIn').focus({preventScroll:true});
+  const L=wLetters(R.items[i].en),h=Math.floor(Math.random()*L.length);R.hint[i]=2+h;
+  if(D.pst&&R.run)toast('Avec un indice, ta série de 3 repart à zéro. Ta win streak continue.');R.run=0;
+  wMsg(`Indice : ${h?h+1+'e':'1re'} lettre, « ${L[h]} ».`);
+  save();renderHead();renderWrite();$('wIn').focus({preventScroll:true});
 }
 function renderHead(){
   board.classList.toggle('duel',!!R.duel);
   $('bdg').hidden=!!R.duel;$('pT').textContent=R.duel?'Relie chaque image à son mot anglais. Chaque mot trouvé du premier coup rapporte 1 point.':R.mode==='w'?((D.wrp||0)<3?PTW:''):showPT()?PT0:'';
   $('mode').hidden=!!R.duel;$('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='write')===(R.mode==='w'))));
   if(R.duel){renderDuelHead();return}
-  const nb=$('new');delete nb.dataset.armed;nb.textContent='Nouvelle manche';
+  const nb=$('new');delete nb.dataset.armed;nb.textContent=R.mode==='w'?'Recommencer':'Nouvelle manche';
   $('cN').textContent=catName(R.cat);
   let info;
   if(R.cat==='review'){const n=toReview().length;info=n?`${n} mot${n>1?'s':''} à revoir.`:'Rien à revoir pour l\'instant, voici des mots peu vus.'}
   else{const p=pool(R.cat),hd=(CATS.find(c=>c.id===R.cat)||{}).hard;info=`${p.length} mots, ${learnedIn(p)} appris.${hd?' Catégorie difficile : chaque bonne réponse rapporte deux fois plus de points.':''}`}
   $('cI').textContent=info;
-  $('rN').textContent=`Manche ${R.no}`;
-  $('segs').innerHTML=R.done.map(d=>`<i class="${d?'on':''}"></i>`).join('');
+  if(R.mode==='w'){const t=R.done.length,k=R.done.filter(Boolean).length,full=!!(WF&&WF.pf),r=full?3:R.run||0;
+    $('rN').textContent=`${k} / ${t}`;$('rN').title='Mots faits dans cette catégorie';
+    $('segs').innerHTML=`<i class="wpr" aria-hidden="true"><i style="width:${(k/t*100).toFixed(1)}%"></i></i><b class="wrun${full?' full':''}" role="img" title="3 bonnes réponses d'affilée, sans indice : 1 manche parfaite" aria-label="Série : ${r} sur 3">${[0,1,2].map(j=>`<i class="${j<r?'on':''}"></i>`).join('')}</b>`}
+  else{$('rN').textContent=`Manche ${R.no}`;$('rN').removeAttribute('title');
+    $('segs').innerHTML=R.done.map(d=>`<i class="${d?'on':''}"></i>`).join('')}
 }
 function renderBoard(){
   if(R&&R.mode==='w'&&!R.duel){renderWrite();return}
@@ -2349,12 +2396,12 @@ function showDone(){
   const idx=R.items.map((_,i)=>i).filter(i=>i!==R.demo),tot=idx.length,ok=idx.filter(i=>!R.miss[i]&&!R.hint[i]).length,hints=idx.filter(i=>R.hint[i]&&!R.miss[i]).length;
   const msg=ok===tot||R.perf?'Parfait !':ok>=tot-1?'Très bien !':ok>=tot/2?'Bien joué !':'Ça va rentrer !',nl=(R.lrn||[]).filter(Boolean).length;
   const pn=R.pnow||0,ms=n=>`${n} manche${n>1?'s':''} parfaite${n>1?'s':''}`,bonusAt=pBn;
-  const pfl=R.perf?`<p class="pfl"><b>Manche parfaite !</b> Série de ${pn}${bonusAt(pn)?` · +${pc2(bonusAt(pn))}${pn>=PST_MAX+1?' (max)':''}`:''}</p>`
+  const pfl=R.mode==='w'?wPfl():R.perf?`<p class="pfl"><b>Manche parfaite !</b> Série de ${pn}${bonusAt(pn)?` · +${pc2(bonusAt(pn))}${pn>=PST_MAX+1?' (max)':''}`:''}</p>`
     :R.pbroke?`<p class="pfl">Ta série de ${ms(R.pbroke)} s'arrête.</p>`
     :`<p class="pfl">Zéro erreur, un indice max : manche parfaite.</p>`;
   const sum=[hints?`${hints} mot${hints>1?'s':''} avec indice`:'',nl?`${nl} mot${nl>1?'s':''} appris !`:'',R.miss.some(Boolean)?'en rouge : à revoir':''].filter(Boolean).join(' · ');
   const UPL=i=>{const u=R.up&&R.up[i];if(!u)return'';const t=u==='new'?'appris !':u==='plus'?`niveau ${Math.min(lv(R.items[i].en),NEED)}/${NEED}`:u==='old'?'déjà appris':'à refaire';return` <em class="up up-${u}">${t}</em>`};
-  done.innerHTML=`<div class="dhd"><div class="grade"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="31" rx="47" ry="26" transform="rotate(-4 50 31)"/></svg>${ok}/${tot}</div><p class="msg">${msg}</p></div>${pfl}${sum?`<p>${sum.charAt(0).toUpperCase()+sum.slice(1)}</p>`:''}<ul class="rl">${R.items.map((w,i)=>`<li class="${R.miss[i]?'miss':''}"><span class="e" aria-hidden="true">${w.e}</span><div><b lang="en">${esc(w.en)}</b> <span>${esc(w.fr)}</span>${UPL(i)}${w.n?` <small>${esc(w.n)}</small>`:''}</div>${TTS?`<button class="spk" data-say="${esc(w.en)}" aria-label="Écouter ${esc(w.en)}">${SPK}</button>`:''}</li>`).join('')}</ul><button class="btn" id="go">Manche suivante</button>`;
+  done.innerHTML=`<div class="dhd"><div class="grade"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="31" rx="47" ry="26" transform="rotate(-4 50 31)"/></svg>${ok}/${tot}</div><p class="msg">${msg}</p></div>${pfl}${sum?`<p>${sum.charAt(0).toUpperCase()+sum.slice(1)}</p>`:''}<ul class="rl">${R.items.map((w,i)=>`<li class="${R.miss[i]?'miss':''}"><span class="e" aria-hidden="true">${w.e}</span><div><b lang="en">${esc(w.en)}</b> <span>${esc(w.fr)}</span>${UPL(i)}${w.n?` <small>${esc(w.n)}</small>`:''}</div>${TTS?`<button class="spk" data-say="${esc(w.en)}" aria-label="Écouter ${esc(w.en)}">${SPK}</button>`:''}</li>`).join('')}</ul><button class="btn" id="go">${R.mode==='w'?'Rejouer la catégorie':'Manche suivante'}</button>`;
   done.hidden=false;
   if(document.hasFocus())$('go').focus({preventScroll:true});
 }
@@ -2414,7 +2461,15 @@ $('chips').addEventListener('click',e=>{if(CSR.on&&e.target.closest('.chip'))clo
 $('aR').addEventListener('click',()=>$('chips').scrollBy({left:320}));
 $('wbox').addEventListener('submit',e=>{if(e.target.id==='wF'){e.preventDefault();wSubmit()}});
 $('wbox').addEventListener('click',e=>{if(e.target.closest('#wHint'))wHintUse();else if(e.target.closest('#wSkip'))wSkip()});
-$('wbox').addEventListener('input',e=>{if(e.target.id!=='wIn'||!R||R.mode!=='w'||WF)return;const i=wCur();if(i==null)return;$('wSl').innerHTML=wSlots(R.items[i],e.target.value,R.hint[i])});
+$('wbox').addEventListener('beforeinput',e=>{if(e.target.id!=='wIn'||!R||R.mode!=='w'||WF||e.isComposing||e.inputType!=='insertText'||!e.data)return;const i=wCur();if(i==null)return;
+  const inp=e.target,it=R.items[i],v=inp.value,a=inp.selectionStart??v.length,b=inp.selectionEnd??v.length,max=wLetters(it.en).length,n=x=>wCount(it,v.slice(0,a)+x+v.slice(b));
+  if(n(e.data)<=max)return;
+  /* Cases pleines : on ne garde que ce qui tient encore (utile aussi quand le clavier insère un mot entier d'un coup) */
+  let part='';for(const ch of e.data){const k=n(part+ch);if(k<=max||k<=n(part))part+=ch}
+  e.preventDefault();wFull();if(part){inp.setRangeText(part,a,b,'end');inp.dispatchEvent(new Event('input',{bubbles:true}))}});
+$('wbox').addEventListener('input',e=>{if(e.target.id!=='wIn'||!R||R.mode!=='w'||WF)return;const i=wCur();if(i==null)return;const inp=e.target,it=R.items[i];
+  if(wCount(it,inp.value)>wLetters(it.en).length){const p=inp.selectionStart,v=wFit(it,inp.value);inp.value=v;const q=Math.min(p??v.length,v.length);inp.setSelectionRange(q,q);wFull()}
+  $('wSl').innerHTML=wSlots(it,inp.value,R.hint[i])});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||!R)return;const w=b.dataset.mode==='write';if((R.mode==='w')===w)return;
   if(duelAct()){toast('Termine ton duel ou abandonne-le d\'abord.');return}
   D.mode=w?'write':'link';save();newRound(D.cat);if(w)setTimeout(()=>{const i=$('wIn');if(i)i.focus({preventScroll:true})},50)});
@@ -2431,7 +2486,9 @@ function fitActs(){
   if(window.ResizeObserver){const ro=new ResizeObserver(f);document.querySelectorAll('.acts .hb').forEach(b=>ro.observe(b))}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);
   fitActs()}
-$('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';return}delete b.dataset.armed;abandonDuel();return}newRound(D.cat)});
+$('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';return}delete b.dataset.armed;abandonDuel();return}
+  if(R&&R.mode==='w'&&!R.fin&&R.done.length>6&&R.done.some(Boolean)&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Tout recommencer ?';return}
+  newRound(D.cat);if(R.mode==='w')wFocus()});
 $('oFr').checked=!!D.opts.fr;$('oSay').checked=D.opts.say!==false;
 if(!TTS)$('sayW').hidden=true;
 $('oFr').addEventListener('change',e=>{D.opts.fr=e.target.checked;if(D.opts.fr&&R&&!R.fin&&!R.duel){R.usedFr=1;breakPerfect()}save();renderBoard();drawLines()});
@@ -2852,7 +2909,7 @@ function resumeDuel(dd){
     if(dd.end){const res=settleLive(dd);newRound(D.cat);setTimeout(()=>toast(res==='win'?'Ton duel en direct est gagné !':res==='loss'?'Ton duel en direct est perdu.':'Ton duel en direct finit à égalité.'),900)}
     else{dd.opp.score=dd.opp.score||0;D.du.hist.unshift({id:dd.id,vs:dd.vs,res:'loss',mine:dd.bet,theirs:dd.opp.bet,s:dd.score,os:dd.opp.score,live:1,at:Date.now()});D.du.hist=D.du.hist.slice(0,30);D.duel=null;save();newRound(D.cat);setTimeout(()=>toast('Tu as quitté ton duel en direct : il compte comme perdu.'),900)}
   }else if(!dd.t0){giveBet(dd.bet);if(dd.role==='b')delete D.du.seen[dd.id];D.duel=null;save();newRound(D.cat);setTimeout(()=>toast('Ton duel n\'avait pas commencé : ton couteau est revenu.'),900)}
-  else{newRound(D.cat);R.duel=1;R.fin=1;finishDuel();setTimeout(()=>toast('Ton duel a été interrompu : il compte avec ton score du moment.'),900)}
+  else{newRound(D.cat,0,1);R.duel=1;R.fin=1;finishDuel();setTimeout(()=>toast('Ton duel a été interrompu : il compte avec ton score du moment.'),900)}
 }
 function liveUI(){
   $('duDot').hidden=!RMS.inc.size;
