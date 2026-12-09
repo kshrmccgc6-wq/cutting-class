@@ -2073,15 +2073,15 @@ function playFuse(A,B,P,m,ra,rb,end){
   const o=$('fxo'),rm=RM(),t0=performance.now();
   const lab=m==='crit'?'Fusion critique !':m==='fail'?'Fusion ratée':'Fusion réussie';
   const sub=`Nouveau bonus : +${pc(P.bonus)}`;
-  o.getAnimations().forEach(a=>a.cancel());o.className='fxo '+m;o.hidden=false;
+  o.getAnimations().forEach(a=>a.cancel());o.className='fxo';o.hidden=false;$('sr').textContent='Fusion en cours';
   o.innerHTML=`<i class="fxbg"></i><div class="fxk" id="fxA" style="--rc:${A.col}">${A.svg}</div><div class="fxk" id="fxB" style="--rc:${B.col}">${B.svg}</div><i class="fxring"></i><i class="fxfl"></i><div class="fxr" style="--rc:${P.col}">${P.svg}</div><div class="fxt"><p class="fxl">${lab}</p><p class="fxs"><span lang="en">${esc(P.name)}</span> · ${sub}</p></div><p class="fxh">Touche l'écran pour continuer</p>`;
-  $('sr').textContent=`${lab}. ${P.name}, ${sub}`;
   let closed=false,T=0;
   const close=()=>{if(closed)return;closed=true;clearTimeout(T);const an=o.animate([{opacity:1},{opacity:0}],{duration:rm?1:280,fill:'forwards'});an.onfinish=()=>{o.hidden=true;o.innerHTML='';o.className='fxo';an.cancel();end()}};
   o.onclick=()=>{if(performance.now()-t0>(rm?200:1600))close()};
   const res=o.querySelector('.fxr'),txt=o.querySelector('.fxt'),hint=o.querySelector('.fxh');
   const outcome=()=>{if(m==='crit')SND.crit();else if(m==='fail')SND.fail();else SND.fusok()};
-  if(rm){o.querySelectorAll('.fxk').forEach(e=>e.remove());res.style.opacity=1;txt.style.opacity=1;hint.style.opacity=1;outcome();T=setTimeout(close,3500);return}
+  const reveal=()=>{o.classList.add(m);$('sr').textContent=`${lab}. ${P.name}, ${sub}`};
+  if(rm){o.querySelectorAll('.fxk').forEach(e=>e.remove());res.style.opacity=1;txt.style.opacity=1;hint.style.opacity=1;reveal();outcome();T=setTimeout(close,3500);return}
   const D1=1900,cx=innerWidth/2,cy=innerHeight*.42,W=Math.min(innerWidth*.72,560),g=Math.min(innerWidth*.2,190);
   const from=r=>`translate(-50%,-50%) translate(${(r.left+r.width/2-cx).toFixed(0)}px,${(r.top+r.height/2-cy).toFixed(0)}px) scale(${Math.max(.12,r.width/W).toFixed(3)})`;
   const fly=(el,r,s)=>el.animate([
@@ -2100,10 +2100,10 @@ function playFuse(A,B,P,m,ra,rb,end){
   txt.animate([{opacity:0,transform:'translateY(16px)'},{opacity:0,transform:'translateY(16px)',offset:.82},{opacity:1,transform:'none'}],{duration:D1+200,fill:'forwards'});
   hint.animate([{opacity:0},{opacity:0,offset:.9},{opacity:1}],{duration:D1+700,fill:'forwards'});
   if(m==='crit'){const cols=['#ff7ad9','#ffe58a','#7af0ff','#ffffff','#ffb347'];
-    for(let i=0;i<22;i++){const s=document.createElement('i');s.className='fxsp';s.style.background=cols[i%cols.length];o.appendChild(s);const a=i/22*Math.PI*2+Math.random()*.3,dist=160+Math.random()*Math.min(innerWidth*.4,320);
-      s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*dist).toFixed(0)}px),calc(-50% + ${(Math.sin(a)*dist).toFixed(0)}px)) scale(.2)`,opacity:0}],{duration:1100+Math.random()*500,delay:D1*.78,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'})}}
+    for(let i=0;i<22;i++){const s=document.createElement('i');s.className='fxsp';s.style.opacity=0;s.style.background=cols[i%cols.length];o.appendChild(s);const a=i/22*Math.PI*2+Math.random()*.3,dist=160+Math.random()*Math.min(innerWidth*.4,320);
+      s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*dist).toFixed(0)}px),calc(-50% + ${(Math.sin(a)*dist).toFixed(0)}px)) scale(.2)`,opacity:0}],{duration:1100+Math.random()*500,delay:D1*.78,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'})}}
   if(m==='fail')setTimeout(()=>{if(closed)return;res.classList.add('dim');res.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(calc(-50% - 10px),-50%)'},{transform:'translate(calc(-50% + 9px),-50%)'},{transform:'translate(calc(-50% - 6px),-50%)'},{transform:'translate(calc(-50% + 4px),-50%)'},{transform:'translate(-50%,-50%)'}],{duration:450})},D1*.9);
-  SND.fuse();setTimeout(()=>{if(!closed)outcome()},D1*.78);
+  SND.fuse();setTimeout(()=>{if(!closed)reveal()},D1*.755);setTimeout(()=>{if(!closed)outcome()},D1*.78);
   T=setTimeout(close,D1+3200);
 }
 function openForge(){fsel=[null,null];fdone=null;fout=null;renderForge();fm.hidden=false;$('fx').focus({preventScroll:true})}
