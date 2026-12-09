@@ -1137,6 +1137,76 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 /* Fin de manche : tient sans défiler, même avec 6 mots sur un petit téléphone */
 @media(max-width:600px){.done{padding:8px 10px;gap:2px}.done .grade{font-size:34px}.done p.msg{font-size:21px}.done .pfl{margin:0;font-size:13.5px}.done p{font-size:13px}.rl{margin:2px 0;gap:0 20px}.rl li{min-height:31px;gap:6px}.rl .e{font-size:21px}.rl span{font-size:17px}.rl .spk{width:30px;height:30px}.rl .up{font-size:11px}.done #go{min-height:42px}}
 .hb.ico{padding:0 11px;justify-content:center}
+
+/* Téléphone : en-tête compact pour voir tout le plateau sans défiler */
+@media(max-width:600px){
+  .cover{padding-top:12px}
+  .head{gap:10px 16px}
+  .brand{flex-direction:row;align-items:center;gap:12px;width:100%}
+  .acts{flex-wrap:nowrap;gap:5px;width:100%}
+  .hb:not(.pri){flex:none;width:42px;padding:0;justify-content:center}
+  .hb.pri{flex:1 1 auto;min-width:0;justify-content:center;padding:0 10px;font-size:15px}
+  .hb.pri small{display:none}
+  .hb.pri.free::after{content:'';position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #ffd84d}
+  .hb small#lbr{position:absolute;right:-5px;bottom:-5px;font-size:10px;padding:3px 5px;background:#ffd84d;color:#3a2a00;box-shadow:0 0 0 2px var(--cover)}
+  .head{gap:10px 10px}.stats{gap:6px 18px}.sks{margin-left:auto}
+  .sk{padding:4px 10px 4px 7px;gap:7px}.sk span{font-size:12px}
+  #bdg .badge.pf{display:none}
+  .chips{padding-bottom:10px}
+  .wrap{padding-top:12px}
+  .phead h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .phead{justify-content:flex-start}
+  .round{justify-content:flex-start}
+  .segs i{width:16px}
+  .prompt{margin:2px 0 8px;font-size:14px}
+  .col{gap:8px}
+}
+@media(max-width:370px){.hb.pri{font-size:14px;gap:6px;padding:0 8px}.acts{gap:4px}.hb:not(.pri){width:40px}.stats{gap:6px 14px}.sk svg{display:none}.sk{padding:4px 10px}}
+
+/* Ligne d'infos de la manche + interrupteur Relier / Écrire */
+.pline{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;margin:4px 0 12px}
+.pline .prompt{margin:0;flex:1 1 auto;min-width:0}
+.mode{flex:none;display:inline-flex;padding:3px;border-radius:20px;background:var(--l2);border:1.5px solid var(--edge)}
+.mode[hidden]{display:none}
+.mode button{min-height:30px;padding:0 13px;border:0;border-radius:16px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--pen);color:#fff;box-shadow:0 2px 6px -3px rgba(20,32,90,.55)}
+/* Mode Écrire : une carte à la fois */
+.board .wbox{display:none}
+.board.wmode{display:flex;flex-direction:column;justify-content:center;min-height:calc(6*var(--rh) + 96px);padding:18px 16px}
+.board.wmode .col,.board.wmode #lines{display:none}
+.board.wmode .wbox{display:block;width:100%}
+.wcard{max-width:440px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.wpic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(100%,200px);min-height:126px;padding:10px 12px;border:1.5px solid var(--edge);border-radius:18px;background:var(--card);box-shadow:0 1px 0 var(--edge),0 6px 14px -11px rgba(20,32,90,.4);transition:border-color .15s,background-color .15s}
+.wpic .emo{font-size:64px}
+.wpic.hf .emo{font-size:50px}
+.wpic .fr{font:700 21px/1.1 Caveat,cursive;color:var(--pen);overflow-wrap:anywhere}
+.wcard.ok .wpic{border-color:var(--pen);background:color-mix(in srgb,var(--pen) 10%,var(--card))}
+.wcard.skip .wpic{border-color:var(--red)}
+.wpic.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card));animation:shake .4s}
+.wslots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;min-height:34px}
+.wslots[hidden]{display:none}
+.ww{display:inline-flex;gap:4px}
+.ww i{display:inline-grid;place-items:center;width:clamp(19px,5.4vw,26px);height:34px;border-radius:7px;border:1.5px solid var(--edge);background:var(--l2);font:600 17px/1 Lexend,system-ui,sans-serif;font-style:normal;color:var(--ink)}
+.ww i.f{border-color:var(--pen);background:var(--card);color:var(--pen)}
+.ww i.h{color:var(--muted)}
+.ww i.pn{width:auto;border:0;background:none}
+.ww.pre{align-items:center;font:600 16px/1 Lexend,system-ui,sans-serif;color:var(--muted)}
+.wfb{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;min-height:34px;color:var(--muted);font-size:15px}
+.wfb[hidden]{display:none}
+.wfb b{font:600 26px/1.1 var(--disp);color:var(--pen);letter-spacing:-.01em}
+.wcard.skip .wfb b{color:var(--red)}
+.wfb small{flex-basis:100%;font-size:13px}
+.wform{display:flex;gap:8px;width:100%}
+.win{flex:1 1 auto;min-width:0;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);font:inherit;font-size:18px}
+.win:focus{outline:none;border-color:var(--pen);box-shadow:0 0 0 3px color-mix(in srgb,var(--pen) 22%,transparent)}
+.win.bad{border-color:var(--red);animation:shake .4s}
+.wform .btn{flex:none;min-height:48px;padding:0 20px}
+.wact{display:flex;justify-content:center;gap:22px}
+.wact[hidden],.wlink[hidden]{display:none}
+.wlink{min-height:36px;padding:0 4px;border:0;background:none;color:var(--pen);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wmsg{margin:0;min-height:1.3em;font-size:14px;color:var(--muted)}
+@media(max-width:600px){.pline{margin:2px 0 8px}.mode button{min-height:28px;padding:0 11px}.board.wmode{padding:14px 12px;min-height:calc(6*var(--rh) + 76px)}.wpic{min-height:112px}.wpic .emo{font-size:56px}}
+@media(prefers-reduced-motion:reduce){.wpic.bad,.win.bad{animation:none}}
 .lscope{display:none}
 </style>
 </head>
@@ -1158,7 +1228,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <button class="hb" id="lbOpen" aria-haspopup="dialog" aria-label="Classement"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M9.5 17h5"/></svg><span class="lbt">Classement</span><small id="lbr" hidden></small></button>
       <button class="hb" id="frOpen" aria-haspopup="dialog" aria-label="Amis"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.2" cy="9" r="2.7"/><path d="M16.3 14.1A5.5 5.5 0 0 1 22 19.6"/></svg><span class="lbt">Amis</span></button>
       <button class="hb" id="duOpen" aria-haspopup="dialog" aria-label="Duels"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L13 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg><span class="lbt">Duels</span><i class="dot" id="duDot" hidden></i></button>
-      <button class="hb ico" id="svOpen" aria-haspopup="dialog" aria-label="Sauvegarde" title="Sauvegarde"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg></button>
+      <button class="hb ico" id="svOpen" aria-haspopup="dialog" aria-label="Sauvegarde" title="Sauvegarde"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg><i class="dot" id="svDot" hidden></i></button>
     </nav>
   </div>
   <nav class="cats" aria-label="Catégories">
@@ -1175,11 +1245,12 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <h2 id="cN">Business</h2>
       <div class="round"><span id="bdg"></span><span id="rN">Manche 1</span><span class="segs" id="segs"></span></div>
     </div>
-    <p class="prompt"><span id="cI"></span> <span id="pT">Relie chaque image à son mot anglais : touche une image puis un mot, ou trace un trait de l'un à l'autre. Trouve un mot 2 fois du premier coup pour l'apprendre.</span></p>
+    <div class="pline"><p class="prompt"><span id="cI"></span> <span id="pT">Relie chaque image à son mot anglais : touche une image puis un mot, ou trace un trait de l'un à l'autre. Trouve un mot 2 fois du premier coup pour l'apprendre.</span></p><span class="mode" id="mode" role="group" aria-label="Mode de jeu"><button type="button" data-mode="link" aria-pressed="true">Relier</button><button type="button" data-mode="write" aria-pressed="false">Écrire</button></span></div>
     <div class="board" id="board">
       <div class="col pics" id="pics"></div>
       <div class="col words" id="words"></div>
       <svg id="lines" aria-hidden="true"><defs><linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="30%" y1="0" x2="64%" y2="0"><stop offset="0" stop-color="#b8860b"/><stop offset=".5" stop-color="#ffe58a"/><stop offset="1" stop-color="#d4a017"/></linearGradient><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="30%" y1="0" x2="64%" y2="0"><stop offset="0" stop-color="#e6403a"/><stop offset=".25" stop-color="#f2a516"/><stop offset=".5" stop-color="#2bb24c"/><stop offset=".75" stop-color="#2f6be0"/><stop offset="1" stop-color="#8a3fd1"/></linearGradient></defs><linearGradient id="kl" gradientUnits="userSpaceOnUse" x1="30%" y1="0" x2="64%" y2="0"></linearGradient><g id="gl"></g><path id="tp" class="ln tmp" d=""/></svg>
+      <div class="wbox" id="wbox"></div>
       <div class="done" id="done" hidden></div>
     </div>
     <div class="ctrl">
@@ -1264,9 +1335,9 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <p class="bal" id="las" role="status"></p>
       <ol class="lb" id="lfl"></ol>
     </div>
-    <div class="lpanel" id="pDu" hidden><div id="dbox"></div><section class="dstep d3" id="dstep3"><h3><i>3</i>Colle le code de ton ami</h3><p class="lnote">Ton ami t'a défié ? Colle son code pour jouer. Tu l'as défié ? Colle le code résultat qu'il t'a renvoyé : le duel se termine et le gagnant récupère les couteaux.</p><form class="lform" id="dcf"><input class="lin" id="dci" aria-label="Coller un code de défi ou de résultat" placeholder="Colle le code ici" autocomplete="off" spellcheck="false"><button class="gold" id="dcb">Valider</button></form><p class="bal" id="dcs" role="status"></p></section><div id="dbox2"></div></div>
+    <div class="lpanel" id="pDu" hidden><div id="dbox"></div><section class="dstep d3" id="dstep3"><h3><i>3</i>Colle le code de ton ami</h3><p class="lnote">Colle le code envoyé par ton ami : son défi ou son résultat.</p><form class="lform" id="dcf"><input class="lin" id="dci" aria-label="Coller un code de défi ou de résultat" placeholder="Colle le code ici" autocomplete="off" spellcheck="false"><button class="gold" id="dcb">Valider</button></form><p class="bal" id="dcs" role="status"></p></section><div id="dbox2"></div></div>
     <div class="lpanel" id="pSv" hidden>
-      <p class="lnote" style="margin:12px 0 0">Ta progression est gardée dans ce navigateur. Si tu changes d'appareil ou de navigateur, si tu ouvres le jeu en navigation privée ou si tes données sont effacées, elle ne te suit pas. Copie ce code et garde-le (dans tes notes, ou envoie-le toi par message) : colle-le ici pour tout retrouver, sur n'importe quel appareil.</p>
+      <p class="lnote" style="margin:12px 0 0">Copie ce code et garde-le : il te permet de retrouver ta progression sur n'importe quel appareil.</p>
       <div class="lform"><input class="lin" id="svv" readonly aria-label="Ton code de sauvegarde"><button class="ghost2" id="svc" type="button" data-cpy>Copier</button></div>
       <form class="lform" id="svf"><input class="lin" id="svi" aria-label="Coller un code de sauvegarde" placeholder="Colle un code SAVE1…" autocomplete="off" spellcheck="false"><button class="gold" id="svb">Charger</button></form>
       <p class="bal" id="svs" role="status"></p>
@@ -1513,9 +1584,9 @@ const board=$('board'),pics=$('pics'),words=$('words'),gl=$('gl'),tp=$('tp'),svg
 let R=null,sel=null,streak=0,recent=[],fresh=-1,badT=0,st=null;
 
 function pool(id){if(id==='all')return ALLW;if(id==='review')return toReview();const c=CATS.find(c=>c.id===id);return c?c.items:ALLW}
-function pick(id){
-  const p=pool(id),inP=new Set(p.map(w=>w.en));
-  const src=p.length>=6?p:p.concat([...ALLW].sort((a,b)=>lv(a.en)-lv(b.en)).slice(0,60));
+function pick(id,f){
+  const F=f||(()=>true),p=pool(id).filter(F),inP=new Set(p.map(w=>w.en));
+  const src=p.length>=6?p:p.concat([...ALLW].filter(F).sort((a,b)=>lv(a.en)-lv(b.en)).slice(0,60));
   const sc=w=>lv(w.en)*1.2+Math.random()*2.4+(recent.includes(w.en)?3:0)-(id==='review'&&inP.has(w.en)?9:0)-((D.miss[w.en]||0)>0&&lv(w.en)<NEED?.8:0);
   const sorted=src.map(w=>[sc(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const out=[],E=new Set(),N=new Set();
@@ -1524,12 +1595,12 @@ function pick(id){
 }
 function newRound(id,demo){
   const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),1200);
-  const items=pick(id),n=items.length,idx=[...Array(n).keys()];
+  const wm=D.mode==='write',items=pick(id,wm?wFilter:null),n=items.length,idx=[...Array(n).keys()];WF=null;
   recent=[...items.map(w=>w.en),...recent].slice(0,18);
   const po=shuffle([...idx]);let wo=shuffle([...idx]);
   while(n>2&&wo.filter((v,k)=>v===po[k]).length>2)wo=shuffle([...idx]);
-  R={cat:id,items:items.map(({e,en,fr,n})=>({e,en,fr,n})),po,wo,done:Array(n).fill(0),miss:Array(n).fill(0),hint:Array(n).fill(0),demo:-1,no:(R&&R.cat===id?R.no:0)+1,fin:0,bad:null,usedFr:D.opts.fr?1:0};
-  if(demo){R.demo=po[0];R.done[R.demo]=1}
+  R={cat:id,items:items.map(({e,en,fr,n})=>({e,en,fr,n})),po,wo,done:Array(n).fill(0),miss:Array(n).fill(0),hint:Array(n).fill(0),demo:-1,no:(R&&R.cat===id?R.no:0)+1,fin:0,bad:null,usedFr:D.opts.fr?1:0,...(wm?{mode:'w'}:{})};
+  if(demo&&!wm){R.demo=po[0];R.done[R.demo]=1}
   if(R.usedFr)breakPerfect();
   save();sel=null;fresh=-1;done.hidden=true;render();
 }
@@ -1698,8 +1769,9 @@ function checkCats(){
   const cs=nw.map(id=>CATS.find(c=>c.id===id)),main=cs.find(c=>c.id===D.cat)||cs[0],more=cs.filter(c=>c!==main).map(c=>c.fr).join(', ');
   setTimeout(()=>playCatDone(main,more,()=>{fxBusy=false;const ch=$('chips');if(ch)ch.scrollTo({left:0,behavior:RM()?'auto':'smooth'});setTimeout(renderStats,300)}),R&&R.fin?900:450);
 }
+function svDotUp(){const b=$('svDot');if(!b)return;const on=learnedN()-(D.bk||0)>=15&&!CS.ready;b.hidden=!on;$('svOpen').setAttribute('aria-label',on?'Sauvegarde : pense à copier ton code':'Sauvegarde')}
 function renderStats(){
-  const L=learnedIn(ALLW);checkMyst(L);checkCases(L);checkCats();
+  const L=learnedIn(ALLW);svDotUp();checkMyst(L);checkCases(L);checkCats();
   $('sL').innerHTML=`${L}<small> / ${TOTAL}</small>`;
   {const ps=D.pst||0,today=D.pday===dk(),w=$('skW');$('sW').textContent=ps;w.classList.toggle('on',ps>=2);w.classList.toggle('warn',ps>0&&!today);w.title='Manches parfaites d\'affilée : sans erreur, avec un indice au plus. Un jour sans jouer et elle repart à zéro.';
     $('sWt').innerHTML=`win streak${ps&&pB()?` · +${pc2(pB())}`:''}<br>${ps&&!today?'<em>joue aujourd\'hui pour la garder</em>':`record : ${Math.max(D.pstMax||0,ps)}`}`;
@@ -1708,9 +1780,93 @@ function renderStats(){
   wheelDot();$('sP').textContent=D.score.toLocaleString('fr-FR');
   $('mL').textContent=L;$('mT').textContent=TOTAL;$('mB').style.width=(L/TOTAL*100).toFixed(1)+'%';
 }
+const showPT=()=>(D.rp||0)<3&&learnedN()<10;
+const PTW='Écris en anglais le mot de l\'image. Les cases donnent le nombre de lettres.';
+var WF=null;
+const WR_MULT=1.5;
+function wFilter(w){return w.en.length<=18&&w.en.trim().split(/\s+/).length<=3}
+function wNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/-/g,' ').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()}
+function wCore(t){return wNorm(t).replace(/^(to|a|an|the) /,'').replace(/[' ]/g,'')}
+function wLev(a,b){if(Math.abs(a.length-b.length)>1)return 2;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+/* 1 : le mot attendu. 2 : un autre mot du dictionnaire qui va avec la même image. -1 : une lettre près. 0 : non */
+function wOk(it,typed){const c=wCore(typed),t=wCore(it.en);if(!c)return 0;if(c===t)return 1;if(ALLW.some(w=>w.e===it.e&&wCore(w.en)===c))return 2;if(t.length>=4&&wLev(c,t)===1)return -1;return 0}
+function wCur(){if(WF)return WF.i;return R.po.find(i=>!R.done[i])}
+function wSplit(en){const m=/^to /i.exec(en);return m?['to',en.slice(3)]:['',en]}
+function wSlots(it,typed,hint){
+  const [pre,base]=wSplit(it.en);let t=wNorm(typed);if(pre)t=t.replace(/^to /,'');t=t.replace(/[^a-z0-9]/g,'');let k=0;
+  return(pre?'<span class="ww pre">to</span>':'')+base.split(' ').map(word=>`<span class="ww">${[...word].map(ch=>{
+    if(/[A-Za-z0-9À-ɏ]/.test(ch)){const c=t[k],first=k===0;k++;const show=c||(hint&&first?wNorm(ch):'');return`<i class="${c?'f':hint&&first?'h':''}">${esc(show)}</i>`}
+    return`<i class="pn">${esc(ch)}</i>`}).join('')}</span>`).join('');
+}
+function wTpl(){return`<div class="wcard" id="wCard"><div class="wpic" id="wPic"></div><div class="wslots" id="wSl" aria-hidden="true"></div><p class="wfb" id="wFb" hidden></p>
+  <form class="wform" id="wF" autocomplete="off"><input class="win" id="wIn" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" lang="en" placeholder="Le mot en anglais"><button class="btn" id="wGo" type="submit">Valider</button></form>
+  <div class="wact" id="wAct"><button type="button" class="wlink" id="wHint">Indice</button><button type="button" class="wlink" id="wSkip">Je ne sais pas</button></div>
+  <p class="wmsg" id="wMsg" role="status"></p></div>`}
+function renderWrite(){
+  board.classList.add('wmode');if(pics.innerHTML)pics.innerHTML='';if(words.innerHTML)words.innerHTML='';
+  const box=$('wbox');if(!$('wCard'))box.innerHTML=wTpl();
+  const i=wCur();if(i==null)return;
+  const it=R.items[i],st=WF?WF.kind:'',hf=!!(R.hint[i]||D.opts.fr),inp=$('wIn');
+  $('wCard').className='wcard'+(st?' '+st:'');
+  $('wPic').className='wpic'+(hf?' hf':'');
+  $('wPic').innerHTML=`<span class="emo" aria-hidden="true">${it.e}</span>${hf?`<span class="fr">${esc(it.fr)}</span>`:''}`;
+  inp.setAttribute('aria-label','Mot anglais pour cette image'+(hf?' : '+it.fr:''));
+  const fb=$('wFb'),sl=$('wSl');
+  if(st){
+    const u=R.up&&R.up[i],tag=u==='new'?'<em class="up up-new">appris !</em>':u==='plus'?`<em class="up up-plus">niveau ${Math.min(lv(it.en),NEED)}/${NEED}</em>`:'';
+    fb.innerHTML=st==='ok'?`<b lang="en">${esc(it.en)}</b> ${tag}${WF.alt?`<small>Tu as écrit « ${esc(WF.alt)} » : ça marche aussi.</small>`:''}`:`La réponse : <b lang="en">${esc(it.en)}</b>`;
+    fb.hidden=false;sl.hidden=true;
+  }else{fb.hidden=true;sl.hidden=false;sl.innerHTML=wSlots(it,inp.value,R.hint[i])}
+  $('wGo').textContent=st==='skip'?(R.fin?'Voir le résultat':'Suivant'):'Valider';
+  $('wAct').hidden=!!st;$('wHint').hidden=hf;
+}
+function wMsg(t){const m=$('wMsg');if(!m)return;m.textContent=t;clearTimeout(wMsg.t);if(t)wMsg.t=setTimeout(()=>{m.textContent=''},2600)}
+function wShake(){for(const el of [$('wPic'),$('wIn')]){if(!el)continue;el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}clearTimeout(wShake.t);wShake.t=setTimeout(()=>{for(const id of ['wPic','wIn']){const el=$(id);if(el)el.classList.remove('bad')}},450)}
+function wMissOf(i){if(!R.miss[i]){R.miss[i]=1;const k=R.items[i].en;D.lv[k]=Math.max(0,lv(k)-1);D.miss[k]=(D.miss[k]||0)+1}streak=0;breakPerfect()}
+function wLog(it){D.log=[{e:it.e,en:it.en,fr:it.fr,n:it.n},...D.log.filter(x=>x.en!==it.en)].slice(0,80)}
+function wHit(p,alt){
+  const it=R.items[p],k=it.en,clean=!R.miss[p]&&!R.hint[p];
+  R.done[p]=1;R.up=R.up||[];R.lrn=R.lrn||[];const before=lv(k);let msg;
+  if(before>=NEED){R.up[p]='old';msg=`${k} : déjà appris`}
+  else if(clean){D.lv[k]=before+1;if(D.lv[k]>=NEED){R.up[p]='new';R.lrn[p]=1;msg=`Mot appris : ${k} = ${it.fr}`}else{R.up[p]='plus';msg=`${k} : ${D.lv[k]}/${NEED}`}}
+  else{R.up[p]='none';msg=`${k} : trouvé, pas de niveau gagné`}
+  $('sr').textContent=msg;
+  streak++;D.best=Math.max(D.best,streak);addPts((10+Math.min(streak,10)*2)*(HARDSET.has(k)?2:1)*(1+eqBonus()+pB())*WR_MULT);
+  wLog(it);if(D.opts.say)sayOnce(k);
+  WF={i:p,kind:'ok',alt};
+  if(R.done.every(Boolean)){R.fin=1;endPerfect()}
+  save();render();
+  if(R.fin)setTimeout(showDone,1000);
+  else setTimeout(()=>{if(WF&&WF.i===p&&WF.kind==='ok'){WF=null;renderWrite()}},1000);
+}
+function wSubmit(){
+  if(!R||R.mode!=='w'||R.duel)return;
+  if(WF){if(WF.kind==='skip')wNext();return}
+  if(R.fin)return;
+  const i=wCur(),it=R.items[i],inp=$('wIn'),v=inp.value;
+  if(!wNorm(v)){inp.focus();return}
+  const r=wOk(it,v);
+  if(r>0){inp.value='';wMsg('');wHit(i,r===2?v.trim():'')}
+  else if(r<0){wMsg('Presque ! Vérifie l\'orthographe.')}
+  else{wMissOf(i);save();render();wShake();wMsg(R.hint[i]||D.opts.fr?'Ce n\'est pas ça. Réessaie !':'Ce n\'est pas ça. Réessaie, ou prends un indice.')}
+}
+function wNext(){WF=null;$('wIn').value='';if(R.fin){showDone();return}renderWrite();$('wIn').focus({preventScroll:true})}
+function wSkip(){
+  if(!R||WF||R.fin)return;const i=wCur(),it=R.items[i];
+  wMissOf(i);R.done[i]=1;R.up=R.up||[];R.up[i]='none';wLog(it);$('wIn').value='';wMsg('');
+  $('sr').textContent=`La réponse était ${it.en}`;if(D.opts.say)sayOnce(it.en);
+  WF={i,kind:'skip'};if(R.done.every(Boolean)){R.fin=1;endPerfect()}
+  save();render();$('wGo').focus({preventScroll:true});
+}
+function wHintUse(){
+  if(!R||WF||R.fin)return;const i=wCur();if(R.hint[i])return;
+  R.hint[i]=1;if(R.hint.filter((x,j)=>x&&j!==R.demo).length>1)breakPerfect();else if(D.pst)toast('Un indice dans la manche : ta win streak continue. Au deuxième, elle s\'arrête.');
+  save();renderWrite();$('wIn').focus({preventScroll:true});
+}
 function renderHead(){
   board.classList.toggle('duel',!!R.duel);
-  $('bdg').hidden=!!R.duel;$('pT').textContent=R.duel?'Relie chaque image à son mot anglais. Chaque mot trouvé du premier coup rapporte 1 point.':PT0;
+  $('bdg').hidden=!!R.duel;$('pT').textContent=R.duel?'Relie chaque image à son mot anglais. Chaque mot trouvé du premier coup rapporte 1 point.':R.mode==='w'?((D.wrp||0)<3?PTW:''):showPT()?PT0:'';
+  $('mode').hidden=!!R.duel;$('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='write')===(R.mode==='w'))));
   if(R.duel){renderDuelHead();return}
   const nb=$('new');delete nb.dataset.armed;nb.textContent='Nouvelle manche';
   $('cN').textContent=catName(R.cat);
@@ -1722,6 +1878,8 @@ function renderHead(){
   $('segs').innerHTML=R.done.map(d=>`<i class="${d?'on':''}"></i>`).join('');
 }
 function renderBoard(){
+  if(R&&R.mode==='w'&&!R.duel){renderWrite();return}
+  if(board.classList.contains('wmode')){board.classList.remove('wmode');$('wbox').innerHTML=''}
   const S=(s,i)=>sel&&sel.s===s&&sel.i===i?' sel':'';
   const B=(s,i)=>R.bad&&(s==='p'?R.bad.p:R.bad.w)===i?' bad':'';
   pics.innerHTML=R.po.map((i,k)=>{const w=R.items[i],d=R.done[i],hf=!d&&!R.duel&&(R.hint[i]||D.opts.fr);
@@ -1836,7 +1994,7 @@ function checkPst(){if(!D.pst)return 0;if(dayN(dk())-dayN(D.pday)>=2){const n=D.
 const pstLostMsg=n=>`Un jour sans jouer : ta win streak de ${n} manche${n>1?'s':''} parfaite${n>1?'s':''} repart à zéro.`;
 function addPts(v){D.pf=(D.pf||0)+v;const a=Math.floor(D.pf+1e-9);D.pf-=a;D.score+=a}
 function breakPerfect(){if(R&&D.pst){R.pbroke=D.pst;D.pst=0;save();renderEquip()}}
-function endPerfect(){{const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900)}const idx=R.items.map((_,i)=>i).filter(i=>i!==R.demo);R.perf=!R.usedFr&&idx.every(i=>!R.miss[i])&&idx.filter(i=>R.hint[i]).length<=1;if(R.perf){D.pst=(D.pst||0)+1;R.pbroke=0}else if(D.pst){R.pbroke=D.pst;D.pst=0}R.pnow=D.pst||0;D.pday=dk();D.pstMax=Math.max(D.pstMax||0,D.pst||0)}
+function endPerfect(){D.rp=(D.rp||0)+1;if(R&&R.mode==='w')D.wrp=(D.wrp||0)+1;{const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900)}const idx=R.items.map((_,i)=>i).filter(i=>i!==R.demo);R.perf=!R.usedFr&&idx.every(i=>!R.miss[i])&&idx.filter(i=>R.hint[i]).length<=1;if(R.perf){D.pst=(D.pst||0)+1;R.pbroke=0}else if(D.pst){R.pbroke=D.pst;D.pst=0}R.pnow=D.pst||0;D.pday=dk();D.pstMax=Math.max(D.pstMax||0,D.pst||0)}
 const pc=v=>(Math.round(v*1000)/10).toLocaleString('fr-FR')+'\u00a0%';
 let wtab='ok';
 function renderLockers(){
@@ -1868,7 +2026,7 @@ function renderEquip(){
   const nx=CASES.find(c=>L<c.need);
   $('eqg').innerHTML=nx?`<div class="eqgt"><span>Prochaine caisse</span><b>${nx.fr}</b></div><div class="eqgb" style="--rc:${RAR[nx.top].col}"><i style="width:${(L/nx.need*100).toFixed(1)}%"></i></div><div class="eqgn"><span>${L} / ${mw(nx.need)}</span><span>jusqu'à <b style="color:${RAR[nx.top].col}">${RAR[nx.top].fr}</b></span></div>`
     :!D.myst?`<div class="eqgt"><span>Couteau mystère</span><b>${Math.min(L,MYST_N).toLocaleString('fr-FR')} / ${MYST_N.toLocaleString('fr-FR')} mots</b></div><div class="eqgb" style="--rc:#19e3d0"><i style="width:${(Math.min(L,MYST_N)/MYST_N*100).toFixed(1)}%"></i></div>`:'';
-  {const fT=(L<CASES[0].need?0:D.freeCase||0)+(D.freeRoy||0);$('cbc').textContent=fT>0?`${fT} offerte${fT>1?'s':''}`:L<CASES[0].need?`à ${CASES[0].need} mots`:`dès ${CASES[0].cost} pts`}
+  {const fT=(L<CASES[0].need?0:D.freeCase||0)+(D.freeRoy||0);$('cb').classList.toggle('free',fT>0);$('cbc').textContent=fT>0?`${fT} offerte${fT>1?'s':''}`:L<CASES[0].need?`à ${CASES[0].need} mots`:`dès ${CASES[0].cost} pts`}
   const ps=D.pst||0;
   $('bdg').innerHTML=(ps?`<span class="badge pf" title="Manches parfaites d'affilée">★ ${ps} parfaite${ps>1?'s':''}${pB()?` +${pc2(pB())}`:''}</span>`:'')+(k?`<span class="badge">Couteau +${pc(k.bonus)}</span>`:'');
   if(k){const one=(f,a,b)=>finStops(f).map((c,i,s)=>[a+i/(s.length-1)*(b-a),c]),st=k.f1===k.f2?one(k.f1,0,1):[...one(k.f1,0,.45),...one(k.f2,.55,1)];
@@ -2228,6 +2386,12 @@ $('csi').addEventListener('keydown',e=>{
 /* Une catégorie choisie pendant la recherche : on ferme la recherche et on montre la catégorie dans la liste complète */
 $('chips').addEventListener('click',e=>{if(CSR.on&&e.target.closest('.chip'))closeCS(false)});
 $('aR').addEventListener('click',()=>$('chips').scrollBy({left:320}));
+$('wbox').addEventListener('submit',e=>{if(e.target.id==='wF'){e.preventDefault();wSubmit()}});
+$('wbox').addEventListener('click',e=>{if(e.target.closest('#wHint'))wHintUse();else if(e.target.closest('#wSkip'))wSkip()});
+$('wbox').addEventListener('input',e=>{if(e.target.id!=='wIn'||!R||R.mode!=='w'||WF)return;const i=wCur();if(i==null)return;$('wSl').innerHTML=wSlots(R.items[i],e.target.value,R.hint[i])});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||!R)return;const w=b.dataset.mode==='write';if((R.mode==='w')===w)return;
+  if(duelAct()){toast('Termine ton duel ou abandonne-le d\'abord.');return}
+  D.mode=w?'write':'link';save();newRound(D.cat);if(w)setTimeout(()=>{const i=$('wIn');if(i)i.focus({preventScroll:true})},50)});
 $('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';return}delete b.dataset.armed;abandonDuel();return}newRound(D.cat)});
 $('oFr').checked=!!D.opts.fr;$('oSay').checked=D.opts.say!==false;
 if(!TTS)$('sayW').hidden=true;
@@ -2389,8 +2553,8 @@ $('nmf').addEventListener('submit',e=>{e.preventDefault();const v=cleanTxt($('nm
 D.friends=D.friends&&typeof D.friends==='object'?D.friends:{};
 D.du=Object.assign({out:{},seen:{},hist:[]},D.du&&typeof D.du==='object'?D.du:{});
 const DU_TIME=60000,DU_N=6,DU_BOARDS=10,DU_HARD=2,DU_TOT=DU_N*DU_BOARDS;
-const DU_RULES='Une minute chrono, les mêmes mots pour vous deux, avec des mots difficiles dans chaque tableau. Pas d\'indice ni de traduction. Chaque paire trouvée du premier coup rapporte 1 point, et un nouveau tableau arrive dès que le précédent est fini. À égalité de points, celui qui a fait le moins d\'erreurs gagne. Le gagnant remporte les deux couteaux misés. Le duel ne change ni tes points ni tes mots appris.';
-const DU_LIVE='<p class="lnote" style="margin:8px 0 0">Le duel en direct marche quand les deux joueurs ont reçu une invitation par e-mail de la personne qui a créé le jeu. Sinon, défie tes amis avec un code en suivant les 3 étapes.</p>';
+const DU_RULES='Une minute, les mêmes mots pour vous deux, sans indice. 1 point par paire trouvée du premier coup. Le gagnant remporte les deux couteaux.';
+const DU_LIVE='<p class="lnote" style="margin:8px 0 0">Le duel en direct marche entre joueurs invités par le créateur du jeu.</p>';
 const DU_LIST='<ul class="drules"><li><i aria-hidden="true">⏱️</i><span><b>1 minute</b> chrono, les mêmes mots pour vous deux</span></li><li><i aria-hidden="true">🎯</i><span><b>1 point</b> par paire trouvée du premier coup</span></li><li><i aria-hidden="true">⚖️</i><span>À égalité, le <b>moins d\'erreurs</b> gagne</span></li><li><i aria-hidden="true">🔪</i><span>Le gagnant remporte <b>les deux couteaux</b> misés</span></li></ul><p class="lnote" style="margin:8px 0 0">Pas d\'indice ni de traduction. Le duel ne change ni tes points ni tes mots appris.</p>';
 const HARDW=CATS.filter(c=>c.hard).flatMap(c=>c.items);
 const rid=()=>(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,10);
@@ -2678,7 +2842,7 @@ function renderDuels(){
     if(DS.pick&&!mine.includes(DS.pick))DS.pick=null;
     h+=`<div class="dset"><h3>${m==='new'?`Défier ${vs} avec un code`:m==='accept'?`${vs} te défie !`:m==='live'?`Défier ${vs} en direct`:`${vs} te défie en direct !`}</h3>`;
     if(c){const o=betInfo(c.bet);h+=`<div class="dopp" style="--rc:${o.col}">${o.svg}<div><b>Mise de ${vs} :</b> <span lang="en">${esc(o.name)}</span>, ${esc(o.fin)}, +${pc(o.bonus)}${m==='accept'?`<br><b>Score à battre :</b> ${pts(c.score)}, ${errs(c.err)}`:''}</div></div>`}
-    h+=`<p class="lnote">${DU_RULES}${m==='live'||m==='liveacc'?' Vous jouez en même temps et chacun voit le score de l\'autre. Si quelqu\'un quitte le duel, il perd.':' Si tu quittes en plein duel, il compte avec ton score du moment.'}</p>`;
+    h+=`<p class="lnote">${DU_RULES}${m==='live'||m==='liveacc'?' Si quelqu\'un quitte, il perd.':''}</p>`;
     h+=mine.length?`<p class="dh">Choisis le couteau que tu mises</p><div class="slots fgrid">${mine.map(id=>{const k=info(id),n=fuOf(id)?1:D.kn[id];return`<button class="slot pick${k.fu?' fz':''}" data-bet="${id}" style="--rc:${k.col}" aria-pressed="${DS.pick===id}">${n>1?`<i class="cnt">×${n}</i>`:''}${k.svg}<b lang="en">${esc(k.name)}</b><span>${esc(k.fin)}, +${pc(k.bonus)}</span></button>`}).join('')}</div>`
       :'<p class="lnote">Il te faut au moins un couteau pour miser. Ouvre une caisse d\'abord.</p>';
     const lab=m==='new'?'Lancer le duel':m==='accept'?'Accepter et jouer':m==='live'?'Envoyer le défi':'Accepter le duel';
@@ -2687,12 +2851,12 @@ function renderDuels(){
   else if(v)h+=`<div class="dset"><h3>${v.host?`En attente de ${esc(v.name)}…`:`${esc(v.name)} va lancer le duel…`}</h3><p class="lnote">${v.host?'Ton défi est envoyé. Il a 90 secondes pour accepter, et le duel démarre tout seul.':'Le duel démarre dans quelques secondes.'} Ta mise : <span lang="en">${esc(betInfo(v.bet).name)}</span>.</p>${v.host?'<button class="ghost2" id="dlx">Annuler le défi</button>':''}</div>`;
   if(!busy){
     const fr=Object.values(D.friends).map(f=>cleanEntry(f)).filter(f=>f&&f.pid).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
-    h+=`<section class="dstep"><h3><i>1</i>Lance le défi</h3><p class="lnote">Choisis un ami, mise un couteau et joue ta minute.</p>${fr.length?`<ul class="dfr">${fr.map(f=>`<li><span class="dav" aria-hidden="true">${esc(([...f.name][0]||'?').toUpperCase())}</span><b>${esc(f.name)}</b><button class="gold" data-duel="${esc(f.pid)}" aria-label="Défier ${esc(f.name)}">Défier</button></li>`).join('')}</ul>`:`<p class="lnote">Ajoute d'abord un ami : échangez vos codes amis dans l'onglet Amis.</p><button class="ghost2 dgoto" data-goto="fr">Ajouter un ami</button>`}</section>`;
+    h+=`<section class="dstep"><h3><i>1</i>Lance le défi</h3><p class="lnote">Choisis un ami, mise un couteau et joue ta minute.</p>${fr.length?`<ul class="dfr">${fr.map(f=>`<li><span class="dav" aria-hidden="true">${esc(([...f.name][0]||'?').toUpperCase())}</span><b>${esc(f.name)}</b><button class="gold" data-duel="${esc(f.pid)}" aria-label="Défier ${esc(f.name)}">Défier</button></li>`).join('')}</ul>`:`<p class="lnote">Ajoute d'abord un ami.</p><button class="ghost2 dgoto" data-goto="fr">Ajouter un ami</button>`}</section>`;
     const out=Object.values(D.du.out).sort((a,b)=>b.at-a.at),now=Date.now(),back=D.du.hist.filter(x=>x.code&&now-(x.at||0)<7*864e5).slice(0,3);
     const cb=(c,l)=>`<span class="dcode"><input class="lin" readonly value="${esc(c)}" aria-label="${l}"><button class="gold" data-cpy>Copier le code</button>${SHARE?'<button class="ghost2" data-share>Partager</button>':''}`;
     h+=`<section class="dstep"><h3><i>2</i>Envoie ton code</h3>`+(out.length||back.length
-      ?`<ul class="dli">${out.map(o=>{const k=betInfo(o.bet);return`<li><span>Défi pour <b>${esc(o.vs.name)}</b> · ton score : <b>${pts(o.score)}</b>, ${errs(o.err)} · ta mise : <span lang="en">${esc(k.name)}</span></span>${cb(o.code,`Code du défi pour ${esc(o.vs.name)}`)}<button class="ghost2" data-cancel="${esc(o.id)}">Annuler</button></span><small class="dwait">Envoie ce code à ${esc(o.vs.name)}. Quand il aura joué, il te renverra un code résultat : colle-le à l'étape 3.</small></li>`}).join('')}${back.map(x=>`<li><span>Résultat pour <b>${esc(x.vs.name)}</b> : envoie-lui ce code, il le collera à l'étape 3 pour terminer le duel.</span>${cb(x.code,`Code du résultat pour ${esc(x.vs.name)}`)}</span></li>`).join('')}</ul>`
-      :'<p class="lnote">Après ta minute de jeu, ton code apparaît ici. Copie-le et envoie-le à ton ami par message.</p>')+'</section>';
+      ?`<ul class="dli">${out.map(o=>{const k=betInfo(o.bet);return`<li><span>Défi pour <b>${esc(o.vs.name)}</b> · ton score : <b>${pts(o.score)}</b>, ${errs(o.err)} · ta mise : <span lang="en">${esc(k.name)}</span></span>${cb(o.code,`Code du défi pour ${esc(o.vs.name)}`)}<button class="ghost2" data-cancel="${esc(o.id)}">Annuler</button></span><small class="dwait">Envoie-le à ${esc(o.vs.name)}, puis colle son résultat à l'étape 3.</small></li>`}).join('')}${back.map(x=>`<li><span>Résultat pour <b>${esc(x.vs.name)}</b> : envoie-lui ce code.</span>${cb(x.code,`Code du résultat pour ${esc(x.vs.name)}`)}</span></li>`).join('')}</ul>`
+      :'<p class="lnote">Après ta partie, ton code apparaît ici. Envoie-le à ton ami.</p>')+'</section>';
   }
   if(!DS){
     const inc=live?[...RMS.inc.values()]:[],on=live?online():[];
@@ -2714,7 +2878,7 @@ function copyIn(inp,b){
   const fb=()=>{inp.focus();inp.select();b.textContent='Sélectionné, copie-le'};
   try{navigator.clipboard.writeText(inp.value).then(ok,fb)}catch(e){fb()}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cpy]');if(!b)return;const inp=b.parentElement.querySelector('input');if(!inp||!inp.value||/^Préparation/.test(inp.value))return;copyIn(inp,b);if(b.id==='svc'){D.bk=learnedN();save()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpy]');if(!b)return;const inp=b.parentElement.querySelector('input');if(!inp||!inp.value||/^Préparation/.test(inp.value))return;copyIn(inp,b);if(b.id==='svc'){D.bk=learnedN();save();svDotUp()}});
 async function useCode(t,out,inp){
   out.textContent='';
   if(/^VOC1\./.test(t)){
@@ -2930,7 +3094,7 @@ function renderSave(){
   const v=$('svv');
   if(document.activeElement!==v){v.value='Préparation du code…';packSave().then(c=>{if(ltab==='sv')v.value=c})}
   const cl=$('svcl');cl.hidden=!CS.ready;
-  cl.textContent=CS.ready?`Sauvegarde en ligne active : ta progression est aussi gardée sur ton compte Claude${CS.at?`, dernière copie à ${new Date(CS.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`:''}.`:'';
+  cl.textContent=CS.ready?`Aussi sauvegardé sur ton compte Claude${CS.at?` (${new Date(CS.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})})`:''}.`:'';
   renderConf();
 }
 $('svf').addEventListener('submit',e=>{e.preventDefault();loadSave()});
