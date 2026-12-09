@@ -1089,6 +1089,23 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 .cth{display:block;margin-right:52px;font-family:var(--disp);font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.1;white-space:nowrap}
 .ccard .cth h2{display:inline;white-space:normal;font-size:inherit;line-height:inherit}
 .cth .medb{display:inline-grid;vertical-align:middle;margin:-12px -12px -12px 4px}
+
+/* ===== v17 ===== */
+/* Recherche de catégorie : bouton loupe au début de la barre, champ qui s'ouvre au-dessus des catégories */
+.cats{flex-wrap:wrap}
+.csb{flex:none;width:44px;height:44px;margin-top:2px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center}
+.csb:hover{background:rgba(255,255,255,.18)}
+.csb:focus-visible,.csx:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.csb[hidden],.csf[hidden],.chip[hidden]{display:none}
+.csf{order:-1;flex:1 0 100%;max-width:520px;box-sizing:border-box;display:flex;align-items:center;gap:8px;height:48px;margin:0 0 8px;padding:0 5px 0 14px;border-radius:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.45);color:#fff}
+.csf:focus-within{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.csf>svg{flex:none;opacity:.85}
+.csi{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.csi::placeholder{color:rgba(255,255,255,.65)}
+.csi::-webkit-search-cancel-button,.csi::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.csx{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.csx:hover{background:rgba(255,255,255,.26)}
+.cnone{flex:none;display:flex;align-items:center;min-height:44px;padding:0 6px;color:rgba(255,255,255,.78);font-size:15px;white-space:nowrap}
 .lscope{display:none}
 </style>
 </head>
@@ -1113,6 +1130,8 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     </nav>
   </div>
   <nav class="cats" aria-label="Catégories">
+    <div class="csf" id="csf" role="search" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input class="csi" id="csi" type="search" placeholder="Rechercher une catégorie" aria-label="Rechercher une catégorie" aria-controls="chips" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><span class="sr" id="csst" aria-live="polite"></span><button class="csx" id="csx" type="button" aria-label="Fermer la recherche" title="Fermer la recherche"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button class="csb" id="csb" type="button" aria-label="Rechercher une catégorie" title="Rechercher une catégorie" aria-controls="csf" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
     <button class="arr" id="aL" aria-label="Catégories précédentes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="chips" id="chips"></div>
     <button class="arr" id="aR" aria-label="Catégories suivantes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1475,7 +1494,8 @@ function newRound(id,demo){
   save();sel=null;fresh=-1;done.hidden=true;render();
 }
 function catName(id){return id==='all'?'Tous les mots':id==='review'?'À revoir':(CATS.find(c=>c.id===id)||{}).fr||''}
-function renderChips(){
+function renderChips(){renderChips0();chipFilter()}
+function renderChips0(){
   const L=learnedIn(ALLW),rv=toReview().length;
   /* Ordre : tous les mots, à revoir, catégories commencées, pas commencées, puis les difficiles (commencées, pas commencées), et tout au bout les catégories finies */
   const has=Object.prototype.hasOwnProperty,st=c=>{const n=learnedIn(c.items);return{n,s:n>=c.items.length?2:c.items.some(w=>has.call(D.lv,w.en)||(D.miss[w.en]||0)>0)?0:1}};
@@ -2136,6 +2156,38 @@ board.addEventListener('click',e=>{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(duelAct()){toast('Termine ton duel ou abandonne-le d\'abord.');return}D.cat=c.dataset.cat;save();newRound(D.cat);const a=$('chips').querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})});
 $('aL').addEventListener('click',()=>$('chips').scrollBy({left:-320}));
+/* Recherche de catégorie : sans accents ni majuscules, chaque mot tapé doit apparaître dans le nom */
+/* var + fonctions : la liste est dessinée une première fois avant que ce code soit lu */
+var CSR={on:false};
+function nrmS(s){return String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function csTok(q){return nrmS(q).split(' ').filter(Boolean).map(t=>t.length>3&&t.endsWith('s')?t.slice(0,-1):t)}
+function csHay(id){if(id==='all')return'tous les mots';if(id==='review')return'a revoir';const c=CATS.find(c=>c.id===id);return c?nrmS(c.fr)+(c.hard?' difficile':''):''}
+function chipFilter(){
+  const ch=$('chips'),old=ch.querySelector('.cnone');if(old)old.remove();
+  const q=CSR&&CSR.on?$('csi').value:'',tk=csTok(q);let n=0,first=null;
+  for(const b of ch.querySelectorAll('.chip')){const ok=!tk.length||tk.every(t=>csHay(b.dataset.cat).includes(t));if(b.hidden===ok)b.hidden=!ok;if(ok){n++;if(!first)first=b}}
+  if(tk.length&&!n){const p=document.createElement('span');p.className='cnone';p.textContent=`Aucune catégorie pour « ${q.trim()} »`;ch.appendChild(p)}
+  const msg=!tk.length?'':n?`${n} catégorie${n>1?'s':''} trouvée${n>1?'s':''}`:'Aucune catégorie trouvée';
+  if($('csst').textContent!==msg)$('csst').textContent=msg;
+  return first;
+}
+function openCS(){if(CSR.on)return;CSR.on=true;$('csi').value='';$('csf').hidden=false;$('csb').hidden=true;$('csb').setAttribute('aria-expanded','true');chipFilter();$('csi').focus()}
+function closeCS(back){
+  if(!CSR.on)return;CSR.on=false;$('csi').value='';$('csf').hidden=true;$('csb').hidden=false;$('csb').setAttribute('aria-expanded','false');chipFilter();
+  /* saut direct (pas de défilement animé : la liste est redessinée juste après un choix, ce qui l'annulerait) */
+  const ch=$('chips'),a=ch.querySelector('[aria-pressed=true]');
+  if(a){const c=ch.getBoundingClientRect(),b=a.getBoundingClientRect();ch.scrollTo({left:Math.max(0,ch.scrollLeft+b.left-c.left-Math.max(0,(c.width-b.width)/2)),behavior:'instant'})}
+  if(back)$('csb').focus({preventScroll:true});
+}
+$('csb').addEventListener('click',openCS);
+$('csx').addEventListener('click',()=>closeCS(true));
+$('csi').addEventListener('input',()=>{chipFilter();$('chips').scrollTo({left:0})});
+$('csi').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeCS(true)}
+  else if(e.key==='Enter'){e.preventDefault();const f=chipFilter();if(f)f.click()}
+});
+/* Une catégorie choisie pendant la recherche : on ferme la recherche et on montre la catégorie dans la liste complète */
+$('chips').addEventListener('click',e=>{if(CSR.on&&e.target.closest('.chip'))closeCS(false)});
 $('aR').addEventListener('click',()=>$('chips').scrollBy({left:320}));
 $('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';return}delete b.dataset.armed;abandonDuel();return}newRound(D.cat)});
 $('oFr').checked=!!D.opts.fr;$('oSay').checked=D.opts.say!==false;
