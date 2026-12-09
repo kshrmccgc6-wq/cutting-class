@@ -472,7 +472,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 .fxk .kn,.fxr .kn{display:block;width:100%;height:auto;filter:drop-shadow(0 0 16px var(--rc)) drop-shadow(0 12px 16px rgba(0,0,0,.6))}
 .fxr{opacity:0}
 .fxr.dim .kn{filter:grayscale(.7) brightness(.8) drop-shadow(0 12px 16px rgba(0,0,0,.6))}
-.fxfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.fxfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none} .fxo.fu .fxbg{background:radial-gradient(circle at 50% 42%,#252f6b,#04060f 72%)} .fxo.fu.crit .fxbg{background:radial-gradient(circle at 50% 42%,#7e226d,#0a0414 72%)} .fxo.fu.fail .fxbg{background:radial-gradient(circle at 50% 42%,#3c3e4c,#06070c 72%)} .fxo.fu.ok .fxfl{background:radial-gradient(circle at 50% 42%,#eef3ff,#a9c0ff 45%,#4d66d9)}
 .fxo.crit .fxfl{background:radial-gradient(circle at 50% 42%,#fff,#ffd6f3 40%,#ff7ad9)}
 .fxo.fail .fxfl{background:#9aa3b8}
 .fxring{position:absolute;left:50%;top:42%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;opacity:0;box-shadow:0 0 18px #fff}
@@ -1227,7 +1227,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     <button class="wx" id="fx" aria-label="Fermer l'atelier de fusion">×</button>
     <div class="vents" aria-hidden="true"></div>
     <h2 id="ft">Atelier de fusion</h2>
-    <p class="lnote fhelp">Choisis deux couteaux : le premier donne la lame, le second le manche. Ils disparaissent et forment un nouveau couteau. Parfois la fusion est critique et le couteau sort bien plus fort ; parfois elle rate. Plus le bonus d'un couteau est gros, plus il se revend cher. Plus tu fusionnes, plus le couteau vaut cher, surtout après une fusion critique.</p>
+    <p class="lnote fhelp">Fusionne deux couteaux pour en forger un nouveau. Parfois c'est critique, parfois ça rate.</p>
     <div class="forge" id="forge">
       <button class="fs empty" id="fsA"></button>
       <span class="fop" aria-hidden="true">+</span>
@@ -1235,7 +1235,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <span class="fop" aria-hidden="true">=</span>
       <div class="fres empty" id="fres" aria-live="polite"></div>
     </div>
-    <div class="crow"><button class="gold" id="fgo" disabled>Fusionner</button><button class="ghost2" id="fsw" disabled>Inverser lame et manche</button><button class="ghost2" id="fsell" hidden></button><span class="bal" id="fbal"></span></div>
+    <div class="crow"><button class="gold" id="fgo" disabled>Fusionner</button><button class="ghost2" id="fsw" disabled>Inverser</button><button class="ghost2" id="fsell" hidden></button><span class="bal" id="fbal"></span></div>
     <div class="slots fgrid" id="fgrid"></div>
   </div>
 </div>
@@ -1821,7 +1821,7 @@ const eqBonus=()=>{const k=eqI();return k?k.bonus:0};
 const PST_STEP=.0025,PST_MAX=40;
 const pBn=n=>Math.min(PST_MAX,Math.max(0,n-1))*PST_STEP;
 const pB=()=>pBn(D.pst||0);
-const pc2=v=>(Math.round(v*10000)/100).toLocaleString('fr-FR')+' %';
+const pc2=v=>(Math.round(v*10000)/100).toLocaleString('fr-FR')+'\u00a0%';
 /* Jours : la win streak s'arrête si on laisse passer un jour entier sans finir de manche */
 const dk=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const okDay=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -1833,7 +1833,7 @@ const pstLostMsg=n=>`Un jour sans jouer : ta win streak de ${n} manche${n>1?'s':
 function addPts(v){D.pf=(D.pf||0)+v;const a=Math.floor(D.pf+1e-9);D.pf-=a;D.score+=a}
 function breakPerfect(){if(R&&D.pst){R.pbroke=D.pst;D.pst=0;save();renderEquip()}}
 function endPerfect(){{const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900)}const idx=R.items.map((_,i)=>i).filter(i=>i!==R.demo);R.perf=!R.usedFr&&idx.every(i=>!R.miss[i])&&idx.filter(i=>R.hint[i]).length<=1;if(R.perf){D.pst=(D.pst||0)+1;R.pbroke=0}else if(D.pst){R.pbroke=D.pst;D.pst=0}R.pnow=D.pst||0;D.pday=dk();D.pstMax=Math.max(D.pstMax||0,D.pst||0)}
-const pc=v=>(Math.round(v*1000)/10).toLocaleString('fr-FR')+' %';
+const pc=v=>(Math.round(v*1000)/10).toLocaleString('fr-FR')+'\u00a0%';
 let wtab='ok';
 function renderLockers(){
   const own=KN.filter(k=>D.kn[k.id]).length;
@@ -1921,7 +1921,7 @@ const SND={
   crit:()=>{[3,4,5,6].forEach((k,i)=>tone(NOTES[k],.45,'triangle',.06,i*.06));hiss(.8,.06,.1,6000,10000,1.2);for(let i=0;i<5;i++)tone(NOTES[6]*(1+i*.1),.12,'sine',.03,.3+i*.08)},
   fail:()=>{tone(330,.35,'sawtooth',.04,0,165);tone(220,.5,'triangle',.05,.18,110)},
   /* Fusion : souffle qui monte, scintillement, puis l'impact quand les lames se touchent (vers 1,47 s) */
-  fuse:()=>{hiss(1.45,.09,0,250,5000,.8);tone(110,1.45,'sawtooth',.025,0,440);tone(220,1.45,'sine',.045,0,880);[0,.22,.44,.66,.88,1.1,1.28].forEach((t,i)=>tone(NOTES[i%5]*(1+i*.06),.16,'triangle',.028,t));tone(64,.7,'sine',.22,1.47,38);hiss(.55,.2,1.47,7000,250,.6);tone(1046.5,.9,'sine',.04,1.5)},
+  fuse:(c=1.47)=>{const k=c/1.47;hiss(c-.02,.09,0,250,5000,.8);tone(110,c-.02,'sawtooth',.025,0,440);tone(220,c-.02,'sine',.045,0,880);[0,.22,.44,.66,.88,1.1,1.28].forEach((t,i)=>tone(NOTES[i%5]*(1+i*.06),.16,'triangle',.028,t*k));tone(64,.7,'sine',.22,c,38);hiss(.55,.2,c,7000,250,.6);tone(1046.5,.9,'sine',.04,c+.03)},
   fusok:()=>{[2,3,4,5].forEach((k,i)=>tone(NOTES[k],.5,'triangle',.06,i*.07));tone(NOTES[5],.9,'sine',.05,.3)}
 };
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2036,25 +2036,25 @@ const avail=id=>(fuOf(id)?1:(D.kn[id]||0))-fsel.filter(x=>x===id).length;
 function fuse(A,B,m){const bo=(A.bonus+B.bonus)/fDiv(m);return{id:'fu'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:A.b,h:B.h,f1:A.f1,f2:B.f2,bonus:bo,col:mixHex(A.col,B.col),rv:Math.max(1,Math.min(RV_MAX,Math.round(bo*(perPt(A)+perPt(B))/2*FU_PREM)))}}
 function renderForge(){
   const slot=i=>{const id=fsel[i],lab=i?'Manche':'Lame';const b=$(i?'fsB':'fsA');
-    if(!id){b.style.removeProperty('--rc');b.classList.add('empty');b.innerHTML=`<span class="fe">${lab}</span><span class="fh">Choisis un couteau ci-dessous</span>`;b.setAttribute('aria-label',`${lab} : vide`);return}
-    const k=info(id);b.classList.remove('empty');b.style.setProperty('--rc',k.col);b.innerHTML=`<span class="fe">${lab}</span>${k.svg}<b lang="en">${esc(k.name)}</b><span class="fh">+${pc(k.bonus)}, touche pour retirer</span>`;b.setAttribute('aria-label',`${lab} : ${k.name}, retirer`)};
+    if(!id){b.style.removeProperty('--rc');b.classList.add('empty');b.innerHTML=`<span class="fe">${lab}</span>`;b.setAttribute('aria-label',`${lab} : vide`);return}
+    const k=info(id);b.classList.remove('empty');b.style.setProperty('--rc',k.col);b.innerHTML=`<span class="fe">${lab}</span>${k.svg}<b lang="en">${esc(k.name)}</b><span class="fh">+${pc(k.bonus)}</span>`;b.setAttribute('aria-label',`${lab} : ${k.name}, retirer`)};
   slot(0);slot(1);
   const full=fsel[0]&&fsel[1],res=$('fres');
   if(full){const A=info(fsel[0]),B=info(fsel[1]),p=fInfo(fuse(A,B));res.style.setProperty('--rc',p.col);res.className='fres';
-    res.innerHTML=`${p.svg}<b lang="en">${esc(p.name)}</b><span class="knf">${esc(p.fin)}</span><span class="fh">+${pc(p.bonus)} de points · revente ${p.sell.toLocaleString('fr-FR')} pts</span>`;
-    $('fbal').textContent='Si la fusion réussit. Une fusion critique donne mieux, une fusion ratée moins bien.'}
+    res.innerHTML=`${p.svg}<b lang="en">${esc(p.name)}</b><span class="fh">+${pc(p.bonus)} · ${p.sell.toLocaleString('fr-FR')} pts</span><span class="knf">si elle réussit</span>`;
+    $('fbal').textContent=''}
   else if(fdone&&owns(fdone)){const p=info(fdone);res.style.setProperty('--rc',p.col);res.className='fres made';
-    res.innerHTML=`${fout&&fout.m==='crit'?'<span class="fnew crit">Fusion critique !</span>':fout&&fout.m==='fail'?'<span class="fnew fail">Fusion ratée</span>':'<span class="fnew">Nouveau !</span>'}${p.svg}<b lang="en">${esc(p.name)}</b><span class="knf">${esc(p.fin)}</span><span class="fh">+${pc(p.bonus)} de points</span>${D.eq===p.id?'<span class="fh"><b>Équipé.</b></span>':`<button class="ghost2" data-eq="${p.id}">Équiper</button>`}`;
-    $('fbal').textContent=fout&&fout.m==='crit'?`Fusion critique ! Ton nouveau couteau donne +${pc(p.bonus)} de points et se revend ${p.sell.toLocaleString('fr-FR')} pts.`:fout&&fout.m==='fail'?`Fusion ratée : ton nouveau couteau donne +${pc(p.bonus)} de points.`:'Fusion réussie, le nouveau couteau est dans ton casier.'}
-  else{res.style.removeProperty('--rc');res.className='fres empty';res.innerHTML='<span class="fq">?</span><span class="fh">Ton nouveau couteau</span>';
-    $('fbal').textContent=fsel[0]||fsel[1]?'Choisis un deuxième couteau.':''}
+    res.innerHTML=`${fout&&fout.m==='crit'?'<span class="fnew crit">Fusion critique !</span>':fout&&fout.m==='fail'?'<span class="fnew fail">Fusion ratée</span>':'<span class="fnew">Nouveau !</span>'}${p.svg}<b lang="en">${esc(p.name)}</b><span class="fh">+${pc(p.bonus)} · ${p.sell.toLocaleString('fr-FR')} pts</span>${D.eq===p.id?'<span class="fh"><b>Équipé</b></span>':`<button class="ghost2" data-eq="${p.id}">Équiper</button>`}`;
+    $('fbal').textContent=''}
+  else{res.style.removeProperty('--rc');res.className='fres empty';res.innerHTML='<span class="fq">?</span>';
+    $('fbal').textContent=''}
   $('fgo').disabled=!full||fbusy;$('fsw').disabled=!full||fbusy;
   const one=(fsel[0]&&!fsel[1])?fsel[0]:(!fsel[0]&&fsel[1])?fsel[1]:null,sb=$('fsell');
-  sb.hidden=!one;if(one){const k=info(one);sb.textContent=`Revendre ${k.name} : +${k.sell.toLocaleString('fr-FR')} pts`;sb.dataset.id=one}
+  sb.hidden=!one;if(one){const k=info(one);sb.textContent=`Revendre : +${k.sell.toLocaleString('fr-FR')} pts`;sb.dataset.id=one}
   /* Du plus gros bonus au plus petit, fusionnés et normaux mélangés */
   const L=[...D.fu.map(f=>f.id),...KN.filter(k=>D.kn[k.id]).map(k=>k.id)].map(id=>info(id)).filter(Boolean).sort((a,b)=>b.bonus-a.bonus||(b.fu?1:0)-(a.fu?1:0)||a.name.localeCompare(b.name)).map(k=>k.id);
   $('fgrid').innerHTML=L.length?L.map(id=>{const k=info(id),n=avail(id),tot=fuOf(id)?1:D.kn[id];
-    return`<button class="slot pick${k.fu?' fz':''}" data-pick="${id}" style="--rc:${k.col}"${n<=0?' disabled':''} aria-label="${esc(k.name)}, ${esc(k.fin)}, ${k.rar}, ${n} disponible${n>1?'s':''}">${tot>1?`<i class="cnt">×${n}</i>`:k.md?'<i class="cnt fzt mdt">Médaillon</i>':k.lk?'<i class="cnt fzt lkt">Chance</i>':k.fu?'<i class="cnt fzt">Fusion</i>':''}${k.svg}<b lang="en">${esc(k.name)}</b><span>${esc(k.fin)}, +${pc(k.bonus)}${D.eq===id?', équipé':''}</span></button>`}).join('')
+    return`<button class="slot pick${k.fu?' fz':''}" data-pick="${id}" style="--rc:${k.col}"${n<=0?' disabled':''} aria-label="${esc(k.name)}, ${esc(k.fin)}, ${k.rar}, ${n} disponible${n>1?'s':''}">${tot>1?`<i class="cnt">×${n}</i>`:k.md?'<i class="cnt fzt mdt">Médaillon</i>':k.lk?'<i class="cnt fzt lkt">Chance</i>':k.fu?'<i class="cnt fzt">Fusion</i>':''}${k.svg}<b lang="en">${esc(k.name)}</b><span>+${pc(k.bonus)}${D.eq===id?' · équipé':''}</span></button>`}).join('')
     :'<p class="lempty">Tu n\'as pas encore de couteau. Ouvre une caisse pour en gagner.</p>';
 }
 function doFuse(){
@@ -2072,38 +2072,38 @@ function doFuse(){
 function playFuse(A,B,P,m,ra,rb,end){
   const o=$('fxo'),rm=RM(),t0=performance.now();
   const lab=m==='crit'?'Fusion critique !':m==='fail'?'Fusion ratée':'Fusion réussie';
-  const sub=`Nouveau bonus : +${pc(P.bonus)}`;
-  o.getAnimations().forEach(a=>a.cancel());o.className='fxo';o.hidden=false;$('sr').textContent='Fusion en cours';
+  const sub=`+${pc(P.bonus)}`;
+  o.getAnimations().forEach(a=>a.cancel());o.className='fxo fu';o.hidden=false;$('sr').textContent='Fusion en cours';
   o.innerHTML=`<i class="fxbg"></i><div class="fxk" id="fxA" style="--rc:${A.col}">${A.svg}</div><div class="fxk" id="fxB" style="--rc:${B.col}">${B.svg}</div><i class="fxring"></i><i class="fxfl"></i><div class="fxr" style="--rc:${P.col}">${P.svg}</div><div class="fxt"><p class="fxl">${lab}</p><p class="fxs"><span lang="en">${esc(P.name)}</span> · ${sub}</p></div><p class="fxh">Touche l'écran pour continuer</p>`;
   let closed=false,T=0;
+  /* D1 : durée de l'animation, C : moment du choc. Avant C, rien ne montre l'issue */
+  const D1=2700,C=2000,f=t=>Math.min(1,t/D1);
   const close=()=>{if(closed)return;closed=true;clearTimeout(T);const an=o.animate([{opacity:1},{opacity:0}],{duration:rm?1:280,fill:'forwards'});an.onfinish=()=>{o.hidden=true;o.innerHTML='';o.className='fxo';an.cancel();end()}};
-  o.onclick=()=>{if(performance.now()-t0>(rm?200:1600))close()};
+  o.onclick=()=>{if(performance.now()-t0>(rm?200:C+250))close()};
   const res=o.querySelector('.fxr'),txt=o.querySelector('.fxt'),hint=o.querySelector('.fxh');
   const outcome=()=>{if(m==='crit')SND.crit();else if(m==='fail')SND.fail();else SND.fusok()};
   const reveal=()=>{o.classList.add(m);$('sr').textContent=`${lab}. ${P.name}, ${sub}`};
   if(rm){o.querySelectorAll('.fxk').forEach(e=>e.remove());res.style.opacity=1;txt.style.opacity=1;hint.style.opacity=1;reveal();outcome();T=setTimeout(close,3500);return}
-  const D1=1900,cx=innerWidth/2,cy=innerHeight*.42,W=Math.min(innerWidth*.72,560),g=Math.min(innerWidth*.2,190);
+  o.querySelector('.fxbg').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
+  const cx=innerWidth/2,cy=innerHeight*.42,W=Math.min(innerWidth*.72,560),g=Math.min(innerWidth*.2,190);
   const from=r=>`translate(-50%,-50%) translate(${(r.left+r.width/2-cx).toFixed(0)}px,${(r.top+r.height/2-cy).toFixed(0)}px) scale(${Math.max(.12,r.width/W).toFixed(3)})`;
-  const fly=(el,r,s)=>el.animate([
-    {transform:from(r),opacity:.5},
-    {transform:`translate(-50%,-50%) translate(${s*g}px,-8px) scale(.82) rotate(${s*9}deg)`,opacity:1,offset:.42},
-    {transform:`translate(-50%,-50%) translate(${s*g*.86}px,-4px) scale(.84) rotate(${s*5}deg)`,offset:.56},
-    {transform:`translate(-50%,-50%) translate(${s*g*.9+3}px,-6px) scale(.84) rotate(${s*7}deg)`,offset:.62},
-    {transform:`translate(-50%,-50%) translate(${s*g*.86-3}px,-4px) scale(.84) rotate(${s*4}deg)`,offset:.68},
-    {transform:'translate(-50%,-50%) scale(.62) rotate(0deg)',opacity:1,offset:.76},
-    {transform:'translate(-50%,-50%) scale(.5)',opacity:0,offset:.8},
-    {transform:'translate(-50%,-50%) scale(.5)',opacity:0}],{duration:D1,easing:'cubic-bezier(.4,0,.5,1)',fill:'forwards'});
+  const at=(x,y,sc,rot)=>`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc}) rotate(${rot.toFixed(1)}deg)`;
+  /* Les couteaux arrivent face à face, tremblent de plus en plus fort en se rapprochant, puis se percutent */
+  const fly=(el,r,s)=>{const k=[{transform:from(r),opacity:.5,easing:'cubic-bezier(.2,.7,.3,1)'},{transform:at(s*g,-8,.82,s*9),opacity:1,offset:f(750)}];
+    for(let n=0;n<11;n++){const a=1+n*.55,z=n%2?1:-1;k.push({transform:at(s*g*(.95-n*.012)+z*a,-6+z*a*.5,.84,s*(7-n*.3)+z*a*.8),offset:f(860+n*92)})}
+    k.push({transform:at(s*g*.8,-5,.84,s*4),offset:f(1860),easing:'cubic-bezier(.55,0,1,.45)'},{transform:'translate(-50%,-50%) scale(.62) rotate(0deg)',opacity:1,offset:f(C)},{transform:'translate(-50%,-50%) scale(.5)',opacity:0,offset:f(C+70)},{transform:'translate(-50%,-50%) scale(.5)',opacity:0});
+    el.animate(k,{duration:D1,fill:'forwards'})};
   fly($('fxA'),ra,-1);fly($('fxB'),rb,1);
-  o.querySelector('.fxfl').animate([{opacity:0},{opacity:0,offset:.76},{opacity:m==='fail'?.45:.95,offset:.79},{opacity:0,offset:.95},{opacity:0}],{duration:D1,fill:'forwards'});
-  o.querySelector('.fxring').animate([{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:0,offset:.76},{transform:'scale(1)',opacity:1,offset:.78},{transform:`scale(${m==='crit'?30:m==='fail'?10:20})`,opacity:0}],{duration:D1,easing:'ease-out',fill:'forwards'});
-  res.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.35)'},{opacity:0,transform:'translate(-50%,-50%) scale(.35)',offset:.77},{opacity:1,transform:`translate(-50%,-50%) scale(${m==='crit'?1.16:m==='fail'?.96:1.06})`,offset:.87},{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],{duration:D1,easing:'ease-out',fill:'forwards'});
-  txt.animate([{opacity:0,transform:'translateY(16px)'},{opacity:0,transform:'translateY(16px)',offset:.82},{opacity:1,transform:'none'}],{duration:D1+200,fill:'forwards'});
-  hint.animate([{opacity:0},{opacity:0,offset:.9},{opacity:1}],{duration:D1+700,fill:'forwards'});
+  o.querySelector('.fxfl').animate([{opacity:0},{opacity:0,offset:f(C)},{opacity:m==='fail'?.45:m==='ok'?.7:.95,offset:f(C+60)},{opacity:0,offset:f(C+420)},{opacity:0}],{duration:D1,fill:'forwards'});
+  o.querySelector('.fxring').animate([{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:0,offset:f(C)},{transform:'scale(1)',opacity:1,offset:f(C+40),easing:'ease-out'},{transform:`scale(${m==='crit'?30:m==='fail'?10:20})`,opacity:0,offset:f(C+600)},{transform:'scale(0)',opacity:0}],{duration:D1,fill:'forwards'});
+  res.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.35)'},{opacity:0,transform:'translate(-50%,-50%) scale(.35)',offset:f(C+20),easing:'ease-out'},{opacity:1,transform:`translate(-50%,-50%) scale(${m==='crit'?1.16:m==='fail'?.96:1.06})`,offset:f(C+260),easing:'ease-out'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:f(C+600)},{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],{duration:D1,fill:'forwards'});
+  txt.animate([{opacity:0,transform:'translateY(16px)'},{opacity:0,transform:'translateY(16px)',offset:f(C+150),easing:'ease-out'},{opacity:1,transform:'none',offset:f(C+500)},{opacity:1,transform:'none'}],{duration:D1,fill:'forwards'});
+  hint.animate([{opacity:0},{opacity:0,offset:f(C+500)},{opacity:1}],{duration:D1,fill:'forwards'});
   if(m==='crit'){const cols=['#ff7ad9','#ffe58a','#7af0ff','#ffffff','#ffb347'];
     for(let i=0;i<22;i++){const s=document.createElement('i');s.className='fxsp';s.style.opacity=0;s.style.background=cols[i%cols.length];o.appendChild(s);const a=i/22*Math.PI*2+Math.random()*.3,dist=160+Math.random()*Math.min(innerWidth*.4,320);
-      s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*dist).toFixed(0)}px),calc(-50% + ${(Math.sin(a)*dist).toFixed(0)}px)) scale(.2)`,opacity:0}],{duration:1100+Math.random()*500,delay:D1*.78,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'})}}
-  if(m==='fail')setTimeout(()=>{if(closed)return;res.classList.add('dim');res.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(calc(-50% - 10px),-50%)'},{transform:'translate(calc(-50% + 9px),-50%)'},{transform:'translate(calc(-50% - 6px),-50%)'},{transform:'translate(calc(-50% + 4px),-50%)'},{transform:'translate(-50%,-50%)'}],{duration:450})},D1*.9);
-  SND.fuse();setTimeout(()=>{if(!closed)reveal()},D1*.755);setTimeout(()=>{if(!closed)outcome()},D1*.78);
+      s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*dist).toFixed(0)}px),calc(-50% + ${(Math.sin(a)*dist).toFixed(0)}px)) scale(.2)`,opacity:0}],{duration:1100+Math.random()*500,delay:C+30,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'})}}
+  if(m==='fail')setTimeout(()=>{if(closed)return;res.classList.add('dim');res.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(calc(-50% - 10px),-50%)'},{transform:'translate(calc(-50% + 9px),-50%)'},{transform:'translate(calc(-50% - 6px),-50%)'},{transform:'translate(calc(-50% + 4px),-50%)'},{transform:'translate(-50%,-50%)'}],{duration:450})},C+260);
+  SND.fuse(C/1000);setTimeout(()=>{if(!closed)reveal()},C-10);setTimeout(()=>{if(!closed)outcome()},C+30);
   T=setTimeout(close,D1+3200);
 }
 function openForge(){fsel=[null,null];fdone=null;fout=null;renderForge();fm.hidden=false;$('fx').focus({preventScroll:true})}
@@ -2242,7 +2242,7 @@ $('fsA').addEventListener('click',()=>{if(fbusy||!fsel[0])return;fsel[0]=null;re
 $('fsB').addEventListener('click',()=>{if(fbusy||!fsel[1])return;fsel[1]=null;renderForge()});
 $('fsw').addEventListener('click',()=>{if(fbusy)return;fsel=[fsel[1],fsel[0]];renderForge()});
 $('fgo').addEventListener('click',doFuse);
-$('fsell').addEventListener('click',e=>{if(fbusy)return;const id=e.currentTarget.dataset.id,k=info(id),got=sellOne(id);if(!got)return;fsel=fsel.map(x=>x===id&&!owns(id)?null:x);if(avail(id)<0)fsel=[null,null];fdone=null;renderForge();$('fbal').textContent=`${k.name} revendu : +${got.toLocaleString('fr-FR')} points.`});
+$('fsell').addEventListener('click',e=>{if(fbusy)return;const id=e.currentTarget.dataset.id,k=info(id),got=sellOne(id);if(!got)return;fsel=fsel.map(x=>x===id&&!owns(id)?null:x);if(avail(id)<0)fsel=[null,null];fdone=null;renderForge();$('fbal').textContent=`Revendu : +${got.toLocaleString('fr-FR')} pts`});
 $('won').addEventListener('click',e=>{const b=e.target.closest('[data-sell]');if(!b)return;const id=b.dataset.sell;if((D.kn[id]||0)<2)return;const got=sellOne(id);if(got)b.outerHTML=`<p><b>Revendu : +${got.toLocaleString('fr-FR')} points.</b></p>`});
 /* Classement partagé entre les joueurs */
 const lm=$('lm');
@@ -2784,7 +2784,7 @@ let wAng=0,wBusy=false;
     s+=`<text transform="rotate(${(i*WSTEP).toFixed(2)}) translate(0 -64) rotate(-90)" class="wtx${k==='x10'||k==='x5'||k==='lk'?' jp':''}">${c.lab}</text>`});
   WS.forEach((_,i)=>{const t=(i+.5)*a-Math.PI/2;s+=`<line x1="0" y1="0" x2="${(100*Math.cos(t)).toFixed(2)}" y2="${(100*Math.sin(t)).toFixed(2)}" class="wsep"/><circle cx="${(96*Math.cos(t)).toFixed(2)}" cy="${(96*Math.sin(t)).toFixed(2)}" r="2.3" class="wpeg"/>`});
   wrot.innerHTML=s;}
-const wpct=k=>{const n=WS.filter(x=>x===k).length;return(Math.round(n/WS.length*1000)/10).toLocaleString('fr-FR')+' %'};
+const wpct=k=>{const n=WS.filter(x=>x===k).length;return(Math.round(n/WS.length*1000)/10).toLocaleString('fr-FR')+'\u00a0%'};
 $('wodds').innerHTML=Object.entries(WK).map(([k,c])=>`<div class="odd" style="--rc:${c.col}">${k==='cs'?'Coffre Royal':k==='lk'?'Chance':k==='x0'?'Mise perdue':k==='x1'?'Rien gagné':c.lab}<b>${wpct(k)}</b>${k==='cs'?'mise rendue + 1 Coffre Royal offert':k==='lk'?'mise rendue + 1 couteau de la chance (+10 à +70 %)':k==='x0'?'tu perds ta mise':k==='x1'?'mise rendue':k==='h'?'tu perds la moitié':`ta mise ${c.lab}`}</div>`).join('');
 /* La roue revient 24 h après le dernier tour. Les anciens tours (sans heure enregistrée) comptent depuis minuit ce jour-là. */
 const WCD=864e5;
