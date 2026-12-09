@@ -1783,7 +1783,8 @@ function renderStats(){
 const showPT=()=>(D.rp||0)<3&&learnedN()<10;
 const PTW='Écris en anglais le mot de l\'image. Les cases donnent le nombre de lettres.';
 var WF=null;
-const WR_MULT=1.5;
+const WR_MULT=2;
+function wFocus(sel){const i=$('wIn');if(!i)return;i.focus({preventScroll:true});const n=i.value.length;if(sel)i.setSelectionRange(0,n);else i.setSelectionRange(n,n)}
 function wFilter(w){return w.en.length<=18&&w.en.trim().split(/\s+/).length<=3}
 function wNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/-/g,' ').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()}
 function wCore(t){return wNorm(t).replace(/^(to|a|an|the) /,'').replace(/[' ]/g,'')}
@@ -1846,9 +1847,9 @@ function wSubmit(){
   const i=wCur(),it=R.items[i],inp=$('wIn'),v=inp.value;
   if(!wNorm(v)){inp.focus();return}
   const r=wOk(it,v);
-  if(r>0){inp.value='';wMsg('');wHit(i,r===2?v.trim():'')}
-  else if(r<0){wMsg('Presque ! Vérifie l\'orthographe.')}
-  else{wMissOf(i);save();render();wShake();wMsg(R.hint[i]||D.opts.fr?'Ce n\'est pas ça. Réessaie !':'Ce n\'est pas ça. Réessaie, ou prends un indice.')}
+  if(r>0){inp.value='';wMsg('');wHit(i,r===2?v.trim():'');wFocus()}
+  else if(r<0){wMsg('Presque ! Vérifie l\'orthographe.');wFocus()}
+  else{wMissOf(i);save();render();wShake();wMsg(R.hint[i]||D.opts.fr?'Ce n\'est pas ça. Réessaie !':'Ce n\'est pas ça. Réessaie, ou prends un indice.');wFocus(1)}
 }
 function wNext(){WF=null;$('wIn').value='';if(R.fin){showDone();return}renderWrite();$('wIn').focus({preventScroll:true})}
 function wSkip(){
