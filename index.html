@@ -105,7 +105,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 .done{position:absolute;inset:0;z-index:3;background:color-mix(in srgb,var(--paper) 96%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:16px;overflow:auto;text-align:center}
 .done>:first-child{margin-top:auto}
 .done>:last-child{margin-bottom:auto;flex:none}
-.done[hidden]{display:none}
+.done[hidden]{display:none} .done .dhd{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px}
 .grade{position:relative;font:700 46px/1 Caveat,cursive;color:var(--red);padding:12px 30px}
 .grade svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .grade ellipse{fill:none;stroke:var(--red);stroke-width:2.5}
@@ -1133,6 +1133,9 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 @keyframes holomv{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
 @media(max-width:360px){.lplt .plt{padding:13px 18px}.lplt .plt b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.lplt .plt{animation:none}}
+
+/* Fin de manche : tient sans défiler, même avec 6 mots sur un petit téléphone */
+@media(max-width:600px){.done{padding:8px 10px;gap:2px}.done .grade{font-size:34px}.done p.msg{font-size:21px}.done .pfl{margin:0;font-size:13.5px}.done p{font-size:13px}.rl{margin:2px 0;gap:0 20px}.rl li{min-height:31px;gap:6px}.rl .e{font-size:21px}.rl span{font-size:17px}.rl .spk{width:30px;height:30px}.rl .up{font-size:11px}.done #go{min-height:42px}}
 .lscope{display:none}
 </style>
 </head>
@@ -1154,6 +1157,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
       <button class="hb" id="lbOpen" aria-haspopup="dialog" aria-label="Classement"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M9.5 17h5"/></svg><span class="lbt">Classement</span><small id="lbr" hidden></small></button>
       <button class="hb" id="frOpen" aria-haspopup="dialog" aria-label="Amis"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.2" cy="9" r="2.7"/><path d="M16.3 14.1A5.5 5.5 0 0 1 22 19.6"/></svg><span class="lbt">Amis</span></button>
       <button class="hb" id="duOpen" aria-haspopup="dialog" aria-label="Duels"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L13 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg><span class="lbt">Duels</span><i class="dot" id="duDot" hidden></i></button>
+      <button class="hb" id="svOpen" aria-haspopup="dialog" aria-label="Sauvegarde"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg><span class="lbt">Sauvegarde</span></button>
     </nav>
   </div>
   <nav class="cats" aria-label="Catégories">
@@ -2161,11 +2165,12 @@ function showDone(){
   const idx=R.items.map((_,i)=>i).filter(i=>i!==R.demo),tot=idx.length,ok=idx.filter(i=>!R.miss[i]&&!R.hint[i]).length,hints=idx.filter(i=>R.hint[i]&&!R.miss[i]).length;
   const msg=ok===tot||R.perf?'Parfait !':ok>=tot-1?'Très bien !':ok>=tot/2?'Bien joué !':'Ça va rentrer !',nl=(R.lrn||[]).filter(Boolean).length;
   const pn=R.pnow||0,ms=n=>`${n} manche${n>1?'s':''} parfaite${n>1?'s':''}`,bonusAt=pBn;
-  const pfl=R.perf?`<p class="pfl"><b>Manche parfaite !</b> Série : ${ms(pn)}${bonusAt(pn)?`, +${pc2(bonusAt(pn))} de points`:''}. ${pn>=PST_MAX+1?'Bonus maximum atteint.':`Encore une pour +${pc2(bonusAt(pn+1))}.`}</p>`
-    :R.pbroke?`<p class="pfl">Ta série de ${ms(R.pbroke)} s'arrête. Une manche parfaite = toutes les paires sans erreur, avec un indice au plus.</p>`
-    :`<p class="pfl">Enchaîne les manches parfaites, sans erreur et avec un indice au plus : dès 2 de suite, +0,25 % de points par manche, jusqu'à +10 %.</p>`;
+  const pfl=R.perf?`<p class="pfl"><b>Manche parfaite !</b> Série de ${pn}${bonusAt(pn)?` · +${pc2(bonusAt(pn))}${pn>=PST_MAX+1?' (max)':''}`:''}</p>`
+    :R.pbroke?`<p class="pfl">Ta série de ${ms(R.pbroke)} s'arrête.</p>`
+    :`<p class="pfl">Zéro erreur, un indice max : manche parfaite.</p>`;
+  const sum=[hints?`${hints} mot${hints>1?'s':''} avec indice`:'',nl?`${nl} mot${nl>1?'s':''} appris !`:'',R.miss.some(Boolean)?'en rouge : à revoir':''].filter(Boolean).join(' · ');
   const UPL=i=>{const u=R.up&&R.up[i];if(!u)return'';const t=u==='new'?'appris !':u==='plus'?`niveau ${Math.min(lv(R.items[i].en),NEED)}/${NEED}`:u==='old'?'déjà appris':'à refaire';return` <em class="up up-${u}">${t}</em>`};
-  done.innerHTML=`<div class="grade"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="31" rx="47" ry="26" transform="rotate(-4 50 31)"/></svg>${ok}/${tot}</div><p class="msg">${msg}</p>${pfl}<p>${ok} mot${ok>1?'s':''} trouvé${ok>1?'s':''} du premier coup${hints?`, ${hints} avec indice`:''}.${nl?` ${nl} mot${nl>1?'s':''} appris !`:''} Les mots en rouge passent dans « À revoir ».</p>${learnedN()-(D.bk||0)>=15&&!CS.ready?'<p class="pfl">Pense à copier ton code de sauvegarde pour ne jamais perdre ta progression. <button class="ghost2" id="dsv" style="margin:6px 0 0">Mon code de sauvegarde</button></p>':''}<ul class="rl">${R.items.map((w,i)=>`<li class="${R.miss[i]?'miss':''}"><span class="e" aria-hidden="true">${w.e}</span><div><b lang="en">${esc(w.en)}</b> <span>${esc(w.fr)}</span>${UPL(i)}${w.n?` <small>${esc(w.n)}</small>`:''}</div>${TTS?`<button class="spk" data-say="${esc(w.en)}" aria-label="Écouter ${esc(w.en)}">${SPK}</button>`:''}</li>`).join('')}</ul><button class="btn" id="go">Manche suivante</button>`;
+  done.innerHTML=`<div class="dhd"><div class="grade"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="31" rx="47" ry="26" transform="rotate(-4 50 31)"/></svg>${ok}/${tot}</div><p class="msg">${msg}</p></div>${pfl}${sum?`<p>${sum.charAt(0).toUpperCase()+sum.slice(1)}</p>`:''}<ul class="rl">${R.items.map((w,i)=>`<li class="${R.miss[i]?'miss':''}"><span class="e" aria-hidden="true">${w.e}</span><div><b lang="en">${esc(w.en)}</b> <span>${esc(w.fr)}</span>${UPL(i)}${w.n?` <small>${esc(w.n)}</small>`:''}</div>${TTS?`<button class="spk" data-say="${esc(w.en)}" aria-label="Écouter ${esc(w.en)}">${SPK}</button>`:''}</li>`).join('')}</ul><button class="btn" id="go">Manche suivante</button>`;
   done.hidden=false;
   if(document.hasFocus())$('go').focus({preventScroll:true});
 }
@@ -2184,7 +2189,6 @@ addEventListener('pointercancel',()=>{st=null;markSel()});
 board.addEventListener('click',e=>{
   const h=e.target.closest('.hint');if(h){const hi=+h.dataset.h;if(!R.hint[hi]){R.hint[hi]=1;if(R.hint.filter((x,i)=>x&&i!==R.demo).length>1)breakPerfect();else if(D.pst)toast('Un indice dans la manche : ta win streak continue. Au deuxième, elle s\'arrête.')}save();renderBoard();drawLines();return}
   if(e.target.closest('#go')){if(!duelAct())newRound(D.cat);return}
-  if(e.target.closest('#dsv')){lbFrom='lbOpen';openLB('sv');return}
   if(e.target.closest('#dback')){newRound(D.cat);return}
   if(e.detail!==0)return;const it=e.target.closest('.it');if(it)tap(it.dataset.s,+it.dataset.i);
 });
@@ -2371,6 +2375,7 @@ async function initLB(){
 $('lbOpen').addEventListener('click',()=>{lbFrom='lbOpen';openLB('rank')});
 $('duOpen').addEventListener('click',()=>{lbFrom='duOpen';openLB('du')});
 $('frOpen').addEventListener('click',()=>{lbFrom='frOpen';openLB('fr')});
+$('svOpen').addEventListener('click',()=>{lbFrom='svOpen';openLB('sv')});
 $('lx').addEventListener('click',closeLB);
 lm.addEventListener('click',e=>{if(e.target===lm)closeLB()});
 $('lnf').addEventListener('submit',e=>{e.preventDefault();const v=cleanTxt($('lnick').value).slice(0,16);
