@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a6b'/%3E%3Cpath d='M14 40 L42 14 Q52 8 54 12 Q52 20 46 26 L24 46 Z' fill='%23ffd34d'/%3E%3Cpath d='M10 48 L20 38 L26 44 L16 54 Q12 56 10 54 Z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lexend:wght@400;600;700&family=Bungee&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning: friendly, clear, a little playful
    IDEA a knife-skin game: deep blue band with a white title plate, clean board, pictures and words joined with a line in the equipped knife's colours
@@ -1121,6 +1121,18 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 
 /* ===== v19 : plaque du titre sans numéro ===== */
 .lplt .plt{padding-top:15px;padding-bottom:15px}
+
+/* ===== v20 : titre en plaque holographique ===== */
+.lplt .plt{border:1px solid rgba(255,255,255,.78);border-radius:10px;padding:14px 24px;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.17) 0 2px,transparent 2px 7px),linear-gradient(105deg,#9ff3ff,#c9a7ff 22%,#ffb3e1 42%,#fff1a8 62%,#a8ffcf 82%,#9ff3ff);
+  background-size:auto,170% 100%;background-position:0 0,0% 0;animation:holomv 7s ease-in-out infinite alternate;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(27,35,71,.18),0 3px 0 rgba(15,20,50,.45),0 10px 22px rgba(8,12,36,.32)}
+.lplt .plt .scr{display:none}
+.lplt .plt b{font:400 clamp(19px,2.3vw,24px)/1 Bungee,Lexend,system-ui,sans-serif;letter-spacing:.04em;color:#1b2347;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.lplt .plt::after{border-radius:9px;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%) no-repeat;background-size:260% 100%}
+@keyframes holomv{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
+@media(max-width:360px){.lplt .plt{padding:13px 18px}.lplt .plt b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.lplt .plt{animation:none}}
 .lscope{display:none}
 </style>
 </head>
