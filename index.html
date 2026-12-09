@@ -2048,8 +2048,7 @@ function renderCases0(){
   const c=CASES[ci],need=needOf(c),free=frN(ci)>0,lk=L<need&&!(ci===2&&free),can=!lk&&(free||D.score>=c.cost),b=$('copen');
   b.disabled=opening||!can;b.textContent=opening?'Ouverture…':lk?`Se débloque à ${mw(need)}`:free?'Ouvrir gratuitement':`Ouvrir pour ${c.cost.toLocaleString('fr-FR')} pts`;
   $('cbal').textContent=lk?`Encore ${need-L} mot${need-L>1?'s':''} à apprendre pour débloquer cette caisse.`:(free?(ci===2?(frN(2)>1?`Ce coffre est offert (${frN(2)} offerts).`:'Ce coffre est offert : tu l\'as gagné à la roue.'):D.opened?(D.freeCase>1?`Cette caisse est offerte (${D.freeCase} offertes).`:'Cette caisse est offerte.'):'Ta première caisse est offerte.'):D.score>=c.cost?`Tu as ${D.score.toLocaleString('fr-FR')} points.`:`Tu as ${D.score.toLocaleString('fr-FR')} points, encore ${(c.cost-D.score).toLocaleString('fr-FR')} à gagner.`);
-  const ev=Math.round(RAR.reduce((a,r,i)=>a+(c.odds[i]||0)/100*r.sell,0));
-  $('odds').innerHTML=RAR.map((r,i)=>!c.odds[i]?'':`<div class="odd" style="--rc:${r.col}">${r.fr}<b>${c.odds[i].toLocaleString('fr-FR')} %</b>+${pc(r.bonus)} de points<small>revente ${r.sell.toLocaleString('fr-FR')} pts</small></div>`).join('')+`<p class="cev">Revente moyenne d'un couteau de cette caisse : <b>${ev.toLocaleString('fr-FR')} pts</b>.</p>`;
+  $('odds').innerHTML=RAR.map((r,i)=>!c.odds[i]?'':`<div class="odd" style="--rc:${r.col}">${r.fr}<b>${c.odds[i].toLocaleString('fr-FR')} %</b>+${pc(r.bonus)} de points<small>revente ${r.sell.toLocaleString('fr-FR')} pts</small></div>`).join('');
 }
 function renderCases(){
   renderCases0();const on=medOn,b5=$('copen5');
