@@ -1227,7 +1227,7 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
     <button class="wx" id="fx" aria-label="Fermer l'atelier de fusion">×</button>
     <div class="vents" aria-hidden="true"></div>
     <h2 id="ft">Atelier de fusion</h2>
-    <p class="lnote fhelp">Choisis deux couteaux : le premier donne la lame, le second le manche. Ils disparaissent et forment un nouveau couteau. Parfois la fusion est critique et le couteau sort bien plus fort ; parfois elle rate. Plus le bonus d'un couteau est gros, plus il se revend cher. Plus tu fusionnes, plus le couteau vaut cher, sans dépasser le prix de la rareté au-dessus.</p>
+    <p class="lnote fhelp">Choisis deux couteaux : le premier donne la lame, le second le manche. Ils disparaissent et forment un nouveau couteau. Parfois la fusion est critique et le couteau sort bien plus fort ; parfois elle rate. Plus le bonus d'un couteau est gros, plus il se revend cher. Plus tu fusionnes, plus le couteau vaut cher, surtout après une fusion critique.</p>
     <div class="forge" id="forge">
       <button class="fs empty" id="fsA"></button>
       <span class="fop" aria-hidden="true">+</span>
@@ -1382,17 +1382,19 @@ if(!D.kn||typeof D.kn!=='object')D.kn={};
 if(!Array.isArray(D.fu))D.fu=[];
 const RAR=[{fr:'Commun',col:'#8b94a7',bonus:.02,sell:30},{fr:'Peu commun',col:'#3fae5a',bonus:.05,sell:60},{fr:'Rare',col:'#3d7bff',bonus:.10,sell:150},{fr:'Épique',col:'#a051ff',bonus:.20,sell:400},{fr:'Légendaire',col:'#f2a516',bonus:.35,sell:1200},{fr:'Mythique',col:'#ff2e63',bonus:.60,sell:5000},{fr:'Divin',col:'#e6b422',bonus:1.00,sell:50000},{fr:'Mystère',col:'#19e3d0',bonus:1.25,sell:100000}];
 /* Revente selon le bonus du couteau : 400 × bonus + 15 000 × bonus². Divin, Mystère et Médaillon gardent leur prix fixe (50 000, 100 000, 250 000) :
-   ils ne sortent jamais d'une fusion. Un couteau fusionné se revend comme son bonus est calculé : prix des deux couteaux additionnés, puis ÷ 1,75 (réussie), ÷ 1,25 (critique)
-   ou ÷ 2 (ratée), et × 2 parce qu'on a fusionné deux couteaux : réussie × 1,14, critique × 1,6, ratée = la somme, jamais moins. Ça marche aussi en refusionnant des couteaux fusionnés, mais le prix ne dépasse jamais celui de la rareté
-   juste au-dessus de son bonus (Médaillon au-delà du Mystère). Simulé : même en fusionnant au mieux, chaque caisse rend au plus 60 % de son prix. */
-const RV=[40,100,250,600,1500,5000,50000,100000],SELL_FU=1.25,RV_MAX=400000;
+   ils ne sortent jamais d'une fusion. Un couteau fusionné se revend selon son bonus : bonus × prix moyen par point de bonus de ses deux couteaux × 1,8.
+   Avec deux couteaux pareils : réussie (÷ 1,75) = leur somme × 1,03, critique (÷ 1,25) = × 1,44, ratée (÷ 2) = × 0,9. Pas de plafond :
+   ça continue de monter en fusionnant des fusions. Mélanger un petit et un gros couteau fait baisser le bonus, donc le prix.
+   En moyenne une fusion rapporte 3 % : assez pour récompenser, trop peu pour fabriquer des points en boucle.
+   Simulé : revendre tout de suite rend 29 à 54 % du prix d'une caisse ; en fusionnant au mieux, même sur 1 000 caisses, 70 % environ au plus. */
+const RV=[40,100,250,600,1500,5000,50000,100000],SELL_FU=1.25,RV_MAX=1e12;
 /* Couteau de la chance : une seule case sur la roue. Bonus de +10 à +70 %, par dizaines, les petits plus souvent que les gros */
 /* Coffre médaillon : 10 points, une seule case gagnante sur 137 552 environ (0,000727 %) */
 const MED={id:'medal',fr:'Coffre médaillon',art:'med',cost:10,p:.000727,col:'#e6b422',bonus:2,rv:250000};
 const LK={b:'bowie',f:'trefle',col:'#2fbf71',w:[30,24,18,12,8,5,3],rv:[250,600,1000,2000,3000,5000,8000]};
 function sellOf(b){b=Number(b);b=isFinite(b)?Math.max(0,b):0;return Math.min(RV_MAX,Math.max(1,Math.round(400*b+15000*b*b)))}
-const FU_SELL=1.7;
-function capOf(b){for(const r of RAR)if(r.bonus>b+1e-9)return r.sell;return b<MED.bonus-1e-9?MED.rv:RV_MAX}
+const FU_PREM=1.8;
+const perPt=k=>(Number(k.sell)||0)/Math.max(Number(k.bonus)||0,1e-6);
 RAR.forEach((r,i)=>r.sell=i>=6?RV[i]:sellOf(r.bonus));
 /* Ancien couteau fusionné, sans rareté enregistrée : on l'estime à partir de son bonus */
 const estRv=bo=>{const p=Math.max(0,Number(bo)||0)*1.75/2;let v=RV[0];if(p>=RAR[RAR.length-1].bonus)v=RV[RV.length-1];else for(let i=1;i<RAR.length;i++)if(p<=RAR[i].bonus){const b0=RAR[i-1].bonus,b1=RAR[i].bonus,t=Math.max(0,(p-b0)/(b1-b0));v=RV[i-1]*Math.pow(RV[i]/RV[i-1],t);break}return Math.round(2*v)};
@@ -1804,7 +1806,7 @@ function fInfo(f){
   if(f.lk)return lkInfo(f);
   const same=f.b===f.h;
   return{id:f.id,fu:1,svg:fusedSVG(f),name:same?`Fused ${lowT(f.b)}`:`${shortT(f.b)}-${shortT(f.h)} hybrid`,fin:f.f1===f.f2?`${FIN[f.f1].fr} fusionné`:`${FIN[f.f1].fr} × ${FIN[f.f2].fr}`,
-    fr:same?`${TYPES[f.b].fr} fusionné`:`lame de ${TYPES[f.b].fr}, manche de ${TYPES[f.h].fr}`,rar:'Fusion',col:f.col,line:f.col,bonus:f.bonus,rv:fRv(f),sell:Math.min(capOf(f.bonus),fRv(f)),b:f.b,h:f.h,f1:f.f1,f2:f.f2};
+    fr:same?`${TYPES[f.b].fr} fusionné`:`lame de ${TYPES[f.b].fr}, manche de ${TYPES[f.h].fr}`,rar:'Fusion',col:f.col,line:f.col,bonus:f.bonus,rv:fRv(f),sell:fRv(f),b:f.b,h:f.h,f1:f.f1,f2:f.f2};
 }
 const fuOf=id=>(D.fu||[]).find(x=>x.id===id)||null;
 const owns=id=>!!id&&(fuOf(id)?true:(D.kn[id]||0)>0);
@@ -2031,7 +2033,7 @@ const fDiv=m=>m==='crit'?FCRIT:m==='fail'?2:FDIV;
 let fout=null;
 const fm=$('fm');let fsel=[null,null],fdone=null,fbusy=false;
 const avail=id=>(fuOf(id)?1:(D.kn[id]||0))-fsel.filter(x=>x===id).length;
-function fuse(A,B,m){const bo=(A.bonus+B.bonus)/fDiv(m);return{id:'fu'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:A.b,h:B.h,f1:A.f1,f2:B.f2,bonus:bo,col:mixHex(A.col,B.col),rv:Math.max(1,Math.min(capOf(bo),Math.round((A.sell+B.sell)*2/fDiv(m))))}}
+function fuse(A,B,m){const bo=(A.bonus+B.bonus)/fDiv(m);return{id:'fu'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:A.b,h:B.h,f1:A.f1,f2:B.f2,bonus:bo,col:mixHex(A.col,B.col),rv:Math.max(1,Math.min(RV_MAX,Math.round(bo*(perPt(A)+perPt(B))/2*FU_PREM)))}}
 function renderForge(){
   const slot=i=>{const id=fsel[i],lab=i?'Manche':'Lame';const b=$(i?'fsB':'fsA');
     if(!id){b.style.removeProperty('--rc');b.classList.add('empty');b.innerHTML=`<span class="fe">${lab}</span><span class="fh">Choisis un couteau ci-dessous</span>`;b.setAttribute('aria-label',`${lab} : vide`);return}
