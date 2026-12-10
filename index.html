@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cutting Class</title>
-<meta name="description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 350 mots en 52 catégories, dont 15 catégories difficiles qui rapportent double : expressions anglaises, verbes à particule, médecine, sciences, informatique. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
+<meta name="description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 500 mots en 59 catégories, dont 19 catégories difficiles qui rapportent double : expressions anglaises, verbes à particule, médecine, sciences, informatique. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
 <meta name="google-site-verification" content="-QWIKMXT8iUPfSIWKqZbU5Wi_JMKCXqQnv8qKbhPnE0">
 <meta property="og:title" content="Cutting Class">
-<meta property="og:description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 350 mots en 52 catégories, dont 15 catégories difficiles qui rapportent double : expressions anglaises, verbes à particule, médecine, sciences, informatique. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
+<meta property="og:description" content="Un jeu pour apprendre le vocabulaire anglais en reliant des images aux mots, sans avoir l’impression de réviser. Plus de 1 500 mots en 59 catégories, dont 19 catégories difficiles qui rapportent double : expressions anglaises, verbes à particule, médecine, sciences, informatique. Les points ouvrent des caisses de couteaux, à fusionner avec une animation en grand. Roue du jour pour miser ses points, win streak de manches parfaites, amis, classement entre amis, duels d'une minute par code, et code de sauvegarde.">
 <meta name="theme-color" content="#1f2a6b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a6b'/%3E%3Cpath d='M14 40 L42 14 Q52 8 54 12 Q52 20 46 26 L24 46 Z' fill='%23ffd34d'/%3E%3Cpath d='M10 48 L20 38 L26 44 L16 54 Q12 56 10 54 Z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1236,7 +1236,8 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
 @media (prefers-reduced-motion:reduce){.segs i.wpr i,.segs .wrun i{transition:none}}
 
 /* Pastille ×2 du mode Écrire, et petite secousse quand toutes les cases sont remplies */
-.mode .x2{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:8px;background:#ffd84d;color:#3a2a00;font-style:normal;font-size:10.5px;font-weight:800;line-height:1.35;vertical-align:1px}
+.mode .x2{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font-style:normal;font-size:11.5px;font-weight:700;line-height:1.3;vertical-align:1px}
+.mode button[aria-pressed=true] .x2{background:#e23b48;border-color:#e23b48;color:#fff}
 .wslots.full{animation:shake .3s}
 @media (prefers-reduced-motion:reduce){.wslots.full{animation:none}}
 .lscope{display:none}
@@ -1249,6 +1250,17 @@ h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01
   .wlay{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:20px}
   .wheel{width:calc(100% + 14px);max-width:560px;margin:0 -7px;justify-self:center}
 }
+/* Grilles qui défilent : chaque ligne prend la hauteur de son texte (sinon les longues traductions étaient coupées) */
+.wgrid,.slots{grid-auto-rows:max-content}
+.dset h3,.dset p b,.dopp b,.dvs b,.dli b{overflow-wrap:anywhere}
+.w5k .rar{max-width:100%;box-sizing:border-box}
+@media(max-width:600px){
+  .brand .lplt{min-width:192px}
+  .pname.lg{font-size:14px;gap:6px;flex:1 1 0}
+  .pname.lg b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+  .w5k .rar{font-size:9.5px;padding-left:5px;padding-right:5px;letter-spacing:0;white-space:nowrap}
+}
+@media(max-width:360px){.brand .lplt{min-width:181px}.w5k .rar{white-space:normal;line-height:1.15}}
 </style>
 </head>
 <body>
@@ -1652,6 +1664,13 @@ function newRound(id,demo,lk){
   if(R.usedFr)breakPerfect();
   save();sel=null;fresh=-1;done.hidden=true;render();
 }
+const okRound=r=>r&&typeof r==='object'&&!r.duel&&Array.isArray(r.items)&&r.items.length>=2&&r.items.every(it=>it&&UNIQ.has(it.en))&&Array.isArray(r.done)&&r.done.length===r.items.length&&Array.isArray(r.po)&&Array.isArray(r.wo)&&Array.isArray(r.miss)&&Array.isArray(r.hint);
+/* Après un duel, on retrouve la catégorie commencée en mode Écrire */
+function backGame(){
+  const r=D.r;
+  if(D.mode==='write'&&okRound(r)&&r.mode==='w'&&r.cat===D.cat&&!r.fin&&r.done.some(Boolean)){R=r;R.bad=null;WF=null;sel=null;fresh=-1;done.hidden=true;save();render()}
+  else newRound(D.cat);
+}
 function catName(id){return id==='all'?'Tous les mots':id==='review'?'À revoir':(CATS.find(c=>c.id===id)||{}).fr||''}
 function renderChips(){renderChips0();chipFilter()}
 function renderChips0(){
@@ -1671,7 +1690,7 @@ const mystSlot=(k,r)=>{const L=Math.min(MYST_N,learnedN()),n=MYST_N.toLocaleStri
 function checkMyst(L){
   if(D.myst||mystBusy||L<MYST_N)return;
   if(owns(MYST)){D.myst=Date.now();save();return}
-  if(duelAct()||!$('fxo').hidden)return;
+  if(duelAct()||fxBusy||!$('fxo').hidden)return;
   D.myst=Date.now();D.kn[MYST]=(D.kn[MYST]||0)+1;
   const k=info(MYST),cur=eqI();if(!cur||k.bonus>=cur.bonus)D.eq=MYST;
   save();mystBusy=true;
@@ -1789,7 +1808,7 @@ function playCaseUnlock(c,end){
   fxRun('cas',{pre:fxPre('fxc lk',caseSVG(c)+PADLOCK),res:`<div class="fxr fxc">${caseSVG(c)}</div>`,
     txt:`<p class="fxl">Nouvelle caisse débloquée !</p><p class="fxs"><b>${c.fr}</b> · jusqu'à <span class="rar" style="--rc:${r.col}">${r.fr}</span></p><p class="fxs">Bravo, tu as appris ${c.need} mots.</p><button class="gold fxgo" data-fxgo>Voir la caisse</button>`,
     cols:[r.col,'#ffd84d','#ffffff',r.col,'#fff3b0'],snd:[()=>{SND.rattle();setTimeout(SND.rattle,700)},()=>{SND.open();SND.reveal(c.top)}],dur:9000},
-    go=>{end();if(go){ci=i;openCases()}});
+    go=>{end();if(go){if(!opening){ci=i;medOn=false;missW=-1}openCases()}});
   $('fxo').style.setProperty('--rc',r.col);
 }
 function playCatDone(c,more,end){
@@ -1824,7 +1843,7 @@ function renderStats(){
   {const ps=D.pst||0,today=D.pday===dk(),w=$('skW');$('sW').textContent=ps;w.classList.toggle('on',ps>=2);w.classList.toggle('warn',ps>0&&!today);w.title='Manches parfaites d\'affilée. Relier : une manche sans erreur, avec un indice au plus. Écrire : 3 bonnes réponses d\'affilée, sans indice. Un jour sans jouer et elle repart à zéro.';
     $('sWt').innerHTML=`win streak${ps&&pB()?` · +${pc2(pB())}`:''}<br>${ps&&!today?'<em>joue aujourd\'hui pour la garder</em>':`record : ${Math.max(D.pstMax||0,ps)}`}`;
     if(ps>(renderStats.ps||0)&&renderStats.ps!=null){w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')}renderStats.ps=ps}
-  {const n=D.nick||'';if($('lnm').textContent!==n)$('lnm').textContent=n;$('pnm').hidden=!n;$('pnm').title=n?'Ton pseudo':'';if(n&&!$('nm').hidden)$('nm').hidden=true}
+  {const n=D.nick||'';if($('lnm').textContent!==n)$('lnm').textContent=n;$('pnm').hidden=!n;$('pnm').title=n?`Ton pseudo : ${n}`:'';$('pnm').classList.toggle('lg',n.length>9);if(n&&!$('nm').hidden)$('nm').hidden=true}
   wheelDot();$('sP').textContent=D.score.toLocaleString('fr-FR');
   $('mL').textContent=L;$('mT').textContent=TOTAL;$('mB').style.width=(L/TOTAL*100).toFixed(1)+'%';
 }
@@ -1866,7 +1885,7 @@ function renderWrite(){
     const u=R.up&&R.up[i],tag=u==='new'?'<em class="up up-new">appris !</em>':u==='plus'?`<em class="up up-plus">niveau ${Math.min(lv(it.en),NEED)}/${NEED}</em>`:'';
     fb.innerHTML=st==='ok'?`<b lang="en">${esc(it.en)}</b> ${tag}${WF.pf?' <em class="up up-pf">manche parfaite !</em>':''}${WF.alt?`<small>Tu as écrit « ${esc(WF.alt)} » : ça marche aussi.</small>`:''}`:`La réponse : <b lang="en">${esc(it.en)}</b>`;
     fb.hidden=false;sl.hidden=true;
-  }else{fb.hidden=true;sl.hidden=false;sl.innerHTML=wSlots(it,inp.value,R.hint[i])}
+  }else{if(wCount(it,inp.value)>wLetters(it.en).length)inp.value=wFit(it,inp.value);fb.hidden=true;sl.hidden=false;sl.innerHTML=wSlots(it,inp.value,R.hint[i])}
   $('wGo').textContent=st==='skip'?(R.fin?'Voir le résultat':'Suivant'):'Valider';
   $('wAct').hidden=!!st;$('wHint').hidden=hf;
 }
@@ -1875,10 +1894,11 @@ function wShake(){for(const el of [$('wPic'),$('wIn')]){if(!el)continue;el.class
 function wMissOf(i){if(!R.miss[i]){R.miss[i]=1;const k=R.items[i].en;D.lv[k]=Math.max(0,lv(k)-1);D.miss[k]=(D.miss[k]||0)+1}streak=0;R.run=0;breakPerfect()}
 /* 3 bonnes réponses d'affilée, sans erreur ni indice : 1 manche parfaite pour la win streak */
 function wRun(p){
-  if(R.done.filter(Boolean).length%3===0){D.rp=(D.rp||0)+1;D.wrp=(D.wrp||0)+1}
+  {const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900)}
+  if(R.done.filter(Boolean).length%3===0){D.rp=(D.rp||0)+1;D.wrp=(D.wrp||0)+1;D.pday=dk()}
   if(R.miss[p]||R.hint[p]||D.opts.fr){R.run=0;return 0}
   R.run=(R.run||0)+1;if(R.run<3)return 0;
-  R.run=0;{const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900)}
+  R.run=0;
   D.pst=(D.pst||0)+1;D.pday=dk();D.pstMax=Math.max(D.pstMax||0,D.pst);R.pf=(R.pf||0)+1;R.pbroke=0;return 1;
 }
 function wEnd(){const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),900);R.perf=0;R.pnow=D.pst||0}
@@ -1944,7 +1964,7 @@ function renderHead(){
   $('cN').textContent=catName(R.cat);
   let info;
   if(R.cat==='review'){const n=toReview().length;info=n?`${n} mot${n>1?'s':''} à revoir.`:'Rien à revoir pour l\'instant, voici des mots peu vus.'}
-  else{const p=pool(R.cat),hd=(CATS.find(c=>c.id===R.cat)||{}).hard;info=`${p.length} mots, ${learnedIn(p)} appris.${hd?' Catégorie difficile : chaque bonne réponse rapporte deux fois plus de points.':''}`}
+  else{const p=pool(R.cat),hd=(CATS.find(c=>c.id===R.cat)||{}).hard;info=`${p.length} mots, ${learnedIn(p)} appris.${hd?` Catégorie difficile${R.mode==='w'?' en mode Écrire':''} : chaque bonne réponse rapporte ${R.mode==='w'?'quatre':'deux'} fois plus de points.`:''}`}
   $('cI').textContent=info;
   if(R.mode==='w'){const t=R.done.length,k=R.done.filter(Boolean).length,full=!!(WF&&WF.pf),r=full?3:R.run||0;
     $('rN').textContent=`${k} / ${t}`;$('rN').title='Mots faits dans cette catégorie';
@@ -1957,10 +1977,12 @@ function renderBoard(){
   if(board.classList.contains('wmode')){board.classList.remove('wmode');$('wbox').innerHTML=''}
   const S=(s,i)=>sel&&sel.s===s&&sel.i===i?' sel':'';
   const B=(s,i)=>R.bad&&(s==='p'?R.bad.p:R.bad.w)===i?' bad':'';
+  const af=document.activeElement,fk=af&&board.contains(af)&&af.matches('.it:focus-visible')?`.it[data-s="${af.dataset.s}"][data-i="${af.dataset.i}"]`:'';
   pics.innerHTML=R.po.map((i,k)=>{const w=R.items[i],d=R.done[i],hf=!d&&!R.duel&&(R.hint[i]||D.opts.fr);
     return`<div class="row"><button class="it pic${d?' ok':''}${hf?' hf':''}${S('p',i)}${B('p',i)}" data-s="p" data-i="${i}" aria-label="Image ${k+1}${hf?', '+esc(w.fr):''}"${d?' aria-disabled="true"':''}>${d?'<i class="chk" aria-hidden="true">✓</i>':''}<span class="emo" aria-hidden="true">${w.e}</span>${hf?`<span class="fr">${esc(w.fr)}</span>`:''}<i class="eye"></i></button>${!d&&!hf&&!R.duel?`<button class="hint" data-h="${i}" aria-label="Indice en français pour l'image ${k+1}">?</button>`:''}</div>`}).join('');
   words.innerHTML=R.wo.map(i=>{const w=R.items[i],d=R.done[i];
     return`<div class="row"><button class="it word${w.en.length>13?' long':''}${w.en.length>10?' lg':''}${d?' ok':''}${!d&&!R.duel&&lv(w.en)===1?' prog':''}${S('w',i)}${B('w',i)}" data-s="w" data-i="${i}"${d?' aria-disabled="true"':''}><i class="eye"></i><span class="en" lang="en">${esc(w.en)}<span class="lvd" title="Niveau ${Math.min(lv(w.en),NEED)} sur ${NEED}">${DOTS(lv(w.en))}</span></span>${R.lrn&&R.lrn[i]?'<span class="stamp">Appris !</span>':''}${d?`<span class="fr">${esc(w.fr)}</span>`:''}</button>${TTS?`<button class="spk" data-say="${esc(w.en)}" aria-label="Écouter ${esc(w.en)}">${SPK}</button>`:''}</div>`}).join('');
+  if(fk){const n=board.querySelector(fk);if(n)n.focus({preventScroll:true})}
 }
 {let st='';let s=11;for(let i=0;i<34;i++){s=s*16807%2147483647;const x=s%160;s=s*16807%2147483647;const y=s%60;st+=`<circle cx="${x}" cy="${y}" r="${(i%3)*.35+.45}" fill="#fff" opacity="${i%2?.9:.55}"/>`}
 $('kdefs').innerHTML=Object.entries(FIN).map(([id,f])=>f.s?`<linearGradient id="kg-${id}" x1="0" y1="0" x2="1" y2=".25">${f.s.map((c,i)=>`<stop offset="${(i/(f.s.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`:'').join('')
@@ -2084,7 +2106,7 @@ function renderLockers(){
   const L=ALLW.filter(w=>lv(w.en)>=NEED),seen=new Set([...Object.keys(D.lv),...D.log.map(x=>x.en)]);
   const G=ALLW.filter(w=>seen.has(w.en)&&lv(w.en)<NEED).sort((a,b)=>lv(b.en)-lv(a.en));
   $('tA').textContent=L.length;$('tG').textContent=G.length;
-  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===wtab)));
+  document.querySelectorAll('.tab[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===wtab)));
   const list=wtab==='ok'?L:G;
   $('wgrid').innerHTML=list.length?list.map(w=>{const v=lv(w.en);return`<button class="wc" data-say="${esc(w.en)}" aria-label="Écouter ${esc(w.en)}, ${esc(w.fr)}"><span class="e" aria-hidden="true">${w.e}</span><b lang="en">${esc(w.en)}${wtab==='go'?`<span class="dots">${DOTS(v)}</span>`:''}</b><span class="fr">${esc(w.fr)}</span></button>`}).join('')
     :`<p class="lempty">${wtab==='ok'?'Aucun mot appris pour l\'instant. Un mot entre ici après deux réussites du premier coup, sans indice.':'Les mots que tu as déjà croisés apparaîtront ici avec leur niveau.'}</p>`;
@@ -2168,6 +2190,9 @@ const SND={
   },
   fusok:()=>{[2,3,4,5].forEach((k,i)=>tone(NOTES[k],.5,'triangle',.06,i*.07));tone(NOTES[5],.9,'sine',.05,.3)}
 };
+/* Fenêtre fermée pendant une ouverture : en revenant, le résultat est au centre et affiché */
+var openW=-1,missW=-1,spun=false;
+function stripTo(w){const el=strip.children[w];if(!el)return;strip.style.transition='none';strip.style.transform=`translateX(${-(el.offsetLeft+el.offsetWidth/2-$('reel').clientWidth/2)}px)`}
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function preview(){if(opening)return;$('stage').hidden=true;strip.style.transition='none';strip.style.transform='translateX(0)';strip.innerHTML=medOn?medStrip(Array.from({length:14},(_,i)=>i===1?'m':'x')):stripHTML(Array.from({length:14},()=>rollK(CASES[ci])))}
 function openCase(){
@@ -2183,7 +2208,9 @@ function openCase(){
   const el=strip.children[W],reel=$('reel'),rm=RM();void strip.offsetWidth;
   const st=$('stage');st.className='stage';st.innerHTML=`<i class="burst"></i>${caseSVG(c,'cs')}`;st.hidden=false;
   const T=(f,ms)=>setTimeout(()=>{if(id===openId&&opening)f()},ms);
+  openW=W;spun=false;
   const spin=()=>{
+    spun=true;
     st.classList.add('out');T(()=>{st.hidden=true},320);
     const x=el.offsetLeft+el.offsetWidth/2+(Math.random()-.5)*el.offsetWidth*.7-reel.clientWidth/2,pitch=el.offsetWidth+6,mid=reel.clientWidth/2;
     strip.style.transition=`transform ${rm?1:6.5}s cubic-bezier(.06,.62,.12,1)`;strip.style.transform=`translateX(${-x}px)`;
@@ -2191,7 +2218,7 @@ function openCase(){
     const loop=()=>{if(id!==openId||!opening)return;let tx=0;try{tx=new DOMMatrixReadOnly(getComputedStyle(strip).transform).m41}catch(e){}
       const idx=Math.floor((mid-tx)/pitch);if(idx!==last){const now=performance.now();if(last>=0&&now-lt>34){SND.tick();lt=now}last=idx}requestAnimationFrame(loop)};
     requestAnimationFrame(loop);
-    const fin=()=>{if(id!==openId||!opening)return;opening=false;el.classList.add('win');SND.reveal(win.r);showWin(win,had);render();renderCases()};
+    const fin=()=>{if(id!==openId||!opening)return;opening=false;if(cm.hidden)missW=W;el.classList.add('win');SND.reveal(win.r);showWin(win,had);render();renderCases()};
     strip.addEventListener('transitionend',fin,{once:true});setTimeout(fin,rm?1500:7000);
   };
   if(rm){T(()=>{st.classList.add('open');SND.open()},80);T(spin,600)}
@@ -2206,14 +2233,14 @@ function openMed(){
   save();opening=true;openId++;const id=openId;$('won').hidden=true;$('stage').hidden=true;renderCases();renderStats();
   const N=44,W=36,q=won?W:[W-3,W-2,W+2,W+3,14,24][Math.floor(Math.random()*6)],items=Array.from({length:N},(_,i)=>i===q?'m':'x');
   strip.style.transition='none';strip.style.transform='translateX(0)';strip.innerHTML=medStrip(items);
-  const el=strip.children[W],reel=$('reel'),rm=RM(),dur=rm?.6:3.4;void strip.offsetWidth;
+  const el=strip.children[W],reel=$('reel'),rm=RM(),dur=rm?.6:3.4;void strip.offsetWidth;openW=W;spun=true;
   const x=el.offsetLeft+el.offsetWidth/2+(Math.random()-.5)*el.offsetWidth*.7-reel.clientWidth/2,pitch=el.offsetWidth+6,mid=reel.clientWidth/2;
   strip.style.transition=`transform ${dur}s cubic-bezier(.08,.6,.12,1)`;strip.style.transform=`translateX(${-x}px)`;
   let last=-1,lt=0;
   const loop=()=>{if(id!==openId||!opening)return;let tx=0;try{tx=new DOMMatrixReadOnly(getComputedStyle(strip).transform).m41}catch(e){}
     const idx=Math.floor((mid-tx)/pitch);if(idx!==last){const now=performance.now();if(last>=0&&now-lt>34){SND.tick();lt=now}last=idx}requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
-  const fin=()=>{if(id!==openId||!opening)return;opening=false;el.classList.add('win');
+  const fin=()=>{if(id!==openId||!opening)return;opening=false;if(cm.hidden)missW=W;el.classList.add('win');
     if(nk)playMedal(fInfo(nk),nk.id);else{tone(300,.22,'triangle',.05,0,190);medLost()}
     render();renderCases()};
   strip.addEventListener('transitionend',fin,{once:true});setTimeout(fin,dur*1000+500);
@@ -2263,7 +2290,7 @@ function show5(W){const w=$('won');w.className='won w5on';w.style.setProperty('-
   w.innerHTML=`<div class="w5">${W.map(({k})=>{const r=RAR[k.r];return`<button class="w5k${D.eq===k.id?' on':''}" type="button" data-e5="${k.id}" style="--rc:${r.col}" aria-label="Équiper ${esc(TYPES[k.t].en)}, ${r.fr}">${knifeSVG(k)}<span class="rar" style="--rc:${r.col}">${r.fr}</span><b lang="en">${esc(TYPES[k.t].en)}</b></button>`}).join('')}</div><p class="w5t">5 couteaux rangés dans ton casier. Touche un couteau pour l'équiper.</p>`;w.hidden=false}
 function showWin(k,had){
   const r=RAR[k.r],t=TYPES[k.t],w=$('won'),n=D.kn[k.id]||0;w.className='won';w.style.setProperty('--rc',r.col);
-  w.innerHTML=`${knifeSVG(k)}<div><span class="rar" style="--rc:${r.col}">${r.fr}</span><h3 lang="en">${esc(t.en)}</h3><div class="knf">${esc(FIN[k.f].fr)}</div><p>En français : ${esc(t.fr)}.</p><p>${had?`Doublon : tu en as maintenant <b>${n}</b>. Garde-le pour une fusion ou revends-le.`:'Nouveau couteau, rangé dans ton casier.'} Équipé, il donne <b>+${pc(r.bonus)}</b> de points.</p><div class="wbtn">${D.eq===k.id?'<p><b>Équipé.</b></p>':`<button class="ghost2" data-eq="${k.id}">Équiper</button>`}${had&&n>1?`<button class="ghost2" data-sell="${k.id}">Revendre le double : +${r.sell.toLocaleString('fr-FR')} pts</button>`:''}</div></div>`;
+  w.innerHTML=`${knifeSVG(k)}<div><span class="rar" style="--rc:${r.col}">${r.fr}</span><h3 lang="en">${esc(t.en)}</h3><div class="knf">${esc(FIN[k.f].fr)}</div><p>En français : ${esc(t.fr)}.</p><p><span class="wdup">${had?`Doublon : tu en as maintenant <b>${n}</b>. Garde-le pour une fusion ou revends-le.`:'Nouveau couteau, rangé dans ton casier.'}</span> Équipé, il donne <b>+${pc(r.bonus)}</b> de points.</p><div class="wbtn">${D.eq===k.id?'<p><b>Équipé.</b></p>':`<button class="ghost2" data-eq="${k.id}">Équiper</button>`}${had&&n>1?`<button class="ghost2" data-sell="${k.id}">Revendre le double : +${r.sell.toLocaleString('fr-FR')} pts</button>`:''}</div></div>`;
   w.hidden=false;
 }
 function sellOne(id){
@@ -2352,7 +2379,10 @@ function playFuse(A,B,P,m,ra,rb,end){
 }
 function openForge(){fsel=[null,null];fdone=null;fout=null;renderForge();fm.hidden=false;$('fx').focus({preventScroll:true})}
 function closeForge(){fm.hidden=true;$('fOpen').focus({preventScroll:true})}
-function openCases(){renderCases();if(!opening){preview();$('won').hidden=true}cm.hidden=false;const b=$('copen');(b.disabled?$('cx'):b).focus({preventScroll:true})}
+function openCases(){
+  const miss=opening?-1:missW;missW=-1;renderCases();cm.hidden=false;
+  if(opening){if(spun)stripTo(openW)}else if(miss>=0)stripTo(miss);else{preview();$('won').hidden=true}
+  const b=$('copen');(b.disabled?$('cx'):b).focus({preventScroll:true})}
 function closeCases(){if(!opening)medOn=false;cm.hidden=true;$('cb').focus({preventScroll:true})}
 function anchor(s,i){const br=board.getBoundingClientRect(),el=board.querySelector(`.it[data-s="${s}"][data-i="${i}"] .eye`);if(!el)return null;const r=el.getBoundingClientRect();return[r.left+r.width/2-br.left,r.top+r.height/2-br.top]}
 function curve(a,b){const dx=Math.max(24,Math.abs(b[0]-a[0])*.5)*(b[0]>=a[0]?1:-1);return`M${a[0].toFixed(1)} ${a[1].toFixed(1)}C${(a[0]+dx).toFixed(1)} ${a[1].toFixed(1)} ${(b[0]-dx).toFixed(1)} ${b[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`}
@@ -2428,12 +2458,12 @@ addEventListener('pointerup',e=>{
 addEventListener('pointercancel',()=>{st=null;markSel()});
 board.addEventListener('click',e=>{
   const h=e.target.closest('.hint');if(h){const hi=+h.dataset.h;if(!R.hint[hi]){R.hint[hi]=1;if(R.hint.filter((x,i)=>x&&i!==R.demo).length>1)breakPerfect();else if(D.pst)toast('Un indice dans la manche : ta win streak continue. Au deuxième, elle s\'arrête.')}save();renderBoard();drawLines();return}
-  if(e.target.closest('#go')){if(!duelAct())newRound(D.cat);return}
-  if(e.target.closest('#dback')){newRound(D.cat);return}
+  if(e.target.closest('#go')){if(!duelAct()){newRound(D.cat);if(R.mode==='w')wFocus()}return}
+  if(e.target.closest('#dback')){backGame();return}
   if(e.detail!==0)return;const it=e.target.closest('.it');if(it)tap(it.dataset.s,+it.dataset.i);
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
-$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(duelAct()){toast('Termine ton duel ou abandonne-le d\'abord.');return}D.cat=c.dataset.cat;save();newRound(D.cat);const a=$('chips').querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(duelAct()){toast('Termine ton duel ou abandonne-le d\'abord.');return}if(c.dataset.cat===D.cat&&R&&R.cat===D.cat&&R.mode==='w'&&!R.fin&&R.done.some(Boolean)){wFocus();return}D.cat=c.dataset.cat;save();newRound(D.cat);const a=$('chips').querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})});
 $('aL').addEventListener('click',()=>$('chips').scrollBy({left:-320}));
 /* Recherche de catégorie : sans accents ni majuscules, chaque mot tapé doit apparaître dans le nom */
 /* var + fonctions : la liste est dessinée une première fois avant que ce code soit lu */
@@ -2495,12 +2525,15 @@ function fitActs(){
   if(window.ResizeObserver){const ro=new ResizeObserver(f);document.querySelectorAll('.acts .hb').forEach(b=>ro.observe(b))}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);
   fitActs()}
-$('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';return}delete b.dataset.armed;abandonDuel();return}
-  if(R&&R.mode==='w'&&!R.fin&&R.done.length>6&&R.done.some(Boolean)&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Tout recommencer ?';return}
+/* Une confirmation demandée s'annule toute seule au bout de 4 secondes */
+function disarm(b){clearTimeout(disarm.t);disarm.t=setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;renderHead()}},4000)}
+$('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';disarm(b);return}delete b.dataset.armed;abandonDuel();return}
+  if(R&&R.mode==='w'&&!R.fin&&R.done.length>6&&R.done.some(Boolean)&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Tout recommencer ?';disarm(b);return}
+  if(R&&R.duel){backGame();return}
   newRound(D.cat);if(R.mode==='w')wFocus()});
 $('oFr').checked=!!D.opts.fr;$('oSay').checked=D.opts.say!==false;
 if(!TTS)$('sayW').hidden=true;
-$('oFr').addEventListener('change',e=>{D.opts.fr=e.target.checked;if(D.opts.fr&&R&&!R.fin&&!R.duel){R.usedFr=1;breakPerfect()}save();renderBoard();drawLines()});
+$('oFr').addEventListener('change',e=>{D.opts.fr=e.target.checked;if(D.opts.fr&&R&&!R.fin&&!R.duel){R.usedFr=1;R.run=0;breakPerfect()}save();renderHead();renderBoard();drawLines()});
 $('oSay').addEventListener('change',e=>{D.opts.say=e.target.checked;save()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('fxo').hidden){$('fxo').click();return}if(!wm.hidden){if(!wBusy)closeWheel();return}if(!lm.hidden){closeLB();return}if(!fm.hidden){closeForge();return}if(!cm.hidden){closeCases();return}if(sel){sel=null;markSel()}});
 $('oSnd').checked=D.opts.snd!==false;
@@ -2516,7 +2549,7 @@ $('fsB').addEventListener('click',()=>{if(fbusy||!fsel[1])return;fsel[1]=null;re
 $('fsw').addEventListener('click',()=>{if(fbusy)return;fsel=[fsel[1],fsel[0]];renderForge()});
 $('fgo').addEventListener('click',doFuse);
 $('fsell').addEventListener('click',e=>{if(fbusy)return;const id=e.currentTarget.dataset.id,k=info(id),got=sellOne(id);if(!got)return;fsel=fsel.map(x=>x===id&&!owns(id)?null:x);if(avail(id)<0)fsel=[null,null];fdone=null;renderForge();$('fbal').textContent=`Revendu : +${got.toLocaleString('fr-FR')} pts`});
-$('won').addEventListener('click',e=>{const b=e.target.closest('[data-sell]');if(!b)return;const id=b.dataset.sell;if((D.kn[id]||0)<2)return;const got=sellOne(id);if(got)b.outerHTML=`<p><b>Revendu : +${got.toLocaleString('fr-FR')} points.</b></p>`});
+$('won').addEventListener('click',e=>{const b=e.target.closest('[data-sell]');if(!b)return;const id=b.dataset.sell;if((D.kn[id]||0)<2)return;const got=sellOne(id);if(!got)return;b.outerHTML=`<p><b>Revendu : +${got.toLocaleString('fr-FR')} points.</b></p>`;const s=$('won').querySelector('.wdup');if(s)s.textContent=`Il t'en reste ${D.kn[id]}.`;renderCases()});
 /* Classement partagé entre les joueurs */
 const lm=$('lm');
 const hasK=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -2739,7 +2772,7 @@ function newDuelBoard(){
 }
 /* Compte à rebours de 3 secondes, puis une minute chrono */
 function countdown(){
-  const d=duelAct();if(!d)return;newDuelBoard();
+  const d=duelAct();if(!d)return;delete $('new').dataset.armed;newDuelBoard();
   let n=3;
   const step=()=>{const dd=duelAct();if(!dd||dd.id!==d.id)return;
     if(n>0){done.innerHTML=`<p class="dcd">${n}</p><p>Duel contre <b>${esc(d.vs.name)}</b> : une minute, les mêmes mots pour vous deux.</p>`;done.hidden=false;tone(660,.12,'square',.05);n--;setTimeout(step,900)}
@@ -2757,16 +2790,16 @@ function renderDuelHead(){
   const left=duelLeft();
   $('rN').textContent=d?`${Math.ceil(left/1000)} s`:'';
   $('segs').innerHTML=d?`<i class="dclk${left<10000?' hurry':''}"><i id="dbar" style="width:${(left/DU_TIME*100).toFixed(1)}%"></i></i>`:'';
-  if(!nb.dataset.armed)nb.textContent=d?'Abandonner le duel':'Nouvelle manche';
+  if(!d)delete nb.dataset.armed;if(!nb.dataset.armed)nb.textContent=d?'Abandonner le duel':'Retour au jeu';
 }
 function duelAttempt(p,w){
-  const d=duelAct();if(!d||!R||R.fin||R.lock||!d.t0)return;
+  const d=duelAct();if(!d||!R||R.fin||R.lock||!d.t0||d.end)return;
   if(p===w){
     R.done[p]=1;const clean=!R.miss[p];if(clean)d.score++;fresh=p;
     $('sr').textContent=`${R.items[p].en} : ${clean?'+1 point':'trouvé après une erreur, 0 point'}`;
     if(D.opts.say)sayOnce(R.items[p].en);
     if(R.done.every(Boolean)){d.k++;R.fin=1;save();render();pushLive();
-      setTimeout(()=>{const dd=duelAct();if(!dd||dd.id!==d.id)return;if(dd.k>=DU_BOARDS)timeUp();else newDuelBoard()},320);return}
+      setTimeout(()=>{const dd=duelAct();if(!dd||dd.id!==d.id||dd.end)return;if(dd.k>=DU_BOARDS)timeUp();else newDuelBoard()},320);return}
     save();render();pushLive();
   }else{
     for(const i of [p,w])R.miss[i]=1;d.err++;
@@ -2909,16 +2942,16 @@ function abandonDuel(){
     D.duel=null;save();render();
     done.innerHTML=`<p class="dres loss">Abandon</p><p>Le duel compte comme perdu : ${esc(d.vs.name)} gagne ton couteau.</p><button class="ghost" id="dback">Retour au jeu</button>`;done.hidden=false;SND.fail();
     setTimeout(()=>pres({live:null,go:null}),15000);
-  }else if(!d.t0){giveBet(d.bet);if(d.role==='b')delete D.du.seen[d.id];D.duel=null;save();newRound(D.cat)}
+  }else if(!d.t0){giveBet(d.bet);if(d.role==='b')delete D.du.seen[d.id];D.duel=null;save();backGame()}
   else finishDuel();
 }
 /* Au rechargement : un duel commencé compte comme fini, un duel pas encore lancé est annulé */
 function resumeDuel(dd){
   if(dd.role==='live'){
-    if(dd.end){const res=settleLive(dd);newRound(D.cat);setTimeout(()=>toast(res==='win'?'Ton duel en direct est gagné !':res==='loss'?'Ton duel en direct est perdu.':'Ton duel en direct finit à égalité.'),900)}
-    else{dd.opp.score=dd.opp.score||0;D.du.hist.unshift({id:dd.id,vs:dd.vs,res:'loss',mine:dd.bet,theirs:dd.opp.bet,s:dd.score,os:dd.opp.score,live:1,at:Date.now()});D.du.hist=D.du.hist.slice(0,30);D.duel=null;save();newRound(D.cat);setTimeout(()=>toast('Tu as quitté ton duel en direct : il compte comme perdu.'),900)}
-  }else if(!dd.t0){giveBet(dd.bet);if(dd.role==='b')delete D.du.seen[dd.id];D.duel=null;save();newRound(D.cat);setTimeout(()=>toast('Ton duel n\'avait pas commencé : ton couteau est revenu.'),900)}
-  else{newRound(D.cat,0,1);R.duel=1;R.fin=1;finishDuel();setTimeout(()=>toast('Ton duel a été interrompu : il compte avec ton score du moment.'),900)}
+    if(dd.end){const res=settleLive(dd);backGame();setTimeout(()=>toast(res==='win'?'Ton duel en direct est gagné !':res==='loss'?'Ton duel en direct est perdu.':'Ton duel en direct finit à égalité.'),900)}
+    else{dd.opp.score=dd.opp.score||0;D.du.hist.unshift({id:dd.id,vs:dd.vs,res:'loss',mine:dd.bet,theirs:dd.opp.bet,s:dd.score,os:dd.opp.score,live:1,at:Date.now()});D.du.hist=D.du.hist.slice(0,30);D.duel=null;save();backGame();setTimeout(()=>toast('Tu as quitté ton duel en direct : il compte comme perdu.'),900)}
+  }else if(!dd.t0){giveBet(dd.bet);if(dd.role==='b')delete D.du.seen[dd.id];D.duel=null;save();backGame();setTimeout(()=>toast('Ton duel n\'avait pas commencé : ton couteau est revenu.'),900)}
+  else{const r0=D.r;newRound(D.cat,0,1);D.r=r0;R.duel=1;R.fin=1;finishDuel();setTimeout(()=>toast('Ton duel a été interrompu : il compte avec ton score du moment.'),900)}
 }
 function liveUI(){
   $('duDot').hidden=!RMS.inc.size;
@@ -2979,8 +3012,8 @@ function renderDuels(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const inp=b.parentElement.querySelector('input');if(!inp||!inp.value)return;
   navigator.share({text:inp.value}).catch(err=>{if(!err||err.name!=='AbortError')copyIn(inp,b)})});
 function copyIn(inp,b){
-  const t=b.textContent,ok=()=>{b.textContent='Copié !';setTimeout(()=>b.textContent=t,1800)};
-  const fb=()=>{inp.focus();inp.select();b.textContent='Sélectionné, copie-le'};
+  const t=b.dataset.lb||(b.dataset.lb=b.textContent),back=ms=>{clearTimeout(b.cpT);b.cpT=setTimeout(()=>{b.textContent=t},ms)},ok=()=>{b.textContent='Copié !';back(1800)};
+  const fb=()=>{inp.focus();inp.select();b.textContent='Sélectionné, copie-le';back(6000)};
   try{navigator.clipboard.writeText(inp.value).then(ok,fb)}catch(e){fb()}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cpy]');if(!b)return;const inp=b.parentElement.querySelector('input');if(!inp||!inp.value||/^Préparation/.test(inp.value))return;copyIn(inp,b);if(b.id==='svc'){D.bk=learnedN();save();svDotUp()}});
@@ -3336,10 +3369,9 @@ addEventListener('hashchange',refHash);
 window.claude?.hot?.snapshot?.(()=>({R,streak,recent}));
 function start(data){
   const hr=data&&data.R&&Array.isArray(data.R.items),dd=duelAct();
-  const okR=r=>r&&typeof r==='object'&&!r.duel&&Array.isArray(r.items)&&r.items.length>=2&&r.items.every(it=>it&&UNIQ.has(it.en))&&Array.isArray(r.done)&&r.done.length===r.items.length&&Array.isArray(r.po)&&Array.isArray(r.wo)&&Array.isArray(r.miss)&&Array.isArray(r.hint);
   if(hr&&!!data.R.duel===!!dd){R=data.R;R.bad=null;streak=data.streak||0;recent=data.recent||[];render();if(R.fin)showDone();if(dd){if(dd.t0)runClock();else countdown()}}
-  else if(dd)resumeDuel(dd);
-  else if(okR(D.r)){R=D.r;R.bad=null;streak=Math.max(0,Math.floor(Number(D.sk))||0);R.cat=R.cat||D.cat;const lost=checkPst();render();if(R.fin)showDone();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),1200)}
+  else if(dd){streak=Math.max(0,Math.floor(Number(D.sk))||0);resumeDuel(dd)}
+  else if(okRound(D.r)){R=D.r;R.bad=null;streak=Math.max(0,Math.floor(Number(D.sk))||0);R.cat=R.cat||D.cat;const lost=checkPst();render();if(R.fin)showDone();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),1200)}
   else{newRound(D.cat,!D.seen);if(!D.seen){D.seen=true;save()}}
   const ch=$('chips'),a=ch.querySelector('[aria-pressed=true]:not(.fin)');if(a){const ar=a.getBoundingClientRect(),cr=ch.getBoundingClientRect();if(ar.right>cr.right)ch.scrollLeft+=ar.right-cr.right+8}
 }
