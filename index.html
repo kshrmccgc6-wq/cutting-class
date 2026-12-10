@@ -1899,7 +1899,8 @@ function renderWrite(){
   $('wGo').textContent=st==='skip'?(R.fin?'Voir le résultat':'Suivant'):'Valider';
   $('wAct').hidden=!!st;$('wHint').hidden=hs.length>=wHmax(it);$('wHint').textContent=hs.length?'Encore un indice':'Indice';
 }
-function wMsg(t){const m=$('wMsg');if(!m)return;m.textContent=t;clearTimeout(wMsg.t);if(t)wMsg.t=setTimeout(()=>{m.textContent=''},2600)}
+/* hid : message réservé aux lecteurs d'écran, invisible à l'écran */
+function wMsg(t,hid){const m=$('wMsg');if(!m)return;m.innerHTML=hid?`<span class="sr">${esc(t)}</span>`:esc(t);clearTimeout(wMsg.t);if(t)wMsg.t=setTimeout(()=>{m.textContent=''},2600)}
 function wShake(){for(const el of [$('wPic'),$('wIn')]){if(!el)continue;el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}clearTimeout(wShake.t);wShake.t=setTimeout(()=>{for(const id of ['wPic','wIn']){const el=$(id);if(el)el.classList.remove('bad')}},450)}
 function wMissOf(i){if(!R.miss[i]){R.miss[i]=1;const k=R.items[i].en;D.lv[k]=Math.max(0,lv(k)-1);D.miss[k]=(D.miss[k]||0)+1}streak=0;R.run=0;breakPerfect()}
 /* 3 bonnes réponses d'affilée, sans erreur et avec un indice au plus : 1 manche parfaite pour la win streak */
@@ -1968,7 +1969,10 @@ function wHintUse(){
   R.rh=(R.rh||0)+1;
   if(R.rh>1){if(R.run)toast('Deuxième indice : ta série de 3 repart à zéro. Ta win streak continue.');R.run=0;R.rh=hs.length+1}
   else if(R.run)toast('Premier indice : ta série de 3 continue. Au deuxième, elle repart à zéro.');
-  wMsg(`Indice : ${h?h+1+'e':'1re'} lettre, « ${L[h]} ».`);
+  /* La lettre se voit dans les cases : si une lettre fausse la cache, on efface la réponse à partir de là */
+  const inp=$('wIn'),cut=R.hint[i].filter(k=>k<t.length&&t[k]!==L[k]);
+  if(cut.length){const m=Math.min(...cut);let v=inp.value;while(v&&wCount(it,v)>m)v=v.slice(0,-1);inp.value=v}
+  wMsg(`Indice : ${h?h+1+'e':'1re'} lettre, « ${L[h]} ».`,1);
   save();renderHead();renderWrite();$('wIn').focus({preventScroll:true});
 }
 function renderHead(){
