@@ -1655,7 +1655,10 @@ function wAll(id){
 }
 function newRound(id,demo,lk){
   const lost=checkPst();if(lost)setTimeout(()=>toast(pstLostMsg(lost)),1200);
-  const wm=D.mode==='write'&&!lk,items=wm?wAll(id):pick(id),n=items.length,idx=[...Array(n).keys()];WF=null;
+  const wm=D.mode==='write'&&!lk,items=wm?wAll(id):pick(id),n=items.length,idx=[...Array(n).keys()],old=wm&&R&&R.mode==='w'?R.items[wCur()]:null;WF=null;
+  /* Mode Écrire : on repart d'un champ vide et d'un autre mot que celui affiché */
+  if(old&&n>1&&items[0].en===old.en)[items[0],items[1]]=[items[1],items[0]];
+  if($('wIn')){$('wIn').value='';wMsg('')}
   recent=[...items.map(w=>w.en),...recent].slice(0,18);
   const po=wm?[...idx]:shuffle([...idx]);let wo=wm?[...idx]:shuffle([...idx]);
   while(!wm&&n>2&&wo.filter((v,k)=>v===po[k]).length>2)wo=shuffle([...idx]);
@@ -1938,7 +1941,7 @@ function wHit(p,alt){
   if(R.done.every(Boolean)){R.fin=1;wEnd()}
   save();render();
   if(R.fin)setTimeout(showDone,1000);
-  else setTimeout(()=>{if(WF&&WF.i===p&&WF.kind==='ok'){WF=null;renderHead();renderWrite()}},1000);
+  else{const w=WF,r=R;setTimeout(()=>{if(WF===w&&R===r){WF=null;renderHead();renderWrite()}},1000)}
 }
 function wSubmit(){
   if(!R||R.mode!=='w'||R.duel)return;
@@ -1951,13 +1954,17 @@ function wSubmit(){
   else if(r<0){wMsg('Presque ! Vérifie l\'orthographe.');wFocus()}
   else{wMissOf(i);save();render();wShake();{const n=wHs(i).length;wMsg(n>=wHmax(it)?'Ce n\'est pas ça. Réessaie !':`Ce n'est pas ça. Réessaie, ou prends un ${n?'autre ':''}indice.`)}wFocus(1)}
 }
-function wNext(){WF=null;$('wIn').value='';if(R.fin){showDone();return}renderWrite();$('wIn').focus({preventScroll:true})}
+/* auto : passage tout seul au mot suivant, sans déplacer le focus (le clavier du téléphone reste comme il était) */
+function wNext(auto){WF=null;$('wIn').value='';if(R.fin){showDone();return}renderWrite();if(!auto)$('wIn').focus({preventScroll:true})}
+const W_SEE=3000,TOUCH=matchMedia('(pointer:coarse)').matches;let wKb=false;
 function wSkip(){
   if(!R||WF||R.fin)return;const i=wCur(),it=R.items[i];
   wMissOf(i);R.done[i]=1;R.up=R.up||[];R.up[i]='none';wLog(it);$('wIn').value='';wMsg('');
   $('sr').textContent=`La réponse était ${it.en}`;if(D.opts.say)sayOnce(it.en);
   wRun(i);WF={i,kind:'skip'};if(R.done.every(Boolean)){R.fin=1;wEnd()}
-  save();render();$('wGo').focus({preventScroll:true});
+  save();render();(R.fin||(TOUCH&&!wKb)?$('wGo'):$('wIn')).focus({preventScroll:true});
+  /* La réponse reste affichée 3 secondes, puis on passe à la suite. « Suivant » permet d'aller plus vite */
+  const w=WF,r=R;setTimeout(()=>{if(WF===w&&R===r)wNext(true)},W_SEE);
 }
 function wHintUse(){
   if(!R||WF||R.fin)return;const i=wCur(),it=R.items[i],L=wLetters(it.en),hs=wHs(i);if(hs.length>=wHmax(it))return;
@@ -2518,6 +2525,7 @@ $('csi').addEventListener('keydown',e=>{
 /* Une catégorie choisie pendant la recherche : on ferme la recherche et on montre la catégorie dans la liste complète */
 $('chips').addEventListener('click',e=>{if(CSR.on&&e.target.closest('.chip'))closeCS(false)});
 $('aR').addEventListener('click',()=>$('chips').scrollBy({left:320}));
+$('wbox').addEventListener('pointerdown',()=>{wKb=document.activeElement===$('wIn')});
 $('wbox').addEventListener('submit',e=>{if(e.target.id==='wF'){e.preventDefault();wSubmit()}});
 $('wbox').addEventListener('click',e=>{if(e.target.closest('#wHint'))wHintUse();else if(e.target.closest('#wSkip'))wSkip()});
 $('wbox').addEventListener('beforeinput',e=>{if(e.target.id!=='wIn'||!R||R.mode!=='w'||WF||e.isComposing||e.inputType!=='insertText'||!e.data)return;const i=wCur();if(i==null)return;
@@ -2548,7 +2556,6 @@ function fitActs(){
 /* Une confirmation demandée s'annule toute seule au bout de 4 secondes */
 function disarm(b){clearTimeout(disarm.t);disarm.t=setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;renderHead()}},4000)}
 $('new').addEventListener('click',()=>{const b=$('new');if(duelAct()){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirmer l\'abandon';disarm(b);return}delete b.dataset.armed;abandonDuel();return}
-  if(R&&R.mode==='w'&&!R.fin&&R.done.length>6&&R.done.some(Boolean)&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Tout recommencer ?';disarm(b);return}
   if(R&&R.duel){backGame();return}
   newRound(D.cat);if(R.mode==='w')wFocus()});
 $('oFr').checked=!!D.opts.fr;$('oSay').checked=D.opts.say!==false;
